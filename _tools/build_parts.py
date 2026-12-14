@@ -445,6 +445,12 @@ def sitemap(parts):
     for p in parts:
         a = [("zh-Hans", f"/oem-parts/{p['slug']}/"), ("en", f"/en/oem-parts/{p['slug']}/"), ("x-default", f"/en/oem-parts/{p['slug']}/")]
         out += url(a[0][1], a, "0.7") + url(a[1][1], a, "0.7")
+    # 英文技术文章（_tools/build_insights.py 生成）：目录里有就一起写进 sitemap
+    ins = ROOT / "en" / "insights"
+    if (ins / "index.html").exists():
+        out += url("/en/insights/", [], "0.6")
+        for d in sorted(p for p in ins.iterdir() if (p / "index.html").exists()):
+            out += url(f"/en/insights/{d.name}/", [], "0.6")
     return out + "</urlset>\n"
 
 
