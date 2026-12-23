@@ -32,6 +32,10 @@
 - [首頁（繁體中文）](https://bilateral.top/tw/)
 - [OEM part-number cross-reference (English)](https://bilateral.top/en/oem-parts/): one page per cross-referenced OEM part number
 - [OEM 件号对照目录（中文）](https://bilateral.top/oem-parts/)
+- [Ceramic parts for equipment refurbishers](https://bilateral.top/en/refurbishers/): what to send, how a first order works, part numbers by tool
+- [Insights (English)](https://bilateral.top/en/insights/): tool guides (Ultima HDP-CVD, DxZ/TxZ CVD, Endura PVD), second-source checklist, cost comparison, first-article inspection, parts for 200 mm tools, reading Applied Materials part numbers
+- [精密陶瓷加工（繁體中文）](https://bilateral.top/tw/ceramic-machining/), [氧化鋁加工](https://bilateral.top/tw/alumina-ceramic-machining/), [碳化矽加工](https://bilateral.top/tw/silicon-carbide-machining/), [氧化鋯優缺點](https://bilateral.top/tw/zirconia-ceramic/), [可加工陶瓷](https://bilateral.top/tw/machinable-ceramic/)
+- [OEM cross-reference by tool model (PDF)](https://bilateral.top/files/Bilateral_OEM_Cross_Reference_by_Model.pdf)
 
 ## How to ask for a quote
 

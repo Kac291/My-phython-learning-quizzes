@@ -28,6 +28,10 @@ EXTRA_CSS = """
 .alist a{text-decoration:none;font-family:var(--serif);font-weight:600;font-size:19px}
 .alist a:hover{color:var(--red)}
 .alist p{margin:6px 0 0;font-size:14.5px;color:var(--ink-50)}
+.art table{max-width:780px;margin-top:14px}
+.art td,.art th{padding-right:14px}
+.art td p{margin:0}
+@media(max-width:640px){.top nav{gap:12px;letter-spacing:.04em}.top nav a:nth-child(2){display:none}}
 """
 
 
@@ -56,7 +60,7 @@ def head(title, desc, path, ld):
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/en/">Bilateral Electronics<small>上海百兰朵</small></a>
-  <nav><a href="/en/oem-parts/">Part Index</a><a href="/en/insights/">Insights</a><a href="/en/#contact">Inquiry</a></nav>
+  <nav><a href="/en/oem-parts/">Part Index</a><a href="/en/refurbishers/">Refurbishers</a><a href="/en/insights/">Insights</a><a href="/en/#contact">Inquiry</a></nav>
 </div></header>
 """
 
@@ -93,10 +97,11 @@ def parts_table(pns, parts):
 
 def article_page(a, parts):
     path = f"/en/insights/{a['slug']}/"
+    date = a.get("date", DATE)
     title = f"{a['title']} | Bilateral Electronics"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": f"{SITE}{path}#article", "headline": a["title"], "description": a["desc"],
-         "url": f"{SITE}{path}", "inLanguage": "en", "datePublished": DATE, "dateModified": DATE,
+         "url": f"{SITE}{path}", "inLanguage": "en", "datePublished": date, "dateModified": date,
          "author": ORG, "publisher": ORG, "mainEntityOfPage": f"{SITE}{path}"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/en/"},
@@ -109,7 +114,7 @@ def article_page(a, parts):
   <p class="crumb"><a href="/en/">Home</a> / <a href="/en/insights/">Insights</a></p>
   <p class="kick">{e(a['kicker'])}</p>
   <h1>{e(a['title'])}</h1>
-  <p class="sub">Shanghai Bilateral Electronics · {DATE}</p>
+  <p class="sub">Shanghai Bilateral Electronics · {date}</p>
 {body}
   <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a><span class="cta-line">or email <a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="/files/Bilateral_Company_Profile_EN.pdf">Company profile (PDF)</a></span></div>
   <h2>More from Bilateral</h2>
@@ -140,8 +145,93 @@ def index_page():
 """ + FOOT
 
 
+REFURB_GROUPS = [
+    ("Ultima HDP-CVD", ["0200-01009", "0200-18093", "0200-18081", "0200-18109", "0200-01006"]),
+    ("DxZ / TxZ CVD", ["0200-36630", "0200-36631", "0200-02398"]),
+    ("Endura PVD and Vectra IMP", ["0200-00299", "0200-20175", "0200-20217", "0200-06870", "0021-95245", "0020-45231", "0021-64644"]),
+    ("Centura EPI", ["0200-35081"]),
+    ("Mirra CMP", ["0010-24500"]),
+    ("Wafer transfer", ["0200-40126"]),
+    ("Lam Research", ["15-282056-00", "716-162898-005", "713-027299-002", "713-173271-001"]),
+    ("SPTS DSi-V", ["707095"]),
+]
+REFURB_FAQ = [
+    ("Can we order a single part?", "Yes, single pieces can be quoted. The minimum quantity and price depend on the part, and we tell you with the quote."),
+    ("We only have a used part, no drawing. Is that enough?", "For smaller parts, usually yes. We measure it and confirm the dimensions with you before machining. For large parts such as domes, please start with photos, dimensions or a drawing, because shipping them is slow and costly."),
+    ("Do you keep stock?", "No. Everything is made to order. Standard lead time is 30–60 days depending on complexity, and parts we have made before can ship sooner."),
+    ("What comes with the parts?", "A Certificate of Conformance (COC) with every lot and a dimensional report. NDA on your drawings is standard."),
+    ("Are you connected to the equipment makers?", "No. We are an independent manufacturer of OEM-compatible replacement parts. Brand names and part numbers are used for identification only."),
+]
+
+
+def refurb_page(parts):
+    path = "/en/refurbishers/"
+    title = "Ceramic parts for semiconductor equipment refurbishers | Bilateral Electronics"
+    desc = ("OEM-equivalent ceramic chamber parts for refurbished Applied Materials, Lam and SPTS tools, made from a part number, "
+            "a drawing or a used part. Single pieces quoted, COC with every lot, reply within 24 hours.")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Service", "name": "Ceramic parts for semiconductor equipment refurbishers", "description": desc, "url": SITE + path,
+         "serviceType": "OEM-equivalent ceramic replacement parts", "provider": ORG, "areaServed": "Worldwide"},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                             for q, a in REFURB_FAQ]}]}
+    by = {p["pn"]: p for p in parts}
+    rows = ""
+    for name, pns in REFURB_GROUPS:
+        for i, pn in enumerate(pns):
+            p = by.get(pn) or sys.exit("翻新商页引用的件号不在首页件号表里：" + pn)
+            rows += (f'<tr><td>{e(name) if i == 0 else ""}</td><td><a href="/en/oem-parts/{p["slug"]}/">{e(pn)}</a></td><td>{e(p["desc"])}</td></tr>\n')
+    faq = "".join(f"  <h3>{e(q)}</h3>\n  <p>{e(a)}</p>\n" for q, a in REFURB_FAQ)
+    h = head(title, desc, path, ld).replace('content="article"', 'content="website"')
+    h = h.replace("</style>", ".art h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:26px 0 0;max-width:780px}.art h3+p{margin-top:6px}</style>", 1)
+    mail = "mailto:sales@bilateral.top?subject=Ceramic%20parts%20for%20refurbished%20tools"
+    return h + f"""<main class="wrap art">
+  <p class="crumb"><a href="/en/">Home</a> / For refurbishers</p>
+  <h1>Ceramic parts for equipment refurbishers</h1>
+  <p class="lead">When a rebuild is waiting on one ceramic part, we can make it: from the OEM part number, a drawing, or the used part that came off the tool.</p>
+  <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a><span class="cta-line">or email <a href="{mail}">sales@bilateral.top</a></span></div>
+
+  <h2>What you can send us</h2>
+  <table class="grp"><tbody>
+    <tr><th style="width:34%">Part number and drawing</th><td>The fastest route. We quote within 24 hours.</td></tr>
+    <tr><th>Used part from a teardown</th><td>For smaller parts. We measure it and confirm the dimensions with you before machining.</td></tr>
+    <tr><th>Photos and a few dimensions</th><td>Enough for us to say whether we can make it and what comes next.</td></tr>
+    <tr><th>A parts list</th><td>Send the ceramic items from your rebuild list. We mark the ones we already make and quote the rest from drawings.</td></tr>
+  </tbody></table>
+
+  <h2>How a first order works</h2>
+  <ol>
+    <li>You send one or two parts that are slow or expensive to get.</li>
+    <li>We quote price and lead time within 24 hours, and confirm the material and grade.</li>
+    <li>We agree the acceptance criteria with you: critical dimensions, material, surface finish.</li>
+    <li>We make the first article and ship it with a COC and a dimensional report.</li>
+    <li>You check it on your bench or on the tool. Later orders follow the same drawing.</li>
+  </ol>
+  <p>More on this: <a href="/en/insights/first-article-inspection-ceramic-parts/">first-article inspection</a> and <a href="/en/insights/reverse-engineering-ceramic-chamber-parts/">making a part from a used sample</a>.</p>
+
+  <h2>Part numbers we already cross-reference</h2>
+  <table class="grp"><thead><tr><th style="width:30%">Tool</th><th style="width:26%">OEM part no.</th><th style="width:auto">Description</th></tr></thead><tbody>
+{rows}  </tbody></table>
+  <p>This is only a sample, and we also make parts for other tools from drawings. The full list, including NAURA, is in the <a href="/en/oem-parts/">part index</a>, or as a file sorted by tool model: <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.pdf">PDF</a>, <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.xlsx">Excel</a>.</p>
+
+  <h2>Price and lead time</h2>
+  <p>Typically 20–40% below what OEM-sourced ceramics cost, at the same material and grade. Lead time is 30–60 days depending on complexity.</p>
+
+  <h2>Working together in your region</h2>
+  <p>We sell direct and have no distributors outside China. If you refurbish or service tools for fabs in your region and would like to offer ceramic parts alongside, tell us which tools you cover.</p>
+
+  <h2>Common questions</h2>
+{faq}
+  <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a><span class="cta-line"><a href="/files/Bilateral_Company_Profile_EN.pdf">Company profile (PDF)</a></span></div>
+  <p class="legal">{e(LEGAL)}</p>
+</main>
+""" + FOOT
+
+
 def main():
     parts = B.load_parts()
+    d = ROOT / "en" / "refurbishers"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(refurb_page(parts), encoding="utf-8")
     base = ROOT / "en" / "insights"
     base.mkdir(parents=True, exist_ok=True)
     (base / "index.html").write_text(index_page(), encoding="utf-8")

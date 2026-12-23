@@ -196,4 +196,239 @@ ARTICLES = [
 <p>We already cross-reference nearly 40 OEM part numbers across Applied Materials, Lam Research, NAURA and SPTS, mapped to tool and chamber where known. You can browse them in the <a href="/en/oem-parts/">part index</a> or download the <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.pdf">cross-reference by tool model (PDF)</a>. Parts not on the list can still be quoted from a part number plus a drawing or sample.</p>
 """,
 },
+{
+"slug": "oem-vs-second-source-vs-used-ceramic-parts",
+"date": "2026-12-24",
+"title": "OEM, second source or used: what a ceramic chamber part really costs",
+"desc": "How to compare OEM, second-source and used ceramic chamber parts on cost per hour of service instead of purchase price, where each option makes sense, and what to ask before comparing quotes.",
+"kicker": "Buyer's guide",
+"pns": [],
+"body": """
+<p>Quotes for the same ceramic ring can be far apart, and the lowest one is not always the cheapest part. What matters on a production tool is what the part costs for every hour it runs, including the work of getting it qualified and the risk of it failing early. This is a simple way to compare an OEM part, a second-source part and a used one.</p>
+
+<h2>What you are really comparing</h2>
+<table class="grp"><thead><tr><th style="width:20%">Option</th><th style="width:27%">Strong point</th><th style="width:auto">What to watch</th></tr></thead><tbody>
+<tr><td>New, from the OEM</td><td>Known fit, no qualification work</td><td>Price, lead time, and whether the part is still supported for older tools</td></tr>
+<tr><td>New, second source</td><td>Lower price, made to order even when the OEM has stopped</td><td>One-time qualification; material and dimensions must be documented</td></tr>
+<tr><td>Used or surplus</td><td>Fast and cheap if the exact part is on a shelf</td><td>Unknown hours, hidden cracks, old deposits, no certificate</td></tr>
+</tbody></table>
+
+<h2>Work out cost per hour, not price per part</h2>
+<p>For any part that wears, compare this number:</p>
+<p><b>(part price + install and requalification cost) ÷ service life</b></p>
+<p>Here is an example with index numbers, taking the OEM price as 100:</p>
+<table class="grp"><thead><tr><th style="width:28%">&nbsp;</th><th style="width:22%">OEM</th><th style="width:25%">Second source</th><th style="width:auto">Used</th></tr></thead><tbody>
+<tr><td>Part price</td><td>100</td><td>70</td><td>35</td></tr>
+<tr><td>Extra qualification, per part</td><td>0</td><td>5</td><td>5</td></tr>
+<tr><td>Service life</td><td>1,000 h</td><td>1,000 h</td><td>300 h</td></tr>
+<tr><td><b>Cost per 100 h</b></td><td><b>10.0</b></td><td><b>7.5</b></td><td><b>13.3</b></td></tr>
+</tbody></table>
+<p>The numbers are only an illustration, but they show the pattern. A second source pays off when the part lasts as long as the original, so service life is the first thing to verify. A used part can be the most expensive option once you count how little life is left in it. Put your own prices and hours in and the ranking often changes.</p>
+
+<h2>Where each option makes sense</h2>
+<ul>
+<li><b>OEM:</b> tools still under a service contract or warranty that specifies OEM parts, and parts you replace so rarely that qualification is not worth the effort.</li>
+<li><b>Second source:</b> parts you buy again and again, parts with long OEM lead times, and parts for tools the OEM no longer supports well.</li>
+<li><b>Used or surplus:</b> parts that do not wear and are easy to inspect, or a stop-gap to get a tool back up while a new part is being made.</li>
+</ul>
+
+<h2>Questions to ask before comparing quotes</h2>
+<ol>
+<li>Is the material the same type and grade as the original, and is that stated on a certificate for the lot?</li>
+<li>Does the quote include a dimensional report with measured values?</li>
+<li>If the original part is coated or has a specified surface finish, is that included?</li>
+<li>How is the part cleaned and packed?</li>
+<li>What happens if the first article does not pass your inspection?</li>
+<li>Will the next order be made to the same drawing revision, by the same process?</li>
+</ol>
+
+<h2>How we quote</h2>
+<p>Bilateral makes OEM-equivalent ceramic parts to an OEM part number, a drawing or a used sample. Material and grade match the original, every lot ships with a Certificate of Conformance (COC) and dimensional report, and pricing is typically 20–40% below what OEM-sourced ceramics cost. Lead time is 30–60 days. See also our <a href="/en/insights/qualify-second-source-chamber-ceramics/">checklist for qualifying a second source</a>.</p>
+""",
+},
+{
+"slug": "first-article-inspection-ceramic-parts",
+"date": "2026-12-24",
+"title": "First-article inspection for replacement ceramic parts: what to measure and record",
+"desc": "What to agree before machining, which features to measure on a first-article ceramic part, how each is usually checked, what the report should contain, and how to run the on-tool trial.",
+"kicker": "Quality",
+"pns": [],
+"body": """
+<p>A first article is the first part made to a new drawing or by a new supplier, checked in full before anyone orders more. For ceramic chamber parts it is the cheapest insurance available: ceramics cannot be reworked by adding material, and a part that is slightly wrong in ten places is hard to diagnose once it is inside a chamber.</p>
+
+<h2>Agree these points before machining starts</h2>
+<ul>
+<li>Drawing number and revision, or the sample the part will be made from</li>
+<li>Critical-to-function dimensions: the five to ten features that decide fit and process result</li>
+<li>Datums, so both sides measure from the same place</li>
+<li>Material and grade, and the certificate that will come with the part</li>
+<li>Surface finish on each face, edge breaks, and which surfaces must stay as machined</li>
+<li>Cleaning, packing and part marking</li>
+</ul>
+<p>Mark the critical features on the drawing. A sheet where every dimension is critical usually means none of them gets special attention, and it raises the price.</p>
+
+<h2>What to measure, and how it is usually checked</h2>
+<table class="grp"><thead><tr><th style="width:32%">Feature</th><th style="width:34%">Typical method</th><th style="width:auto">Why it matters</th></tr></thead><tbody>
+<tr><td>Outer and inner diameters, thickness</td><td>CMM or micrometer</td><td>Fit to mating parts, gaps around the wafer</td></tr>
+<tr><td>Flatness and parallelism</td><td>Optical or CMM measurement on a supported part</td><td>Sealing, heat transfer, film uniformity</td></tr>
+<tr><td>Hole diameter and position</td><td>Pin gauges, vision system or CMM</td><td>Gas distribution, bolt and pin alignment</td></tr>
+<tr><td>Surface roughness</td><td>Profilometer, on the faces named in the drawing</td><td>Film adhesion, particles, sealing</td></tr>
+<tr><td>Edges and surfaces</td><td>Visual check under magnification with side light</td><td>Chips and fine cracks grow in service</td></tr>
+<tr><td>Material</td><td>Certificate for the lot, density check if needed</td><td>Etch rate, purity, electrical behaviour</td></tr>
+</tbody></table>
+<p>Ask for measured values rather than a list of ticks. “Pass” tells you nothing when you want to know whether the second lot matches the first.</p>
+
+<h2>What a useful report contains</h2>
+<ul>
+<li>Part number, drawing revision, lot or serial number and date</li>
+<li>Each critical dimension with nominal, tolerance and measured value</li>
+<li>The instrument used</li>
+<li>The material certificate for the same lot</li>
+<li>Any deviation, stated openly, with a decision from the customer</li>
+</ul>
+
+<h2>The on-tool trial</h2>
+<ol>
+<li>Fit the part cold and check gaps and seating before pumping down.</li>
+<li>Compare base pressure or leak rate with the last known good value.</li>
+<li>Run your normal seasoning, then check particles and film or etch uniformity against the baseline of the old part.</li>
+<li>Note the running hours when the part is removed, and keep it. A worn first article is the best evidence of how the design behaves.</li>
+</ol>
+<p>When the first article passes, freeze the drawing revision. Later lots can be checked on a reduced set of dimensions.</p>
+
+<h2>What we ship with every lot</h2>
+<p>Parts from Bilateral ship with a Certificate of Conformance (COC) and a dimensional report. If you send us your critical dimensions with the drawing, we report exactly those. We are happy to start with a single part.</p>
+""",
+},
+{
+"slug": "reverse-engineering-ceramic-chamber-parts",
+"date": "2026-12-24",
+"title": "Making a ceramic chamber part from a used sample: what can and can't be measured",
+"desc": "When there is no drawing, a used part can be measured and remade. What a worn ceramic part still tells you, what it doesn't, how to fill the gaps, and how to prepare and ship a sample safely.",
+"kicker": "Technical note",
+"pns": [],
+"body": """
+<p>Refurbishers and labs often have the part but not the drawing. A used ceramic part is a good starting point for a replacement, as long as everyone is clear about which features can be trusted. This note covers what we look for and what helps us most.</p>
+
+<h2>What a used part still tells you</h2>
+<ul>
+<li>Overall shape, bolt pattern, pin holes and locating features</li>
+<li>Thickness and diameters measured on areas that were covered or never faced the plasma</li>
+<li>Surface finish on protected faces</li>
+<li>The type of ceramic, from density and, where needed, composition analysis</li>
+</ul>
+
+<h2>What it doesn't</h2>
+<ul>
+<li><b>Worn faces.</b> A plasma-facing surface may have lost material. Its current height is the end of its life, not the design value.</li>
+<li><b>Rounded or chipped edges.</b> The original edge break is usually gone.</li>
+<li><b>Coated or deposited areas.</b> Film build-up makes a part look thicker, and removing it can take some ceramic with it.</li>
+<li><b>Tolerances.</b> A sample shows one value inside the tolerance band, never the band itself.</li>
+</ul>
+
+<h2>How to fill the gaps</h2>
+<ol>
+<li><b>Send more than one part if you can,</b> ideally one with few hours on it. Comparing two parts shows which dimensions moved with wear.</li>
+<li><b>Give us the mating dimensions.</b> The heater, pedestal or lid the part sits on is often easier to measure than the part, and it sets the fit.</li>
+<li><b>Tell us what the part has to do.</b> The gap to the wafer, the sealing face and the insulating distance are worth more than ten extra dimensions.</li>
+<li><b>Share any number you find on it.</b> A part number and tool model let us check against parts we have already mapped.</li>
+</ol>
+<p>We then confirm the dimensions and tolerances with you before anything is machined. Once agreed, they are the reference for every later order.</p>
+
+<h2>Drawing, photo or sample?</h2>
+<table class="grp"><thead><tr><th style="width:26%">You have</th><th style="width:auto">What we can do with it</th></tr></thead><tbody>
+<tr><td>Drawing (PDF, DWG, STEP)</td><td>Quote directly, usually within 24 hours</td></tr>
+<tr><td>Photos and a few dimensions</td><td>Say whether we can make it and give a first estimate</td></tr>
+<tr><td>Small used part</td><td>Measure it, then confirm the dimensions with you</td></tr>
+<tr><td>Large used part</td><td>Start from photos, dimensions or a drawing first; shipping a dome or large ring is slow, costly and risky</td></tr>
+</tbody></table>
+
+<h2>Before you ship a used part</h2>
+<p>Parts from implant, etch or CVD chambers can carry toxic or reactive residue. Have the part cleaned and decontaminated by a qualified service first, state in writing what process it came from, and check your own site rules and the carrier's rules. Please don't send contaminated parts. Pack ceramics so they cannot touch each other or the box wall, and mark which side faced the wafer.</p>
+
+<h2>Confidentiality</h2>
+<p>Customer drawings are covered by an NDA as standard. We make OEM-compatible replacement parts and do not copy OEM logos or markings.</p>
+""",
+},
+{
+"slug": "legacy-200mm-tool-ceramic-parts",
+"date": "2026-12-24",
+"title": "Ceramic parts for 200 mm and older tools: what to do when supply dries up",
+"desc": "A practical plan for fabs, labs and refurbishers running 150 mm and 200 mm tools whose ceramic parts are discontinued or on long lead times: rank the risk, capture drawings early, and set up a second source.",
+"kicker": "Legacy tools",
+"pns": ["0200-01009", "0200-18081", "0200-36630", "0200-36631", "0200-35081", "0010-24500", "0200-40126"],
+"body": """
+<p>Many power, MEMS, analog and research lines still run on 150 mm and 200 mm tools designed in the 1990s and early 2000s. The tools can be kept running for many more years. The ceramic parts inside them are the weak point: they wear or break, original suppliers drop them one at a time, and surplus stock gets thinner every year.</p>
+
+<h2>Step 1: find out which ceramic parts could stop you</h2>
+<p>List every ceramic part on each tool, then ask three questions about each one:</p>
+<ol>
+<li>How many do we use in a year, and how many are on the shelf?</li>
+<li>What is the lead time today, and is there more than one place to buy it?</li>
+<li>If the last one breaks, does the tool stop?</li>
+</ol>
+<p>The parts to deal with first are those where the shelf stock covers less time than the lead time and there is only one source.</p>
+
+<h2>Step 2: capture the design while you still have good parts</h2>
+<p>It is far easier to make a drawing from a new or lightly used part than from the last worn one. Keep one good part of each critical type as a master sample, and have it measured now. A confirmed drawing on file turns an emergency into a normal order. Our note on <a href="/en/insights/reverse-engineering-ceramic-chamber-parts/">making a part from a used sample</a> explains what can be measured.</p>
+
+<h2>Step 3: qualify a second source on one part</h2>
+<p>Start with a smaller, lower-risk part such as a nozzle, lift pin, insulator or cover plate. Check documentation, fit and service life, then move to the more expensive parts. The process is described in our <a href="/en/insights/qualify-second-source-chamber-ceramics/">second-source checklist</a>.</p>
+
+<h2>Step 4: order in sensible sets</h2>
+<p>Ceramic parts are made in batches, and part of the cost is setup. Ordering a year's use of a wear part, or combining several part numbers in one order, normally gives a better price than single emergency orders. Dense ceramic parts keep well on the shelf if they are packed and stored properly.</p>
+
+<h2>Part numbers for 150 mm and 200 mm tools we already cross-reference</h2>
+{PARTS}
+<p>This is only a sample of what we make. If your part is not listed, send the part number, the tool model and a drawing or photo.</p>
+
+<h2>What to send us</h2>
+<ul>
+<li>Tool make and model, chamber type and wafer size</li>
+<li>OEM part number if you have it</li>
+<li>Drawing, photos with dimensions, or a small used part</li>
+<li>Yearly usage, so we can suggest an order size</li>
+</ul>
+<p>We quote within 24 hours. Parts are made to order in 30–60 days and ship with a COC and dimensional report.</p>
+""",
+},
+{
+"slug": "applied-materials-part-number-guide",
+"date": "2026-12-24",
+"title": "Reading Applied Materials part numbers: what 0200, 0021 and 0010 usually tell you",
+"desc": "What the first four digits of an Applied Materials part number usually indicate, how to search a number correctly, why the revision matters, and what else you need before ordering a replacement ceramic part.",
+"kicker": "Reference",
+"pns": ["0200-01009", "0200-02398", "0200-00299", "0021-95245", "0020-45231", "0010-24500"],
+"body": """
+<p>If you maintain or refurbish Applied Materials tools, you search for parts by number. The number itself carries a small amount of information, and knowing how to read it saves time when a listing is badly described. The patterns below come from how parts are described in public listings. They are not an official Applied Materials definition, and there are exceptions.</p>
+
+<h2>The first four digits</h2>
+<table class="grp"><thead><tr><th style="width:18%">Prefix</th><th style="width:auto">What it usually is</th></tr></thead><tbody>
+<tr><td>0200-</td><td>Ceramic, quartz and other insulating parts: domes, rings, nozzles, covers, lift pins, insulators</td></tr>
+<tr><td>0020- and 0021-</td><td>Individually machined parts, mostly metal: shields, shutter disks, cover rings, clamps. Some quartz parts appear here too</td></tr>
+<tr><td>0010-</td><td>Assemblies made of several parts, such as heaters, pedestals and polishing heads</td></tr>
+</tbody></table>
+<p>So a number starting with 0200- is a good hint that you are looking at a ceramic or quartz part, even when the listing only says “ring”.</p>
+
+<h2>Examples we cross-reference</h2>
+{PARTS}
+
+<h2>What the number does not tell you</h2>
+<ul>
+<li><b>The revision.</b> The same number can exist in several revisions with different dimensions or coatings. If the label or the part shows a revision, include it.</li>
+<li><b>Wafer size and chamber.</b> Two parts with neighbouring numbers can belong to different chambers. Check the tool model and wafer size.</li>
+<li><b>Replacement numbers.</b> Parts are sometimes superseded. If a number returns nothing, look for it in older parts lists or on the part itself.</li>
+</ul>
+
+<h2>Search tips</h2>
+<ul>
+<li>Search with and without the hyphen, and with the number in quotation marks.</li>
+<li>Add the chamber name (Ultima, DxZ, Vectra, Encore) if the number alone gives too many results.</li>
+<li>Compare photos before ordering. Descriptions on surplus listings are often copied from one another.</li>
+</ul>
+
+<h2>What to send with the number</h2>
+<p>For a ceramic replacement we need the part number and, wherever possible, a drawing or a used part. The number alone tells us what the part is, but not every dimension. See our <a href="/en/oem-parts/">list of cross-referenced part numbers</a>, or send us yours and we will check it.</p>
+""",
+},
 ]

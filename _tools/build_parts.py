@@ -65,6 +65,36 @@ GLOSSARY = [
 PROC_ZH = [("Ion Implant", "离子注入"), ("ESC / Chuck", "静电卡盘"), ("Transfer", "传输"),
            ("Robot", "机械手"), ("Heater", "加热器"), ("Etch", "刻蚀")]
 
+# 件号 → (英文机台/腔体, 中文机台/腔体, 晶圆尺寸)。来自公开资料里同一件号的写法（见 files/Bilateral_OEM_Cross_Reference_by_Model.xlsx，状态为 Confirmed 的）；
+# 没确认机台的件号不写，页面上就不出现这一行。
+TOOLS = {
+    "0200-01009": ("Centura Ultima HDP-CVD", "Centura Ultima HDP-CVD", "200 mm"),
+    "0200-18081": ("Centura Ultima HDP-CVD (low-profile cover)", "Centura Ultima HDP-CVD（低位盖板）", "200 mm"),
+    "0200-18109": ("Centura 5200 HDP-CVD", "Centura 5200 HDP-CVD", ""),
+    "0200-18093": ("Centura Ultima HDP-CVD (side gas nozzle)", "Centura Ultima HDP-CVD（侧气体喷嘴）", ""),
+    "0200-36630": ("DxZ CVD chamber (heater cover plate)", "DxZ CVD 腔体（加热器盖板）", "200 mm"),
+    "0200-36631": ("DxZ CVD chamber (dimpled heater cover plate)", "DxZ CVD 腔体（带凸点的加热器盖板）", "200 mm"),
+    "0200-40126": ("VHP+ transfer robot (thin blade, without pocket)", "VHP+ 传输机械手（薄型叶片，无凹槽）", "150 / 200 mm"),
+    "0010-24500": ("Mirra CMP, Titan Profiler head", "Mirra CMP，Titan Profiler 研磨头", "200 mm"),
+    "0200-02398": ("TxZ CVD chamber, SST heater", "TxZ CVD 腔体，不锈钢加热器", "300 mm"),
+    "0200-35081": ("Centura EPI (pre-heat ring)", "Centura EPI（预热环）", "200 mm"),
+    "0200-06870": ("PVD W chamber, CleanCoat kit", "PVD W 腔体，CleanCoat 套件", "300 mm"),
+    "0200-01006": ('HDP-CVD (14" ID dome)', "HDP-CVD（内径 14 英寸穹顶）", ""),
+    "0021-95245": ("PVD Ti, Impulse cover ring", "PVD Ti，Impulse 盖环", "300 mm"),
+    "0020-45231": ("Endura Encore TaN PVD", "Endura Encore TaN PVD", ""),
+    "0021-64644": ("PVD Versa, CleanCoat 1-piece shield", "PVD Versa，CleanCoat 一体式防着板", "300 mm"),
+    "0200-20217": ("Endura Vectra IMP PVD (coil feedthrough)", "Endura Vectra IMP PVD（线圈馈通件）", ""),
+    "0200-00299": ("Endura Vectra IMP PVD (coil support)", "Endura Vectra IMP PVD（线圈支撑）", ""),
+    "0200-20175": ("Endura Vectra IMP PVD (coil support)", "Endura Vectra IMP PVD（线圈支撑）", ""),
+    "707095": ("DSi-V etch module", "DSi-V 刻蚀模块", ""),
+}
+# 件号 → 英文技术文章（slug, 标题），en 件号页上放一个链接
+GUIDES = {pn: g for g, pns in {
+    ("ultima-hdp-cvd-ceramic-parts", "Ultima HDP-CVD ceramic parts"): ["0200-01009", "0200-18093", "0200-18081", "0200-18109", "0200-01006"],
+    ("dxz-txz-cvd-heater-cover-plates-lift-pins", "DxZ and TxZ CVD cover plates and lift pins"): ["0200-36630", "0200-36631", "0200-02398"],
+    ("endura-pvd-ceramic-parts", "Endura PVD ceramic parts"): ["0200-00299", "0200-20175", "0200-20217", "0200-06870", "0021-95245", "0020-45231", "0021-64644"],
+}.items() for pn in pns}
+
 GTAG = """<!-- Google 代码：GA4 + Google Ads，与首页一致 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3X69MHYF3K"></script>
 <script>
@@ -151,7 +181,7 @@ T = {
   "site": "上海百兰朵电子科技",
   "cta": "询价这个件号 →", "cta_idx": "发件号 / 图纸询价 →", "or_mail": "或发邮件至",
   "h_spec": "基本信息", "h_cap": "制造与交付", "h_how": "怎么询价", "h_rel": "{b} 其他可对照件号",
-  "k": ["设备品牌", "原厂件号", "部件名称", "制程 / 机台", "供货方式", "材料"],
+  "k": ["设备品牌", "原厂件号", "部件名称", "制程", "适用机台 / 腔体", "晶圆尺寸", "供货方式", "材料"],
   "v_supply": "OEM 同等替换件，按订单定制生产，不备现货",
   "v_mat": "按与原厂件相同的材料与等级制造，报价时确认",
   "ck": ["加工公差", "平面度", "最小孔径", "常规交期", "随货文件", "质量体系", "制造商"],
@@ -170,7 +200,7 @@ T = {
   "site": "Shanghai Bilateral Electronics",
   "cta": "Request a quote for this part →", "cta_idx": "Send a part number or drawing →", "or_mail": "or email",
   "h_spec": "Part details", "h_cap": "Manufacturing and delivery", "h_how": "How to order", "h_rel": "Other {b} part numbers we cross-reference",
-  "k": ["OEM brand", "OEM part number", "Description", "Process / tool", "Supply type", "Material"],
+  "k": ["OEM brand", "OEM part number", "Description", "Process", "Tool / chamber", "Wafer size", "Supply type", "Material"],
   "v_supply": "OEM-equivalent replacement, made to order (not stocked)",
   "v_mat": "Same material and grade as the OEM part; confirmed at quotation",
   "ck": ["Machining tolerance", "Flatness", "Minimum hole diameter", "Standard lead time", "Documentation", "Quality system", "Manufacturer"],
@@ -299,7 +329,8 @@ def part_page(lang, p, parts):
         proc = zh_proc(p["proc"])
         name = f"{desc}（{zn}）" if zn else desc
         title = f"{B['short']} {pn} 替换件 — {name} | 上海百兰朵"
-        mdesc = (f"{bname} 原厂件号 {pn}（{name}）的 OEM 同等替换件，上海百兰朵按订单定制生产。"
+        fit = [re.sub(r"\s*[（(][^（(]*[）)]$", "", x) for x in TOOLS.get(pn, ("", "", ""))]
+        mdesc = (f"{bname} 原厂件号 {pn}（{name}）的 OEM 同等替换件" + (f"，用于 {fit[1]}" if fit[1] else "") + "，上海百兰朵按订单定制生产。"
                  f"加工公差 {FACTS['tol']}，平面度可达 {FACTS['flat']}，常规交期 30–60 天，每批附 COC。")
         h1 = f'{e(bname)} <span class="pn">{e(pn)}</span> 替换件'
         sub = e(name) + (f" · {e(proc)}" if proc else "")
@@ -312,7 +343,8 @@ def part_page(lang, p, parts):
         proc = p["proc"]
         name = desc
         title = f"{B['short']} {pn} Replacement — {desc} | Bilateral Electronics"
-        mdesc = (f"OEM-equivalent replacement for {bname} part number {pn} ({desc}), made to order by Shanghai Bilateral Electronics. "
+        fit = [re.sub(r"\s*[（(][^（(]*[）)]$", "", x) for x in TOOLS.get(pn, ("", "", ""))]
+        mdesc = (f"OEM-equivalent replacement for {bname} part number {pn} ({desc})" + (f" for {fit[0]}" if fit[0] else "") + ", made to order by Shanghai Bilateral Electronics. "
                  f"Tolerance {FACTS['tol']}, flatness to {FACTS['flat']}, lead time 30–60 days, COC with every lot.")
         h1 = f'{e(bname)} <span class="pn">{e(pn)}</span> replacement part'
         sub = e(desc) + (f" · {e(proc)}" if proc else "")
@@ -337,7 +369,10 @@ def part_page(lang, p, parts):
             {"@type": "ListItem", "position": 2, "name": t["crumb_idx"], "item": SITE + t["idx"]},
             {"@type": "ListItem", "position": 3, "name": f"{B['short']} {pn}", "item": SITE + path}]}]}
 
-    spec_vals = [e(bname), f'<span class="mono">{e(pn)}</span>', e(name), e(proc) if proc else None, e(t["v_supply"]), e(t["v_mat"])]
+    tool_en, tool_zh, wafer = TOOLS.get(pn, ("", "", ""))
+    tool = tool_zh if lang == "zh" else tool_en
+    spec_vals = [e(bname), f'<span class="mono">{e(pn)}</span>', e(name), e(proc) if proc else None, e(tool) if tool else None,
+                 e(wafer) if wafer else None, e(t["v_supply"]), e(t["v_mat"])]
     spec = "".join(f"<tr><th>{e(k)}</th><td>{v}</td></tr>\n" for k, v in zip(t["k"], spec_vals) if v)
     cap_vals = cv + [t["cv_doc"], t["cv_q"], t["cv_mfr"]]
     cap = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>\n" for k, v in zip(t["ck"], cap_vals))
@@ -349,6 +384,8 @@ def part_page(lang, p, parts):
             f'<li><a href="{t["idx"]}{q["slug"]}/"><span class="mono">{e(q["pn"])}</span>{e(q["desc"])}</a></li>\n' for q in rel)
         rel_html = f'<h2>{e(t["h_rel"].format(b=B["short"]))}</h2>\n<ul class="rel">\n{items}</ul>\n'
     other = alt_en if lang == "zh" else alt_zh
+    g = GUIDES.get(pn) if lang == "en" else None
+    guide = (f'  <p style="margin-top:18px;font-size:15px">Related guide: <a href="/en/insights/{g[0]}/">{e(g[1])}</a></p>\n\n' if g else "")
 
     return (head(lang, title, mdesc, path, alt_zh, alt_en, ld) + top(lang, other, inq, pn) + f"""<main class="wrap">
   <p class="crumb"><a href="{t['home']}">{e(t['crumb_home'])}</a> / <a href="{t['idx']}">{e(t['crumb_idx'])}</a> / {e(B['short'])} {e(pn)}</p>
@@ -361,7 +398,7 @@ def part_page(lang, p, parts):
   <table>
 {spec}  </table>
 
-  <h2>{e(t['h_cap'])}</h2>
+{guide}  <h2>{e(t['h_cap'])}</h2>
   <table>
 {cap}  </table>
 
@@ -451,6 +488,11 @@ def sitemap(parts):
         out += url("/en/insights/", [], "0.6")
         for d in sorted(p for p in ins.iterdir() if (p / "index.html").exists()):
             out += url(f"/en/insights/{d.name}/", [], "0.6")
+    if (ROOT / "en" / "refurbishers" / "index.html").exists():
+        out += url("/en/refurbishers/", [], "0.8")
+    # 繁體專題頁（tw/ 底下的子目錄）
+    for d in sorted(p for p in (ROOT / "tw").iterdir() if (p / "index.html").exists()):
+        out += url(f"/tw/{d.name}/", [], "0.7")
     return out + "</urlset>\n"
 
 

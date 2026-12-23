@@ -104,6 +104,17 @@ seg.addEventListener('click',function(e){var b=e.target.closest&&e.target.closes
 """
 
 
+# 材料區塊下方的繁體專題頁連結（內容見 _tools/tw_content.py）
+TOPIC_LINKS = """
+      <p style="margin-top:34px;font-size:15.5px;line-height:2.1">依需求看加工說明：
+        <a href="/tw/ceramic-machining/" style="border-bottom:1px solid var(--red)">精密陶瓷加工</a>　
+        <a href="/tw/alumina-ceramic-machining/" style="border-bottom:1px solid var(--red)">氧化鋁加工</a>　
+        <a href="/tw/silicon-carbide-machining/" style="border-bottom:1px solid var(--red)">碳化矽加工</a>　
+        <a href="/tw/zirconia-ceramic/" style="border-bottom:1px solid var(--red)">氧化鋯優缺點</a>　
+        <a href="/tw/machinable-ceramic/" style="border-bottom:1px solid var(--red)">可加工陶瓷</a></p>
+"""
+
+
 def main():
     src = SRC.read_text(encoding="utf-8")
     cmap, phrases = load_tables(src)
@@ -134,6 +145,8 @@ def main():
     body = body.replace("zh-CN", "zh-TW")
     body = body.replace("https://bilateral.top/?sent=1#contact", "https://bilateral.top/tw/?sent=1#contact")
     body = convert_body(body, conv)
+    body = must_sub(r'(<section id="materials">.*?)(\n    </div>\s*</section>)',
+                    lambda m: m.group(1) + TOPIC_LINKS.rstrip("\n") + m.group(2), body, "材料區塊連結")
     body = must_sub(r"</body>", LANG_NAV + "</body>", body, "</body>")
 
     html = head + body
