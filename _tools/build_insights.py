@@ -158,6 +158,7 @@ REFURB_GROUPS = [
 REFURB_FAQ = [
     ("Can we order a single part?", "Yes, single pieces can be quoted. The minimum quantity and price depend on the part, and we tell you with the quote."),
     ("We only have a used part, no drawing. Is that enough?", "For smaller parts, usually yes. We measure it and confirm the dimensions with you before machining. For large parts such as domes, please start with photos, dimensions or a drawing, because shipping them is slow and costly."),
+    ("Can you repair a worn part instead of making a new one?", "Often, yes. Parts such as ceramic rings and silicon carbide plates can be reground, polished or refinished, depending on wear depth and remaining thickness. Send photos and dimensions first, and we tell you whether a repair or a new part makes more sense."),
     ("Do you keep stock?", "No. Everything is made to order. Standard lead time is 30–60 days depending on complexity, and parts we have made before can ship sooner."),
     ("What comes with the parts?", "A Certificate of Conformance (COC) with every lot and a dimensional report. NDA on your drawings is standard."),
     ("Are you connected to the equipment makers?", "No. We are an independent manufacturer of OEM-compatible replacement parts. Brand names and part numbers are used for identification only."),
@@ -195,6 +196,7 @@ def refurb_page(parts):
     <tr><th style="width:34%">Part number and drawing</th><td>The fastest route. We quote within 24 hours.</td></tr>
     <tr><th>Used part from a teardown</th><td>For smaller parts. We measure it and confirm the dimensions with you before machining.</td></tr>
     <tr><th>Photos and a few dimensions</th><td>Enough for us to say whether we can make it and what comes next.</td></tr>
+    <tr><th>A worn part to repair</th><td>Rings and SiC plates can often be refinished. Start with photos and the remaining thickness.</td></tr>
     <tr><th>A parts list</th><td>Send the ceramic items from your rebuild list. We mark the ones we already make and quote the rest from drawings.</td></tr>
   </tbody></table>
 
@@ -212,6 +214,16 @@ def refurb_page(parts):
   <table class="grp"><thead><tr><th style="width:30%">Tool</th><th style="width:26%">OEM part no.</th><th style="width:auto">Description</th></tr></thead><tbody>
 {rows}  </tbody></table>
   <p>This is only a sample, and we also make parts for other tools from drawings. The full list, including NAURA, is in the <a href="/en/oem-parts/">part index</a>, or as a file sorted by tool model: <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.pdf">PDF</a>, <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.xlsx">Excel</a>.</p>
+
+  <h2>Other parts we make for rebuilds</h2>
+  <ul>
+    <li>Robot blades, end effectors and lift pins</li>
+    <li>SiC and SiC-coated graphite wafer carriers</li>
+    <li>Porous ceramic vacuum chucks</li>
+    <li>Ceramic screws, insulators and spacers</li>
+    <li>Quartz tubes, tanks, windows and rings</li>
+    <li>Metal trays, bases and fixtures, and PEEK / PTFE parts</li>
+  </ul>
 
   <h2>Price and lead time</h2>
   <p>Typically 20–40% below what OEM-sourced ceramics cost, at the same material and grade. Lead time is 30–60 days depending on complexity.</p>

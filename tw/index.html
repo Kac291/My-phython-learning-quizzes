@@ -824,7 +824,7 @@ body.loaded .curtain{opacity:0;visibility:hidden;pointer-events:none}
    "name": "你们做哪些材料？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "氧化铝（Al₂O₃）、碳化硅（SiC）、氮化铝（AlN）、氮化硅（Si₃N₄）、氧化锆（ZrO₂）、石英（SiO₂）等超硬陶瓷材料，配方、烧结到精加工全流程自主可控。"
+    "text": "以氧化铝（Al₂O₃，96%、99%、99.5% 及以上）、碳化硅（SiC）和石英（SiO₂）为主，也做氮化铝（AlN）、氮化硅（Si₃N₄）、氮化硼（BN）、氧化锆（ZrO₂）、多孔陶瓷、碳化硅涂层石墨和单晶硅零件。"
    }
   },
   {
@@ -869,10 +869,34 @@ body.loaded .curtain{opacity:0;visibility:hidden;pointer-events:none}
   },
   {
    "@type": "Question",
+   "name": "能做多孔陶瓷吸盘、可加工陶瓷和陶瓷螺钉吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。多孔（微孔）陶瓷吸盘、可加工陶瓷零件，以及 M4 等规格的陶瓷螺钉都可以按图纸或来样制作，最终以图纸评审为准。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "磨损的陶瓷件可以修复吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以评估。陶瓷环、碳化硅盘这类零件可以修磨、抛光或修复，能不能修要看磨损深度和剩余厚度。请先发照片和尺寸，不用急着寄件。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "最大能做多大的零件？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "做过的较大零件包括直径 800 mm 的氧化铝圆盘、直径 430 mm 的碳化硅圆盘和长约 2.3 m 的石英管。其他尺寸请发图纸，我们评估后答复。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "除了陶瓷件，还做金属件吗？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "做。除陶瓷零部件外，也加工 PVD 腔体用的防着板（Shield）、压环（Clamp Ring）、挡片（Shutter Disc）等金属件。"
+    "text": "做。金属件包括 PVD 腔体用的防着板（Shield）、压环（Clamp Ring）、挡片（Shutter Disc），以及载盘、机械手指、底座和治具；也加工 PEEK、特氟龙等工程塑料零件。"
    }
   },
   {
@@ -1075,8 +1099,8 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
   <section id="materials">
     <div class="wrap">
       <div class="kicker rv"><span class="no">02</span><span class="t">Materials Index</span><span class="t-zh">材料</span></div>
-      <h2 class="display rv"><span data-zh="九种超硬陶瓷，" data-en="Nine ultra-hard ceramics,">九種超硬陶瓷，</span><br><span data-zh="从粉体到成品" data-en="controlled from powder to part">從粉體到成品</span><span class="red">。</span></h2>
-      <p class="lede rv" data-zh="覆盖半导体制造所需的主要陶瓷材料体系，配方、烧结与精加工全流程自主可控。" data-en="Covering the principal ceramic systems of semiconductor manufacturing — formulation, sintering and finishing all under one roof.">覆蓋半導體製造所需的主要陶瓷材料體系，配方、燒結與精加工全流程自主可控。</p>
+      <h2 class="display rv"><span data-zh="九种陶瓷材料，" data-en="Nine ceramic materials,">九種陶瓷材料，</span><br><span data-zh="从坯料到成品" data-en="from blank to finished part">從坯料到成品</span><span class="red">。</span></h2>
+      <p class="lede rv" data-zh="覆盖半导体设备常用的陶瓷材料，按图纸或来样加工，精加工与检测在自有工厂完成。" data-en="The ceramics semiconductor equipment relies on, machined to your drawing or sample — finishing and inspection done in our own plant.">覆蓋半導體設備常用的陶瓷材料，按圖面或來樣加工，精加工與檢測在自有工廠完成。</p>
       <div class="mat-table rv" style="margin-top:clamp(40px,6vh,70px)">
         <div class="mat-row"><span class="idx">M-01</span><span class="formula">Al₂O₃</span><span class="name" data-zh="氧化铝" data-en="Alumina">氧化鋁</span><span class="prop" data-zh="耐高温、耐等离子刻蚀 — 腔体部件首选" data-en="Plasma-etch &amp; heat resistant — the chamber-part standard">耐高溫、耐電漿蝕刻 — 腔體零件首選</span></div>
         <div class="mat-row"><span class="idx">M-02</span><span class="formula">SiC</span><span class="name" data-zh="碳化硅" data-en="Silicon Carbide">碳化矽</span><span class="prop" data-zh="高导热、高刚性 — 高温载具与环类部件" data-en="High conductivity &amp; stiffness — carriers and rings">高導熱、高剛性 — 高溫載具與環類零件</span></div>
@@ -1085,7 +1109,7 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
         <div class="mat-row"><span class="idx">M-05</span><span class="formula">B₄C</span><span class="name" data-zh="碳化硼" data-en="Boron Carbide">碳化硼</span><span class="prop" data-zh="超高硬度 — 耐磨件与离子注入应用" data-en="Ultra-hard — wear parts and ion implantation">超高硬度 — 耐磨件與離子佈植應用</span></div>
         <div class="mat-row"><span class="idx">M-06</span><span class="formula">BN</span><span class="name" data-zh="氮化硼" data-en="Boron Nitride">氮化硼</span><span class="prop" data-zh="易加工、耐高温 — 优良脱模与绝缘性能" data-en="Machinable, refractory — release &amp; insulation">易加工、耐高溫 — 優良脫模與絕緣性能</span></div>
         <div class="mat-row"><span class="idx">M-07</span><span class="formula">SiO₂</span><span class="name" data-zh="石英 / 氧化硅" data-en="Quartz / Fused Silica">石英 / 氧化矽</span><span class="prop" data-zh="低膨胀、高透光 — 光学与扩散工艺" data-en="Low expansion, transparent — optics &amp; diffusion">低膨脹、高透光 — 光學與擴散製程</span></div>
-        <div class="mat-row"><span class="idx">M-08</span><span class="formula">Mg₂Al₄Si₅O₁₈</span><span class="name" data-zh="堇青石" data-en="Cordierite">堇青石</span><span class="prop" data-zh="近零热膨胀 — 精密光学治具理想材料" data-en="Near-zero expansion — for precision optical fixtures">近零熱膨脹 — 精密光學治具理想材料</span></div><div class="mat-row"><span class="idx">M-09</span><span class="formula">ZrO₂</span><span class="name" data-zh="氧化锆" data-en="Zirconia">氧化鋯</span><span class="prop" data-zh="高韧性、高强度、抗热震 — 结构与耐磨部件" data-en="High toughness &amp; strength, thermal-shock resistant — structural and wear parts">高韌性、高強度、抗熱震 — 結構與耐磨零件</span></div>
+        <div class="mat-row"><span class="idx">M-08</span><span class="formula">Porous</span><span class="name" data-zh="多孔陶瓷" data-en="Porous Ceramic">多孔陶瓷</span><span class="prop" data-zh="透气、吸附均匀 — 真空吸盘与吸附盘" data-en="Air-permeable, even holding — vacuum chucks and plates">透氣、吸附均勻 — 真空吸盤與吸附盤</span></div><div class="mat-row"><span class="idx">M-09</span><span class="formula">ZrO₂</span><span class="name" data-zh="氧化锆" data-en="Zirconia">氧化鋯</span><span class="prop" data-zh="高韧性、高强度、抗热震 — 结构与耐磨部件" data-en="High toughness &amp; strength, thermal-shock resistant — structural and wear parts">高韌性、高強度、抗熱震 — 結構與耐磨零件</span></div>
       </div>
       <p style="margin-top:34px;font-size:15.5px;line-height:2.1">依需求看加工說明：
         <a href="/tw/ceramic-machining/" style="border-bottom:1px solid var(--red)">精密陶瓷加工</a>　
@@ -1170,17 +1194,17 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
         <div class="work rv" data-img="/img/p08.webp" data-cap="ALUMINA CERAMIC DOME">
           <div class="im"><img src="/img/p08.webp" alt="氧化鋁陶瓷製品" loading="lazy"></div>
           <div class="cap"><h3 data-zh="氧化铝陶瓷制品" data-en="Alumina Ceramics">氧化鋁陶瓷製品</h3><span class="mono">P-01 / Al₂O₃</span></div>
-          <p class="sub" data-zh="Ceramic Dome · Cover Ring · 腔体绝缘件" data-en="Ceramic dome · cover ring · chamber insulators">Ceramic Dome · Cover Ring · 腔體絕緣件</p>
+          <p class="sub" data-zh="Ceramic Dome · 压环 / 聚焦环 · 陶瓷盘 · 绝缘件" data-en="Domes · cover / focus rings · discs · insulators">Ceramic Dome · 壓環 / 聚焦環 · 陶瓷盤 · 絕緣件</p>
         </div>
         <div class="work rv" data-img="/img/p09.webp" data-cap="SILICON CARBIDE RING">
           <div class="im"><img src="/img/p09.webp" alt="碳化矽陶瓷製品" loading="lazy"></div>
           <div class="cap"><h3 data-zh="碳化硅陶瓷制品" data-en="SiC Ceramics">碳化矽陶瓷製品</h3><span class="mono">P-02 / SiC</span></div>
-          <p class="sub" data-zh="SiC Ring · SiC Cover · 高温载具" data-en="SiC ring · SiC cover · high-temp carriers">SiC Ring · SiC Cover · 高溫載具</p>
+          <p class="sub" data-zh="SiC 载盘 · SiC 环 · 托盘 · 盖板" data-en="SiC wafer carriers · rings · trays · covers">SiC 載盤 · SiC 環 · 托盤 · 蓋板</p>
         </div>
         <div class="work rv" data-img="/img/p10.webp" data-cap="ALN HEATER PLATE">
           <div class="im"><img src="/img/p10.webp" alt="氮化鋁陶瓷製品" loading="lazy"></div>
           <div class="cap"><h3 data-zh="氮化铝陶瓷制品" data-en="AlN Ceramics">氮化鋁陶瓷製品</h3><span class="mono">P-03 / AlN</span></div>
-          <p class="sub" data-zh="Cover Plate · Heater · 静电卡盘部件" data-en="Cover plate · heater · ESC components">Cover Plate · Heater · 靜電夾盤零件</p>
+          <p class="sub" data-zh="Cover Plate · Heater · 陶瓷盘" data-en="Cover plate · heater · ceramic discs">Cover Plate · Heater · 陶瓷盤</p>
         </div>
         <div class="work rv" data-img="/img/p11.webp" data-cap="HEATER / SUSCEPTOR">
           <div class="im"><img src="/img/p11.webp" alt="加熱器載盤" loading="lazy"></div>
@@ -1190,12 +1214,12 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
         <div class="work rv" data-img="/img/p12.webp" data-cap="SHOWER HEAD — MICRO-HOLE ARRAY">
           <div class="im"><img src="/img/p12.webp" alt="精密加工件" loading="lazy"></div>
           <div class="cap"><h3 data-zh="精密加工件" data-en="Precision Machined">精密加工件</h3><span class="mono">P-05 / MACHINED</span></div>
-          <p class="sub" data-zh="Shower Head · Nozzle · Lift Pin · Robot Blade" data-en="Shower head · nozzle · lift pin · robot blade">Shower Head · Nozzle · Lift Pin · Robot Blade</p>
+          <p class="sub" data-zh="Shower Head · Nozzle · Lift Pin · 陶瓷手指 / 手臂" data-en="Shower head · nozzle · lift pin · robot blade / end effector">Shower Head · Nozzle · Lift Pin · 陶瓷手指 / 手臂</p>
         </div>
         <div class="work rv" data-img="/img/p13.webp" data-cap="WAFER CARRIER">
           <div class="im"><img src="/img/p13.webp" alt="晶圓載具" loading="lazy"></div>
           <div class="cap"><h3 data-zh="晶圆载具 / 治具" data-en="Wafer Carriers &amp; Fixtures">晶圓載具 / 治具</h3><span class="mono">P-06 / CARRIER</span></div>
-          <p class="sub" data-zh="RTA Graphite 盘 · 光罩治具 · 定制治具" data-en="RTA graphite susceptor · photomask &amp; custom fixtures">RTA Graphite 盤 · 光罩治具 · 訂製治具</p>
+          <p class="sub" data-zh="SiC / 石墨载盘 · 多孔陶瓷吸盘 · 定制治具" data-en="SiC &amp; graphite carriers · porous vacuum chucks · custom fixtures">SiC / 石墨載盤 · 多孔陶瓷吸盤 · 訂製治具</p>
         </div>
       </div>
     </div>
@@ -1317,13 +1341,16 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
         <div class="faq-item"><h3 data-zh="你们是原厂吗？和 AMAT / NAURA / LAM / SPTS 是什么关系？" data-en="Are you the OEM? What is your relationship to AMAT / NAURA / LAM / SPTS?">你們是原廠嗎？和 AMAT / NAURA / LAM / SPTS 是什麼關係？</h3><p data-zh="上海百兰朵是独立的半导体陶瓷零部件制造商，生产与原厂同材料、同等级的 OEM 兼容替换件。文中所有品牌与件号均为各自所有者的商标，仅用于型号识别；我们与原始设备制造商无隶属、授权或背书关系。" data-en="Shanghai Bilateral Electronics is an independent manufacturer of semiconductor ceramic components, producing OEM-equivalent replacement parts built to the same material and grade. All brand names and part numbers are trademarks of their respective owners, used for identification only; we are not affiliated with, authorized by, or endorsed by the original equipment manufacturers.">上海百蘭朵是獨立的半導體陶瓷零組件製造商，生產與原廠同材料、同等級的 OEM 相容替換件。文中所有品牌與料號均為各自所有者的商標，僅用於型號識別；我們與原始設備製造商無隸屬、授權或背書關係。</p></div>
         <div class="faq-item"><h3 data-zh="提供材料合格证（COC）吗？" data-en="Do you provide a Certificate of Conformance (COC)?">提供材料合格證（COC）嗎？</h3><p data-zh="提供。每一批次都随附材料合格证（COC），证明材料与等级符合要求。" data-en="Yes. Every lot ships with a Certificate of Conformance (COC) verifying that material and grade meet specification.">提供。每一批次都隨附材料合格證（COC），證明材料與等級符合要求。</p></div>
         <div class="faq-item"><h3 data-zh="能按原厂件号或图纸定制吗？" data-en="Can you make parts to an OEM part number or to my drawing?">能按原廠料號或圖面訂製嗎？</h3><p data-zh="可以。提供原厂件号即可对照到同等替换件；也支持按图纸或来样全定制开发，常规加工公差 ±0.02–0.1 mm，平面度可达 1 μm，最小孔径 0.1 mm。" data-en="Yes. Provide an OEM part number for a cross-referenced equivalent, or we custom-develop from your drawing or sample, with machining tolerances of ±0.02–0.1 mm, flatness down to 1 μm and holes as small as 0.1 mm.">可以。提供原廠料號即可對照到同等替換件；也支援按圖面或來樣全訂製開發，常規加工公差 ±0.02–0.1 mm，平面度可達 1 μm，最小孔徑 0.1 mm。</p></div>
-        <div class="faq-item"><h3 data-zh="你们做哪些材料？" data-en="What materials do you work with?">你們做哪些材料？</h3><p data-zh="氧化铝（Al₂O₃）、碳化硅（SiC）、氮化铝（AlN）、氮化硅（Si₃N₄）、氧化锆（ZrO₂）、石英（SiO₂）等超硬陶瓷材料，配方、烧结到精加工全流程自主可控。" data-en="Alumina (Al₂O₃), silicon carbide (SiC), aluminum nitride (AlN), silicon nitride (Si₃N₄), zirconia (ZrO₂), quartz (SiO₂) and other ultra-hard ceramics — formulation, sintering and finishing all in-house.">氧化鋁（Al₂O₃）、碳化矽（SiC）、氮化鋁（AlN）、氮化矽（Si₃N₄）、氧化鋯（ZrO₂）、石英（SiO₂）等超硬陶瓷材料，配方、燒結到精加工全流程自主可控。</p></div>
+        <div class="faq-item"><h3 data-zh="你们做哪些材料？" data-en="What materials do you work with?">你們做哪些材料？</h3><p data-zh="以氧化铝（Al₂O₃，96%、99%、99.5% 及以上）、碳化硅（SiC）和石英（SiO₂）为主，也做氮化铝（AlN）、氮化硅（Si₃N₄）、氮化硼（BN）、氧化锆（ZrO₂）、多孔陶瓷、碳化硅涂层石墨和单晶硅零件。" data-en="Mainly alumina (Al₂O₃, 96%, 99%, 99.5% and above), silicon carbide (SiC) and quartz (SiO₂). We also make parts in aluminum nitride (AlN), silicon nitride (Si₃N₄), boron nitride (BN), zirconia (ZrO₂), porous ceramic, SiC-coated graphite and single-crystal silicon.">以氧化鋁（Al₂O₃，96%、99%、99.5% 及以上）、碳化矽（SiC）和石英（SiO₂）為主，也做氮化鋁（AlN）、氮化矽（Si₃N₄）、氮化硼（BN）、氧化鋯（ZrO₂）、多孔陶瓷、碳化矽塗層石墨和單晶矽零件。</p></div>
         <div class="faq-item"><h3 data-zh="适配哪些设备平台？" data-en="Which equipment platforms do you support?">適用哪些設備平台？</h3><p data-zh="AMAT、NAURA 北方华创、LAM、SPTS 等；适配 24 家主流半导体设备平台，服务薄膜沉积、刻蚀、离子注入等核心制程。" data-en="AMAT, NAURA, LAM, SPTS and more — compatible with 24 major semiconductor tool platforms, serving deposition, etch, ion-implant and other core processes.">AMAT、NAURA 北方華創、LAM、SPTS 等；適用 24 家主流半導體設備平台，服務薄膜沉積、蝕刻、離子佈植等核心製程。</p></div>
         <div class="faq-item"><h3 data-zh="怎么询价？交期和起订量是多少？" data-en="How do I get a quote? What about lead time and MOQ?">怎麼詢價？交期和最小訂購量是多少？</h3><p data-zh="发件号或图纸到 sales@bilateral.top，或在官网“询盘”留言，工程团队 24 小时内对接。支持打样与批量，常规交期 30–60 天（视零件复杂度与数量而定），已做过的件号可适当提前；起订量按件号确定。" data-en="Send a part number or drawing to sales@bilateral.top or use the inquiry form; our engineers respond within 24 hours. Prototyping and volume are both supported; standard lead time is 30–60 days depending on part complexity and quantity (repeat parts we have made before can ship sooner), and MOQ depends on the specific part.">發料號或圖面到 sales@bilateral.top，或在官網「詢價」留言，工程團隊 24 小時內對接。支援打樣與批量，常規交期 30–60 天（視零件複雜度與數量而定），已做過的料號可適當提前；最小訂購量按料號確定。</p></div>
         <div class="faq-item"><h3 data-zh="加工精度能做到多少？" data-en="What machining precision can you hold?">加工精度能做到多少？</h3><p data-zh="常规加工公差 ±0.02–0.1 mm（视零件结构与材料而定），平面度可达 1 μm，最小孔径 0.1 mm。具体精度以图纸评审结果为准。" data-en="Standard machining tolerances are ±0.02–0.1 mm depending on part geometry and material, flatness down to 1 μm, and a minimum hole diameter of 0.1 mm. Final tolerances are confirmed at drawing review.">常規加工公差 ±0.02–0.1 mm（視零件結構與材料而定），平面度可達 1 μm，最小孔徑 0.1 mm。具體精度以圖面評審結果為準。</p></div>
         <div class="faq-item"><h3 data-zh="交期多久？做过的零件能更快吗？" data-en="What is the lead time? Are repeat parts faster?">交期多久？做過的零件能更快嗎？</h3><p data-zh="常规交期 30–60 天，视零件复杂度与数量而定。已经做过的件号有成熟工艺与工装，可适当提前。" data-en="Standard lead time is 30–60 days depending on part complexity and quantity. Parts we have already produced have a proven process and tooling in place, so they can ship sooner.">常規交期 30–60 天，視零件複雜度與數量而定。已經做過的料號有成熟製程與治具，可適當提前。</p></div>
         <div class="faq-item"><h3 data-zh="零件是现货还是定制？" data-en="Are parts stocked or made to order?">零件是現貨還是訂製？</h3><p data-zh="全部按订单定制生产，不备现货。可按原厂件号、客户图纸或来样加工，支持打样与批量。" data-en="All parts are made to order; we do not hold stock. We manufacture to an OEM part number, a customer drawing or a sample, for both prototypes and volume.">全部按訂單訂製生產，不備現貨。可按原廠料號、客戶圖面或來樣加工，支援打樣與批量。</p></div>
-        <div class="faq-item"><h3 data-zh="除了陶瓷件，还做金属件吗？" data-en="Do you make metal parts as well as ceramics?">除了陶瓷件，還做金屬件嗎？</h3><p data-zh="做。除陶瓷零部件外，也加工 PVD 腔体用的防着板（Shield）、压环（Clamp Ring）、挡片（Shutter Disc）等金属件。" data-en="Yes. Besides ceramic components we also machine metal chamber parts for PVD tools, such as shields, clamp rings and shutter discs.">做。除陶瓷零組件外，也加工 PVD 腔體用的防著板（Shield）、壓環（Clamp Ring）、擋片（Shutter Disc）等金屬件。</p></div>
+        <div class="faq-item"><h3 data-zh="能做多孔陶瓷吸盘、可加工陶瓷和陶瓷螺钉吗？" data-en="Do you make porous ceramic chucks, machinable ceramic parts and ceramic screws?">能做多孔陶瓷吸盤、可加工陶瓷和陶瓷螺絲嗎？</h3><p data-zh="可以。多孔（微孔）陶瓷吸盘、可加工陶瓷零件，以及 M4 等规格的陶瓷螺钉都可以按图纸或来样制作，最终以图纸评审为准。" data-en="Yes. We make porous (micro-porous) ceramic vacuum chucks, machinable ceramic parts and ceramic screws such as M4, from a drawing or a sample, subject to drawing review.">可以。多孔（微孔）陶瓷吸盤、可加工陶瓷零件，以及 M4 等規格的陶瓷螺絲都可以按圖面或來樣製作，最終以圖面評審為準。</p></div>
+        <div class="faq-item"><h3 data-zh="磨损的陶瓷件可以修复吗？" data-en="Can you repair worn ceramic parts?">磨損的陶瓷件可以修復嗎？</h3><p data-zh="可以评估。陶瓷环、碳化硅盘这类零件可以修磨、抛光或修复，能不能修要看磨损深度和剩余厚度。请先发照片和尺寸，不用急着寄件。" data-en="Often, yes. Parts such as ceramic rings and silicon carbide plates can be reground, polished or refinished, depending on wear depth and remaining thickness. Send photos and dimensions first; there is no need to ship the part yet.">可以評估。陶瓷環、碳化矽盤這類零件可以修磨、拋光或修復，能不能修要看磨損深度和剩餘厚度。請先發照片和尺寸，不用急著寄件。</p></div>
+        <div class="faq-item"><h3 data-zh="最大能做多大的零件？" data-en="How large a part can you make?">最大能做多大的零件？</h3><p data-zh="做过的较大零件包括直径 800 mm 的氧化铝圆盘、直径 430 mm 的碳化硅圆盘和长约 2.3 m 的石英管。其他尺寸请发图纸，我们评估后答复。" data-en="Larger parts we have supplied include alumina discs of 800 mm diameter, silicon carbide discs of 430 mm diameter and quartz tubes about 2.3 m long. For other sizes, send a drawing and we will review it.">做過的較大零件包括直徑 800 mm 的氧化鋁圓盤、直徑 430 mm 的碳化矽圓盤和長約 2.3 m 的石英管。其他尺寸請發圖面，我們評估後答覆。</p></div>
+        <div class="faq-item"><h3 data-zh="除了陶瓷件，还做金属件吗？" data-en="Do you make metal parts as well as ceramics?">除了陶瓷件，還做金屬件嗎？</h3><p data-zh="做。金属件包括 PVD 腔体用的防着板（Shield）、压环（Clamp Ring）、挡片（Shutter Disc），以及载盘、机械手指、底座和治具；也加工 PEEK、特氟龙等工程塑料零件。" data-en="Yes. Metal parts include shields, clamp rings and shutter discs for PVD tools, as well as wafer trays, robot fingers, bases and fixtures. We also machine engineering plastics such as PEEK and PTFE.">做。金屬件包括 PVD 腔體用的防著板（Shield）、壓環（Clamp Ring）、擋片（Shutter Disc），以及載盤、機械手指、底座和治具；也加工 PEEK、鐵氟龍等工程塑膠零件。</p></div>
         <div class="faq-item"><h3 data-zh="工厂在哪里？供货到哪些地区？" data-en="Where are your factories, and where do you ship?">工廠在哪裡？供貨到哪些地區？</h3><p data-zh="公司注册于上海，成立于 2009 年；生产基地在浙江宁波前湾（洁净精加工，约 6,000㎡）和江西萍乡（成型与烧结，约 4,500㎡）。供货国内及海外客户。" data-en="The company is registered in Shanghai and was founded in 2009. Production is in Qianwan, Ningbo, Zhejiang (cleanroom finishing, about 6,000 ㎡) and Pingxiang, Jiangxi (forming and sintering, about 4,500 ㎡). We supply customers in China and overseas.">公司註冊於上海，成立於 2009 年；生產基地在浙江寧波前灣（潔淨精加工，約 6,000㎡）和江西萍鄉（成型與燒結，約 4,500㎡）。供貨中國大陸與海外客戶。</p></div>
         <div class="faq-item"><h3 data-zh="询价需要提供哪些资料？" data-en="What do you need from me for a quotation?">詢價需要提供哪些資料？</h3><p data-zh="原厂件号或图纸（PDF / DWG / STEP 均可）、材料、数量和关键尺寸公差。没有图纸也可以寄样品或发照片，工程师 24 小时内回复。" data-en="An OEM part number or a drawing (PDF, DWG or STEP), the material, quantity and critical tolerances. Without a drawing you can send a sample or photos; our engineers reply within 24 hours.">原廠料號或圖面（PDF / DWG / STEP 均可）、材料、數量和關鍵尺寸公差。沒有圖面也可以寄樣品或發照片，工程師 24 小時內回覆。</p></div>
       </div>
@@ -1640,8 +1667,8 @@ function setLang(l){
     :'Semiconductor Ceramic Parts · OEM Cross-Reference (AMAT/NAURA/LAM/SPTS) | Shanghai Bilateral Electronics';
 }
 /* ---- 繁体：在当前页面直接把简体转成繁体（台湾用语），不重新加载、不回到开头 ---- */
-const TW_PAIRS='络絡暂暫钮鈕导導体體号號对對兰蘭电電设設备備换換华華创創厂廠与與盖蓋铝鋁硅矽锆鋯极極离離蚀蝕积積随隨们們吗嗎么麼关關独獨产產级級为為标標仅僅于於识識别別无無隶隸属屬权權书書证證图圖纸紙来來样樣开開发發达達烧燒结結适適务務询詢价價订訂网網盘盤团團队隊时時内內规規视視复複杂雜数數确確码碼转轉签簽后後进進带帶单單脚腳会會触觸浏瀏览覽这這里裡动動补補键鍵点點击擊统統计計邮郵话話户戶见見问問题題昼晝国國学學盐鹽宁寧联聯专專将將业業检檢测測湾灣硕碩资資术術员員构構喷噴涂塗从從终終质質闭閉环環稳穩实實项項种種温溫选選热熱刚剛载載类類绝絕缘緣静靜强強韧韌应應优優脱脫胀脹扩擴艺藝协協乡鄉洁潔净淨条條链鏈炉爐机機余餘担擔尘塵车車间間满滿圆圓仪儀语語抛拋径徑现現头頭阵陣报報胶膠显顯划劃输輸称稱个個词詞没沒给給师師并並线線验驗过過纯純亚亞长長装裝试試蓝藍宝寶论論准準还還诉訴总總东東栋棟请請择擇传傳较較压壓缩縮销銷负負责責严嚴紧緊张張顶頂写寫简簡门門访訪记記当當评評审審经經货貨挡擋区區册冊约約录錄着著';
-const TW_PHRASES=[['刻蝕','蝕刻'],['等離子','電漿'],['離子注入','離子佈植'],['詢盤','詢價'],['信息','資訊'],['質量','品質'],['郵箱','電子信箱'],['關系','關係'],['聯系','聯繫'],['回複','回覆'],['芯片','晶片'],['支持','支援'],['在線','線上'],['項目','專案'],['制造','製造'],['定制','訂製'],['制作','製作'],['研制','研製'],['起訂量','最小訂購量'],['件號','料號'],['零部件','零組件'],['制程','製程'],['制品','製品'],['用戶','客戶'],['依托','依託'],['文件','檔案'],['兼容','相容'],['光掩模','光罩'],['器件','元件'],['每一只','每一個'],['實用新型','新型'],['三坐標測量機','三次元量測儀'],['三坐標精密測量','三次元精密量測'],['三坐標','三次元'],['外延','磊晶'],['靜電卡盤','靜電夾盤'],['行業','產業'],['發郵件至','來信至'],['網絡','網路'],['圖紙','圖面'],['工藝與工裝','製程與治具'],['擴散工藝','擴散製程'],['國內及海外客戶','中國大陸與海外客戶'],['單個檔案','單一檔案'],['適配設備品牌','適用設備品牌'],['適配二十四家','適用二十四家'],['適配哪些設備平台','適用哪些設備平台'],['適配 24 家','適用 24 家'],['部件','零件'],['“','「'],['”','」'],['發送詢價','送出詢價'],['用電子信箱發送','用電子信箱寄出'],['直接發送','直接寄出'],['請點擊','請點選'],['聯繫','聯絡'],['查找','查詢'],['注冊','註冊'],['無塵車間','無塵室'],['潔淨車間','無塵室']];
+const TW_PAIRS='络絡暂暫钮鈕导導体體号號对對兰蘭电電设設备備换換华華创創厂廠与與盖蓋铝鋁硅矽锆鋯极極离離蚀蝕积積随隨们們吗嗎么麼关關独獨产產级級为為标標仅僅于於识識别別无無隶隸属屬权權书書证證图圖纸紙来來样樣开開发發达達烧燒结結适適务務询詢价價订訂网網盘盤团團队隊时時内內规規视視复複杂雜数數确確码碼转轉签簽后後进進带帶单單脚腳会會触觸浏瀏览覽这這里裡动動补補键鍵点點击擊统統计計邮郵话話户戶见見问問题題昼晝国國学學盐鹽宁寧联聯专專将將业業检檢测測湾灣硕碩资資术術员員构構喷噴涂塗从從终終质質闭閉环環稳穩实實项項种種温溫选選热熱刚剛载載类類绝絕缘緣静靜强強韧韌应應优優脱脫胀脹扩擴艺藝协協乡鄉洁潔净淨条條链鏈炉爐机機余餘担擔尘塵车車间間满滿圆圓仪儀语語抛拋径徑现現头頭阵陣报報胶膠显顯划劃输輸称稱个個词詞没沒给給师師并並线線验驗过過纯純亚亞长長装裝试試蓝藍宝寶论論准準还還诉訴总總东東栋棟请請择擇传傳较較压壓缩縮销銷负負责責严嚴紧緊张張顶頂写寫简簡门門访訪记記当當评評审審经經货貨挡擋区區册冊约約录錄着著钉釘损損层層龙龍气氣匀勻饰飾';
+const TW_PHRASES=[['刻蝕','蝕刻'],['等離子','電漿'],['離子注入','離子佈植'],['詢盤','詢價'],['信息','資訊'],['質量','品質'],['郵箱','電子信箱'],['關系','關係'],['聯系','聯繫'],['回複','回覆'],['芯片','晶片'],['支持','支援'],['在線','線上'],['項目','專案'],['制造','製造'],['定制','訂製'],['制作','製作'],['研制','研製'],['起訂量','最小訂購量'],['件號','料號'],['零部件','零組件'],['制程','製程'],['制品','製品'],['用戶','客戶'],['依托','依託'],['文件','檔案'],['兼容','相容'],['光掩模','光罩'],['器件','元件'],['每一只','每一個'],['實用新型','新型'],['三坐標測量機','三次元量測儀'],['三坐標精密測量','三次元精密量測'],['三坐標','三次元'],['外延','磊晶'],['靜電卡盤','靜電夾盤'],['行業','產業'],['發郵件至','來信至'],['網絡','網路'],['圖紙','圖面'],['工藝與工裝','製程與治具'],['擴散工藝','擴散製程'],['國內及海外客戶','中國大陸與海外客戶'],['單個檔案','單一檔案'],['適配設備品牌','適用設備品牌'],['適配二十四家','適用二十四家'],['適配哪些設備平台','適用哪些設備平台'],['適配 24 家','適用 24 家'],['部件','零件'],['“','「'],['”','」'],['發送詢價','送出詢價'],['用電子信箱發送','用電子信箱寄出'],['直接發送','直接寄出'],['請點擊','請點選'],['聯繫','聯絡'],['查找','查詢'],['注冊','註冊'],['無塵車間','無塵室'],['潔淨車間','無塵室'],['修複','修復'],['答複','答覆'],['塑料','塑膠'],['特氟龍','鐵氟龍'],['螺釘','螺絲']];
 let TWM=null,twOn=false,twObs=null;const twText=new Map(),twAttr=[];let twTitle=null;
 const HAN=/[一-鿿]/;
 function twConv(s){if(!TWM){TWM={};for(let i=0;i<TW_PAIRS.length;i+=2)TWM[TW_PAIRS[i]]=TW_PAIRS[i+1];}

@@ -7,8 +7,10 @@
 - Legal name: 上海百兰朵电子科技有限公司 / Shanghai Bilateral Electronics Technology Co., Ltd. Short names: 百兰朵, Bilateral Electronics.
 - Founded: 2009. Registered in Shanghai, China.
 - Plants: Qianwan, Ningbo, Zhejiang (cleanroom finishing, about 6,000 m², including a 4,000 m² cleanroom and an 80 m² Class-100 area) and Pingxiang, Jiangxi (forming and sintering, about 4,500 m²). Total production area about 10,500 m²; more than 50 machining and metrology units.
-- What it makes: ceramic chamber parts such as domes, cover rings, focus rings, deposition rings, nozzles, showerheads, heater cover plates, insulators, lift pins, robot blades and wafer carriers; also metal PVD chamber parts such as shields, clamp rings and shutter discs.
-- Materials: alumina (Al2O3), silicon carbide (SiC), aluminum nitride (AlN), silicon nitride (Si3N4), zirconia (ZrO2), quartz / fused silica (SiO2), boron carbide (B4C), boron nitride (BN), cordierite.
+- What it makes: ceramic chamber parts such as domes, cover rings, focus rings, deposition rings, nozzles, showerheads, heater cover plates, insulators, lift pins, robot blades, end effectors, SiC and SiC-coated graphite wafer carriers, porous ceramic vacuum chucks, ceramic screws, quartz tanks, tubes, boats and windows; also metal parts such as PVD shields, clamp rings, shutter discs, trays and fixtures, and PEEK / PTFE parts.
+- Materials: mainly alumina (Al2O3, 96%, 99%, 99.5% and above), silicon carbide (SiC) and quartz / fused silica (SiO2); also aluminum nitride (AlN), silicon nitride (Si3N4), boron nitride (BN), boron carbide (B4C), zirconia (ZrO2), porous ceramic, machinable ceramic, SiC-coated graphite and single-crystal silicon.
+- Repair: worn ceramic rings and SiC plates can be assessed for regrinding, polishing or refinishing from photos and dimensions.
+- Larger parts supplied include alumina discs of 800 mm diameter, SiC discs of 430 mm diameter and quartz tubes about 2.3 m long.
 - Processes served: CVD, HDP-CVD, PECVD, PVD, etch, ion implant, RTP, CMP, wafer transfer.
 - Machining tolerance: ±0.02–0.1 mm depending on geometry and material. Flatness: down to 1 μm. Minimum hole diameter: 0.1 mm.
 - Supply model: every part is made to order (no stock), from an OEM part number, a customer drawing or a sample. Prototypes and volume are both supported.

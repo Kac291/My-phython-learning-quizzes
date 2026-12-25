@@ -138,7 +138,7 @@ ARTICLES = [
 {
 "slug": "ceramic-materials-semiconductor-equipment",
 "title": "Alumina, SiC, AlN, quartz and more: ceramics used in semiconductor equipment",
-"desc": "An overview of the advanced ceramics used in semiconductor process chambers: alumina, silicon carbide, aluminum nitride, silicon nitride, boron carbide, boron nitride, quartz, cordierite and zirconia, and where each is typically used.",
+"desc": "An overview of the advanced ceramics used in semiconductor process chambers: alumina, silicon carbide, aluminum nitride, silicon nitride, boron carbide, boron nitride, quartz, zirconia and porous ceramic, and where each is typically used.",
 "kicker": "Materials",
 "pns": [],
 "body": """
@@ -159,11 +159,14 @@ ARTICLES = [
 <h2>Boron carbide (B₄C) and boron nitride (BN)</h2>
 <p>Boron carbide is extremely hard and suits wear parts and some ion-implant applications. Boron nitride is easy to machine, stable at high temperature and electrically insulating.</p>
 
-<h2>Quartz (SiO₂), cordierite and zirconia (ZrO₂)</h2>
-<p>Quartz offers low thermal expansion and high purity for diffusion, optical and some etch applications. Cordierite has near-zero thermal expansion and suits precision fixtures. Zirconia is tough and wear resistant.</p>
+<h2>Quartz (SiO₂) and zirconia (ZrO₂)</h2>
+<p>Quartz offers low thermal expansion and high purity for diffusion, optical and some etch applications: tubes, boats, tanks, windows and rings. Zirconia is tough and wear resistant, and suits small structural and wear parts.</p>
+
+<h2>Porous ceramic and SiC-coated graphite</h2>
+<p>Porous ceramic lets air pass through a flat surface, so a vacuum chuck can hold a thin wafer evenly without grooves or large holes. SiC-coated graphite is used for wafer carriers and susceptors that need fast heating with a sealed surface.</p>
 
 <h2>Material is confirmed part by part</h2>
-<p>For an OEM-equivalent replacement the rule is simple: use the same material and grade as the original part. We confirm the material for each part number at quotation and state it on the Certificate of Conformance. Formulation, sintering and machining run under one ISO 9001 quality system across our Pingxiang and Ningbo plants.</p>
+<p>For an OEM-equivalent replacement the rule is simple: use the same material and grade as the original part. We confirm the material for each part number at quotation and state it on the Certificate of Conformance. Machining and inspection run under one ISO 9001 quality system.</p>
 """,
 },
 {
