@@ -99,10 +99,11 @@ def parts_table(pns, parts):
 def article_page(a, parts):
     path = f"/en/insights/{a['slug']}/"
     date = a.get("date", DATE)
+    upd = a.get("updated", date)  # 改过内容的文章在 insights_content.py 里加 "updated"
     title = f"{a['title']} | Bilateral Electronics"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": f"{SITE}{path}#article", "headline": a["title"], "description": a["desc"],
-         "url": f"{SITE}{path}", "inLanguage": "en", "datePublished": date, "dateModified": date,
+         "url": f"{SITE}{path}", "inLanguage": "en", "datePublished": date, "dateModified": upd,
          "author": ORG, "publisher": ORG, "mainEntityOfPage": f"{SITE}{path}"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/en/"},
@@ -115,7 +116,7 @@ def article_page(a, parts):
   <p class="crumb"><a href="/en/">Home</a> / <a href="/en/insights/">Insights</a></p>
   <p class="kick">{e(a['kicker'])}</p>
   <h1>{e(a['title'])}</h1>
-  <p class="sub">Shanghai Bilateral Electronics · {date}</p>
+  <p class="sub">Shanghai Bilateral Electronics · {date}{f" · Updated {upd}" if upd != date else ""}</p>
 {body}
   <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a><span class="cta-line">or email <a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="/files/Bilateral_Company_Profile_EN.pdf">Company profile (PDF)</a></span></div>
   <h2>More from Bilateral</h2>

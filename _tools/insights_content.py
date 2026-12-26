@@ -102,37 +102,64 @@ ARTICLES = [
 },
 {
 "slug": "qualify-second-source-chamber-ceramics",
-"title": "How to qualify a second source for semiconductor chamber ceramics: a buyer's checklist",
-"desc": "A practical checklist for fab MRO, procurement and equipment refurbishers qualifying a second source for ceramic chamber parts: documentation, material, dimensions, first-article trial, confidentiality and lead time.",
+"updated": "2026-12-26",
+"title": "Second source for semiconductor consumables: how to qualify ceramic chamber parts",
+"desc": "How to qualify a second source for semiconductor consumables such as ceramic rings, nozzles and lift pins: which part to start with, what documents to ask for, how to run the trial, and warning signs.",
 "kicker": "Buyer's guide",
 "pns": [],
 "body": """
-<p>Ceramic chamber parts (rings, domes, nozzles, liners, lift pins, insulators) are some of the highest-spend consumables on etch and deposition tools. Many teams look for a second source to cut cost, shorten lead time or reduce supply-chain risk, but switching a part that sits in the plasma needs a careful, low-risk process. This is the checklist we see experienced buyers use.</p>
+<p>A second source for a semiconductor consumable is another manufacturer, besides the tool maker, that can supply the same wear part to the same fit and material. For ceramic chamber parts (rings, domes, nozzles, lift pins, insulators) the usual reasons are cost, lead time and the risk of depending on one supplier. The risk is that these parts sit in or near the plasma, so a poor match shows up as particles, drift or a tool that is down. The steps below keep that risk small.</p>
+
+<h2>Which consumable to second-source first</h2>
+<p>Do not start with the most expensive part. Start with one where a mistake is cheap and easy to see, then move up.</p>
+<table class="grp"><thead><tr><th style="width:18%">Order</th><th style="width:36%">Typical parts</th><th style="width:auto">Why</th></tr></thead><tbody>
+<tr><td>First</td><td>Lift pins, spacers, insulators, simple cover plates</td><td>Few critical dimensions, easy to inspect, quick to swap back</td></tr>
+<tr><td>Next</td><td>Gas nozzles, cover rings, clamp rings, deposition rings</td><td>Fit and surface finish matter more; compare particles and service life</td></tr>
+<tr><td>Last</td><td>Focus rings, domes, large parts close to the wafer</td><td>Direct effect on the process, higher part cost, longer trial</td></tr>
+</tbody></table>
+<p>Within each group, choose a part you replace often. You get a result sooner, and the saving repeats.</p>
 
 <h2>1. Start from the part number and the drawing</h2>
-<p>The OEM part number identifies the part; a drawing or a used sample defines it. If you hold the drawing, share it under NDA. If you do not, a used part can be measured and mapped. A capable supplier will tell you which features are critical and how they will measure them.</p>
+<p>The OEM part number identifies the part; a drawing or a used sample defines it. If you own the drawing, share it under NDA. If you do not, a used part can be measured, with <a href="/en/insights/reverse-engineering-ceramic-chamber-parts/">some limits on what a worn sample can tell you</a>. Include the revision, the tool model and the wafer size, because the same number can exist in more than one version.</p>
 
 <h2>2. Match the material and grade, not just the name</h2>
-<p>"Alumina" or "silicon carbide" covers a wide range of purities and grain structures, and the grade affects plasma erosion, particles and metal contamination. Ask the supplier to confirm the material and grade for each part number in writing, and to state it on the Certificate of Conformance.</p>
+<p>“Alumina” or “silicon carbide” covers a wide range of purities and grain structures, and the grade affects plasma erosion, particles and metal contamination. Ask the supplier to confirm the material and grade for your part in writing, and to state it on the certificate.</p>
 
-<h2>3. Ask for documentation with every lot</h2>
+<h2>3. Ask for the same documents with every lot</h2>
+<table class="grp"><thead><tr><th style="width:32%">Document</th><th style="width:auto">What to look for</th></tr></thead><tbody>
+<tr><td>Certificate of Conformance (COC)</td><td>Part number, lot, material and grade, for the lot you received</td></tr>
+<tr><td>Dimensional report</td><td>Measured values for the critical features, not only “pass”</td></tr>
+<tr><td>Quality system certificate</td><td>For example ISO 9001, with its scope and expiry date</td></tr>
+<tr><td>Change notice</td><td>An agreement that you are told before the material, the process or the site changes</td></tr>
+</tbody></table>
+<p>The change notice is the one buyers forget. A part that passed the trial is only qualified as long as it is still made the same way.</p>
+
+<h2>4. Run a first-article trial on one chamber</h2>
+<ol>
+<li>Record a baseline with the current part: particle counts, process results and hours or wafers to replacement.</li>
+<li>Inspect the first article against the drawing before it goes near the tool. Our <a href="/en/insights/first-article-inspection-ceramic-parts/">first-article inspection guide</a> lists what to measure.</li>
+<li>Clean it with your normal procedure, install it on one chamber and change nothing else.</li>
+<li>Agree the pass limits before the trial starts, and keep a known good part ready to swap back.</li>
+<li>Run to the normal replacement point, then compare wear as well as process results.</li>
+</ol>
+<p>A trial that stops after the first week proves fit. It does not prove service life.</p>
+
+<h2>5. Compare cost per wafer, not price per part</h2>
+<p>A cheaper part that lasts half as long is not cheaper. Divide the part price by the wafers it ran, and add the downtime for each change. There is a worked comparison in <a href="/en/insights/oem-vs-second-source-vs-used-ceramic-parts/">OEM, second source or used</a>.</p>
+
+<h2>6. Agree drawings, lead time and repeat orders</h2>
+<p>An NDA on customer drawings should be standard. Second-source parts are usually made to order, so agree the lead time for the first article and for repeat orders, and place the repeat order before you run low on the original part.</p>
+
+<h2>Warning signs in a second-source supplier</h2>
 <ul>
-<li>A <b>Certificate of Conformance (COC)</b> for each shipment</li>
-<li>A <b>dimensional report</b> covering the critical features (flatness, hole sizes and positions, mating diameters)</li>
-<li>The supplier's <b>quality system</b> (for example ISO 9001) and how non-conforming parts are handled</li>
+<li>A price for a complex part with no question about revision, wafer size or critical dimensions</li>
+<li>“Same as OEM” with no material grade in writing</li>
+<li>A report that shows only ticks, or the same numbers for every lot</li>
+<li>Claims of OEM approval that the supplier cannot document</li>
 </ul>
 
-<h2>4. Run a first-article trial on one part</h2>
-<p>Pick one part number with a high spend or a long OEM lead time, install it on one chamber and compare it with your current part: fit, particles, process results and life. One successful part is the evidence you need before moving more volume.</p>
-
-<h2>5. Protect your drawings</h2>
-<p>An NDA on customer drawings should be standard, not a negotiation.</p>
-
-<h2>6. Agree lead time and repeat supply</h2>
-<p>Second-source parts are usually made to order. Agree the lead time for first articles and for repeat orders, and whether the supplier keeps the program (drawings, fixtures, inspection plan) ready for re-orders.</p>
-
 <h2>How Bilateral works</h2>
-<p>We follow exactly this process: quote within 24 hours of a part number or drawing, same material and grade as the original, COC and dimensional report with every lot, NDA as standard, made to order with a 30–60 day lead time, typically 20–40% below OEM pricing. Most customers start with a single part.</p>
+<p>We make OEM-equivalent ceramic parts from a part number, a drawing or a used sample. We reply with a quote within 24 hours, confirm material and grade at quotation, and ship every lot with a COC and a dimensional report. NDA is standard. Parts are made to order in 30–60 days, single trial pieces included, and pricing is typically 20–40% below OEM. You can check the <a href="/en/oem-parts/">part numbers we already cross-reference</a>; if yours is not there, send the number and photos.</p>
 """,
 },
 {
