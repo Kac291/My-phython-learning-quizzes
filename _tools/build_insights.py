@@ -36,6 +36,18 @@ EXTRA_CSS = """
 """
 
 
+# 分享到领英、Facebook 等时显示的预览图（img/social/，1200×630）；没写的页面用 og-default
+OG = {"/en/ceramic-repair/": "og-repair",
+      "/en/insights/qualify-second-source-chamber-ceramics/": "og-second-source",
+      "/en/insights/ceramic-materials-semiconductor-equipment/": "og-materials"}
+
+
+def og_img(path):
+    u = f"{SITE}/img/social/{OG.get(path, 'og-default')}.jpg"
+    return (f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">')
+
+
 def head(title, desc, path, ld):
     return f"""<!DOCTYPE html>
 <!-- 此文件由 _tools/build_insights.py 自动生成，请勿直接修改 -->
@@ -52,6 +64,7 @@ def head(title, desc, path, ld):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}">
+{og_img(path)}
 <style>{B.CSS}{EXTRA_CSS}</style>
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
