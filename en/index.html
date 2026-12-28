@@ -9,7 +9,7 @@
 <meta content="Shanghai Bilateral Electronics (est. 2009) manufactures OEM-equivalent ceramic replacement parts for semiconductor equipment — alumina, AlN, SiC, zirconia and quartz — cross-referenced to AMAT, NAURA, LAM &amp; SPTS part numbers. COC with every lot." name="description"/>
 <meta content="半导体陶瓷零部件, 半导体设备零部件, OEM替换件, 原厂件号对照, 同等替换件, 陶瓷零部件厂家, AMAT, Applied Materials, NAURA, 北方华创, LAM, LAM Research, SPTS, 氧化铝陶瓷, Alumina, Al2O3, 氮化铝, AlN, 碳化硅, SiC, Silicon Carbide, 石英, Quartz, 氧化锆, Zirconia, 氮化硅, Si3N4, 石墨, Graphite, 硅电极, Silicon, Focus Ring, Cover Ring, Edge Ring, Ceramic Dome, Showerhead, Gas Nozzle, Electrode, Deposition Ring, Preheat Ring, Insulator Ring, Clamp Ring, Cover Plate, Robot Blade, Chuck Pin, 等离子刻蚀, 薄膜沉积, 离子注入, CVD, PVD, HDP-CVD, PECVD, 0200-01009, 0200-01006, 0021-64644, 10140-000409E, 10150-001710A, 15-282056-00, 716-162898-005, 707095" name="keywords"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
-<link href="https://bilateral.top/en/" rel="canonical"/><link href="https://bilateral.top/" hreflang="zh-Hans" rel="alternate"/><link href="https://bilateral.top/tw/" hreflang="zh-Hant" rel="alternate"/><link href="https://bilateral.top/en/" hreflang="en" rel="alternate"/><link href="https://bilateral.top/" hreflang="x-default" rel="alternate"/>
+<link href="https://bilateral.top/en/" rel="canonical"/><link href="https://bilateral.top/" hreflang="zh-Hans" rel="alternate"/><link href="https://bilateral.top/tw/" hreflang="zh-Hant" rel="alternate"/><link href="https://bilateral.top/en/" hreflang="en" rel="alternate"/><link href="https://bilateral.top/ja/" hreflang="ja" rel="alternate"/><link href="https://bilateral.top/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="Shanghai Bilateral Electronics" property="og:site_name"/>
 <meta content="Semiconductor Ceramic Parts · OEM Cross-Reference | AMAT · NAURA · LAM · SPTS" property="og:title"/>
@@ -424,6 +424,9 @@ nav.scrolled{background:rgba(11,11,12,.85);backdrop-filter:blur(16px);-webkit-ba
 .lang-seg button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:9px 15px;background:transparent;border:none;color:var(--ink-30);cursor:pointer;transition:background .35s,color .35s;text-transform:uppercase}
 .lang-seg button.on{background:var(--ink);color:var(--bg)}
 .lang-seg button:not(.on):hover{color:var(--ink)}
+.lang-seg a{font-size:11px;letter-spacing:.04em;padding:9px 13px;color:var(--ink-30);text-decoration:none;white-space:nowrap;display:flex;align-items:center;transition:color .35s}
+.lang-seg a:hover{color:var(--ink)}
+@media(max-width:640px){.lang-seg button{padding:9px 8px;letter-spacing:.04em}.lang-seg a{padding:9px 7px;letter-spacing:0}}
 .burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:6px;padding:8px 0}
 .burger span{display:block;width:26px;height:1px;background:var(--ink)}
 @media(max-width:900px){
@@ -647,7 +650,8 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,8vh,90px) var(--pad) 
 .foot-mark{font-family:var(--serif);font-weight:900;font-size:clamp(64px,14vw,220px);line-height:1.1;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(236,232,224,.16);user-select:none}
 .foot-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-top:clamp(30px,5vh,60px)}
 .foot-row .mono{font-size:9.5px;letter-spacing:.2em;color:var(--ink-30);text-transform:uppercase;line-height:2.2}
-.foot-links{display:flex;gap:28px}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 28px}
+.foot-links a{white-space:nowrap}
 .foot-links a{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-50);text-transform:uppercase;transition:color .3s}
 .foot-links a:hover{color:var(--ink)}
 
@@ -1003,7 +1007,7 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
 </div>
 <div style="display:flex;align-items:center;gap:22px">
 <button class="theme-btn" id="themeBtn" title="昼夜模式 Day/Night" type="button">☀</button>
-<div class="lang-seg" id="langSeg" title="Language"><button data-l="zh" type="button">简</button><button data-l="tw" type="button">繁</button><button class="on" data-l="en" type="button">EN</button></div>
+<div class="lang-seg" id="langSeg" title="Language"><button data-l="zh" type="button">简</button><button data-l="tw" type="button">繁</button><button class="on" data-l="en" type="button">EN</button><a href="/ja/" hreflang="ja" lang="ja">日本語</a></div>
 <button aria-label="menu" class="burger" id="burger"><span></span><span></span></button>
 </div>
 </nav>
@@ -1426,6 +1430,7 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
 <a data-en="Phone" data-zh="电话" href="tel:+8615316555536">Phone</a>
 <a data-en="Inquiry" data-zh="询盘" href="#contact">Inquiry</a>
 <a data-en="Part Index" data-zh="件号目录" href="/en/oem-parts/">Part Index</a>
+<a href="/ja/" hreflang="ja" lang="ja">日本語</a>
 <a data-en="Top ↑" data-zh="顶部 ↑" href="#top">Top ↑</a>
 </div>
 </div>
