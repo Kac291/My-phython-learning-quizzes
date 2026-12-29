@@ -101,6 +101,80 @@ ARTICLES = [
 """,
 },
 {
+"slug": "p5000-ceramic-parts",
+"date": "2026-12-29",
+"title": "P5000 ceramic parts: a guide for Precision 5000 etch and CVD chambers",
+"desc": "Which ceramic and quartz parts wear in Applied Materials P5000 etch and CVD chambers, how to identify them by chamber and wafer size, what to measure, and how to get replacements made.",
+"kicker": "Tool guide · P5000",
+"pns": ["0200-36630", "0200-36631"],
+"body": """
+<p>The Applied Materials Precision 5000, usually called the P5000, is a single-wafer cluster tool that still runs in 150 mm and 200 mm fabs, university cleanrooms and refurbishing shops. The mainframe is simple and can be kept going for a long time. What tends to stop a chamber is a small insulating part: a cracked lift finger, a worn clamp ring cover, a chipped quartz ring.</p>
+<p>This guide covers where those parts sit, how to describe one so that a supplier can quote it, and what to measure before you order.</p>
+
+<h2>First, identify the chamber</h2>
+<p>“P5000” names the mainframe, not the chamber. One tool can carry etch and CVD chambers side by side, and two P5000s with the same label can need different parts. Three questions settle most of it:</p>
+<ol>
+<li><b>What does the chamber do?</b> Dielectric etch, silicon or metal etch, sputter etch, or CVD (oxide, nitride, TEOS). Each has its own kit.</li>
+<li><b>Which wafer size is it set up for now?</b> Many tools were converted between 150 mm and 200 mm, so go by the installed kit, not the original order.</li>
+<li><b>How is the wafer held?</b> Some etch chambers clamp the wafer mechanically at the edge, others use an electrostatic chuck. The parts around the wafer are different.</li>
+</ol>
+
+<h2>Parts that wear in etch chambers</h2>
+<p>P5000 etch chambers are reactive ion etchers with a magnetic field that makes the plasma denser. The insulating parts around the wafer are exposed to that plasma on every run.</p>
+<table class="grp"><thead><tr><th style="width:27%">Part</th><th style="width:36%">What it does</th><th style="width:auto">What usually ends its life</th></tr></thead><tbody>
+<tr><td>Clamp ring and clamp ring cover</td><td>Holds the wafer edge down against helium pressure on the back side, and shields the clamp from plasma</td><td>Erosion at the inner edge, chipped contact points, uneven contact and helium leak errors</td></tr>
+<tr><td>Rings and shields around the pedestal</td><td>Keep the plasma over the wafer and off the metal parts</td><td>Thinning, a step worn at the wafer edge, cracks after cleaning</td></tr>
+<tr><td>Lift pins or lift fingers</td><td>Raise the wafer so the robot blade can reach under it</td><td>Broken tips, uneven height, rough contact faces that shed particles</td></tr>
+<tr><td>Windows and small insulators</td><td>Let the endpoint signal out, isolate RF hardware</td><td>Clouding, coating, cracks</td></tr>
+</tbody></table>
+
+<h2>Parts that wear in CVD chambers</h2>
+<p>Many P5000 CVD chambers heat the susceptor with lamps, and the chamber is cleaned regularly with fluorine-based gases. Ceramic parts see heat cycles and cleaning chemistry together.</p>
+<ul>
+<li><b>Lift fingers and susceptor supports.</b> Thin, long and loaded at one end, so they break in handling more often than they wear out. All fingers in a set have to sit at the same height, or the wafer slides or lands off centre.</li>
+<li><b>Rings around the susceptor and the pumping channel.</b> They guide gas flow at the wafer edge. A chipped or warped ring shows up as an edge thickness problem.</li>
+<li><b>Windows.</b> In lamp-heated chambers a clouded or coated window changes how much heat reaches the susceptor.</li>
+<li><b>Heater cover plates and lift pins,</b> where the chamber uses a resistive heater, as DxZ chambers do.</li>
+</ul>
+
+<h2>Part names and numbers you may come across</h2>
+<p>These numbers appear in public second-source and surplus lists as P5000 items. We give them to help you identify what you have. They are not on our cross-reference list, so for these we would work from a drawing or a sample.</p>
+<table class="grp"><thead><tr><th style="width:27%">Number in listings</th><th style="width:auto">Described as</th><th style="width:24%">Wafer size</th></tr></thead><tbody>
+<tr><td>0200-09735</td><td>Cover, clamping ring (etch)</td><td>150 mm</td></tr>
+<tr><td>0200-09759</td><td>Shield, pedestal (etch)</td><td>150 mm</td></tr>
+<tr><td>0200-09086</td><td>Ring, sputter etch</td><td>200 mm</td></tr>
+<tr><td>0200-09087</td><td>Ring, thick, sputter etch</td><td>150 mm</td></tr>
+<tr><td>0200-09933</td><td>Pin, wafer lift, heater (CVD)</td><td>200 mm</td></tr>
+<tr><td>0200-10464</td><td>Adapter ring, common silane</td><td>200 mm</td></tr>
+</tbody></table>
+<p>Listings copy each other and are sometimes wrong. Check the number against the part itself, and see our note on <a href="/en/insights/applied-materials-part-number-guide/">reading Applied Materials part numbers</a>.</p>
+
+<h2>DxZ parts already on our list</h2>
+<p>If your chamber is a 200 mm DxZ, we already cross-reference these heater cover plates:</p>
+{PARTS}
+<p>There is more on them in the <a href="/en/insights/dxz-txz-cvd-heater-cover-plates-lift-pins/">DxZ and TxZ guide</a>.</p>
+
+<h2>What to measure before you ask for a quote</h2>
+<table class="grp"><thead><tr><th style="width:27%">Part</th><th style="width:auto">Dimensions that decide whether it works</th></tr></thead><tbody>
+<tr><td>Lift finger or pin</td><td>Overall length, height from the mounting face to the wafer contact, tip shape, mounting hole size and position. Measure the whole set.</td></tr>
+<tr><td>Clamp ring or cover</td><td>Inner diameter, contact width at the wafer edge, flatness, flat or notch position, mounting holes</td></tr>
+<tr><td>Focus or edge ring</td><td>Inner and outer diameter, step height and depth, thickness on an area that never faced the plasma</td></tr>
+<tr><td>Window</td><td>Diameter, thickness, sealing face finish, edge chamfer</td></tr>
+</tbody></table>
+<p>Worn faces are no longer at their design height, so note which face saw the plasma. If you have an unused part, measure that one. Our note on <a href="/en/insights/reverse-engineering-ceramic-chamber-parts/">making a part from a used sample</a> explains the limits.</p>
+
+<h2>Replace, repair or remake?</h2>
+<ul>
+<li><b>Broken fingers and pins:</b> replace, and as a set, so the heights match.</li>
+<li><b>Worn flat plates and rings:</b> sometimes they can be reground if enough thickness is left and the assembly can take a thinner part. See <a href="/en/ceramic-repair/">ceramic part repair</a>.</li>
+<li><b>Parts nobody lists any more:</b> have your last good one measured before it goes back into the chamber. A confirmed drawing turns the next failure into a normal order.</li>
+</ul>
+
+<h2>How we can help</h2>
+<p>We make replacement parts in alumina, quartz, silicon carbide and other technical ceramics, from a drawing or a used part. Tell us the chamber, the wafer size and the wafer clamping type, and send photos with a few dimensions. We reply within 24 hours and confirm the material and grade with the quote. Single pieces can be quoted, which suits labs with one tool. Parts are made to order in 30–60 days and ship with a Certificate of Conformance and a dimensional report. Please have used parts cleaned and decontaminated before you ship them.</p>
+""",
+},
+{
 "slug": "qualify-second-source-chamber-ceramics",
 "updated": "2026-12-26",
 "title": "Second source for semiconductor consumables: how to qualify ceramic chamber parts",
@@ -388,7 +462,7 @@ ARTICLES = [
 "kicker": "Legacy tools",
 "pns": ["0200-01009", "0200-18081", "0200-36630", "0200-36631", "0200-35081", "0010-24500", "0200-40126"],
 "body": """
-<p>Many power, MEMS, analog and research lines still run on 150 mm and 200 mm tools designed in the 1990s and early 2000s. The tools can be kept running for many more years. The ceramic parts inside them are the weak point: they wear or break, original suppliers drop them one at a time, and surplus stock gets thinner every year.</p>
+<p>Many power, MEMS, analog and research lines still run on 150 mm and 200 mm tools designed in the 1990s and early 2000s, such as the <a href="/en/insights/p5000-ceramic-parts/">Applied Materials P5000</a>. The tools can be kept running for many more years. The ceramic parts inside them are the weak point: they wear or break, original suppliers drop them one at a time, and surplus stock gets thinner every year.</p>
 
 <h2>Step 1: find out which ceramic parts could stop you</h2>
 <p>List every ceramic part on each tool, then ask three questions about each one:</p>

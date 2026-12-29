@@ -766,7 +766,7 @@
   </url>
   <url>
     <loc>https://bilateral.top/en/insights/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -808,13 +808,19 @@
   </url>
   <url>
     <loc>https://bilateral.top/en/insights/legacy-200mm-tool-ceramic-parts/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bilateral.top/en/insights/oem-vs-second-source-vs-used-ceramic-parts/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bilateral.top/en/insights/p5000-ceramic-parts/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
