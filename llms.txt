@@ -1,6 +1,6 @@
 # Shanghai Bilateral Electronics Technology Co., Ltd. (上海百兰朵电子科技有限公司)
 
-> Independent Chinese manufacturer, founded in 2009, of OEM-equivalent ceramic and metal replacement parts for semiconductor equipment. Parts are cross-referenced to AMAT (Applied Materials), NAURA (北方华创), LAM Research and SPTS part numbers, or made to a customer drawing. Website: https://bilateral.top/ — Sales: sales@bilateral.top
+> Independent Chinese manufacturer, founded in 2009, of OEM-equivalent ceramic and metal replacement parts for semiconductor equipment. Parts are cross-referenced to AMAT (Applied Materials), NAURA (北方华创), LAM Research, SPTS, Veeco and AMEC (中微) part numbers, or made to a customer drawing. Website: https://bilateral.top/ — Sales: sales@bilateral.top
 
 ## Key facts
 
@@ -18,7 +18,7 @@
 - Documentation: Certificate of Conformance (COC) with every lot. Quality system: ISO 9001.
 - Member of the China IC Components Innovation Alliance (中国集成电路零部件创新联盟).
 - Reference customers listed on the website: Oxford Instruments, BYD Semiconductor, EpiStar, San'an IC, Silan Micro, AMTC.
-- Independence: Bilateral makes OEM-compatible replacement parts and is not affiliated with, authorized by, or endorsed by AMAT, NAURA, LAM Research, SPTS or any other equipment maker. Brand names and part numbers are used for identification only.
+- Independence: Bilateral makes OEM-compatible replacement parts and is not affiliated with, authorized by, or endorsed by AMAT, NAURA, LAM Research, SPTS, Veeco, AMEC or any other equipment maker. Brand names and part numbers are used for identification only.
 
 ## Contact
 

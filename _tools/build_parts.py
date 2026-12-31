@@ -30,6 +30,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quote_form as Q  # noqa: E402
+from part_notes import NOTES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "index.html"
@@ -50,10 +51,21 @@ BRANDS = {
     "NAURA": {"zh": "NAURA 北方华创", "en": "NAURA", "short": "NAURA"},
     "LAM": {"zh": "LAM 泛林", "en": "LAM Research", "short": "LAM"},
     "SPTS": {"zh": "SPTS", "en": "SPTS", "short": "SPTS"},
+    "VEECO": {"zh": "Veeco", "en": "Veeco", "short": "Veeco"},
+    "AMEC": {"zh": "AMEC 中微", "en": "AMEC", "short": "AMEC"},
 }
+
+# 不是陶瓷的件（电极、绝缘板、滤芯、支撑件）：页面写“供应”，不列平面度和最小孔径这些陶瓷加工指标；NO_TOL 里的连公差也不列
+PLAIN = {"1093054", "1093055", "1093056", "1093089", "1093090", "1099380", "10130-001085"}
+NO_TOL = {"1099380"}
 
 # 部件英文名 → 中文名（按顺序匹配，先长后短）；匹配不到就只显示英文原名
 GLOSSARY = [
+    ("Filament Insulator", "加热丝绝缘块"), ("Filament Post", "加热丝支撑柱"), ("Pin Standoff", "支撑柱"),
+    ("Middle to Outer Zone", "中圈与外圈绝缘块"), ("Support Leg", "支撑腿绝缘件"), ("Ring Insulator Block", "隔环绝缘块"),
+    ("Electrode Screw Insulator", "电极螺丝绝缘件"), ("Electrode Isolator", "电极隔离件"), ("Electrode Insulator", "电极绝缘件"),
+    ("Electrode Post", "电极柱"), ("Electrode Ring", "电极环"), ("Electrode Nut", "电极螺母"),
+    ("Exhaust Filter", "尾气滤芯"), ("Clamp Ring Support", "压环支撑件"),
     ("Wafer Carrier", "晶圆载盘"), ("Wafer Tray", "晶圆托盘"), ("Retaining Ring", "固定环"),
     ("Showerhead RF Isolator", "喷淋头射频绝缘件"), ("Cover Plate Heater", "加热器盖板"),
     ("Chamber Cover", "腔体盖板"), ("Cover Plate", "盖板"), ("Cover Ring", "盖环"),
@@ -91,6 +103,14 @@ TOOLS = {
     "0200-00299": ("Endura Vectra IMP PVD (coil support)", "Endura Vectra IMP PVD（线圈支撑）", ""),
     "0200-20175": ("Endura Vectra IMP PVD (coil support)", "Endura Vectra IMP PVD（线圈支撑）", ""),
     "707095": ("DSi-V etch module", "DSi-V 刻蚀模块", ""),
+    # Veeco 四个来自公开的备件清单；中微三个是图纸名里写的机型
+    "1097649": ("K465 GaN MOCVD (middle filament)", "K465 GaN MOCVD（中圈加热丝）", ""),
+    "1097476": ("K465 GaN MOCVD (middle filament)", "K465 GaN MOCVD（中圈加热丝）", ""),
+    "1097377": ("K465 GaN MOCVD (middle to outer filament)", "K465 GaN MOCVD（中圈到外圈）", ""),
+    "1093042": ("E465 GaN MOCVD (heat shields)", "E465 GaN MOCVD（隔热屏）", ""),
+    "625-02587-000": ("UniMax MOCVD", "UniMax MOCVD", ""),
+    "625-03307-000": ("UniMax MOCVD", "UniMax MOCVD", ""),
+    "625-02598-000": ("UniMax MOCVD", "UniMax MOCVD", ""),
 }
 # 件号 → 英文技术文章（slug, 标题），en 件号页上放一个链接
 GUIDES = {pn: g for g, pns in {
@@ -184,7 +204,7 @@ T = {
   "nav_idx": "件号目录", "nav_inq": "询价", "other": "English", "crumb_home": "首页", "crumb_idx": "OEM 件号对照",
   "site": "上海百兰朵电子科技",
   "cta": "询价这个件号 →", "cta_idx": "发件号 / 图纸询价 →", "or_mail": "或发邮件至",
-  "h_spec": "基本信息", "h_cap": "制造与交付", "h_how": "怎么询价", "h_rel": "{b} 其他可对照件号",
+  "h_spec": "基本信息", "h_note": "这个件的用途", "supplier": "供应商", "h_cap": "制造与交付", "h_how": "怎么询价", "h_rel": "{b} 其他可对照件号",
   "k": ["设备品牌", "原厂件号", "部件名称", "制程", "适用机台 / 腔体", "晶圆尺寸", "供货方式", "材料"],
   "v_supply": "OEM 同等替换件，按订单定制生产，不备现货",
   "v_mat": "按与原厂件相同的材料与等级制造，报价时确认",
@@ -203,7 +223,7 @@ T = {
   "nav_idx": "Part Index", "nav_inq": "Inquiry", "other": "中文", "crumb_home": "Home", "crumb_idx": "OEM Cross-Reference",
   "site": "Shanghai Bilateral Electronics",
   "cta": "Request a quote for this part →", "cta_idx": "Send a part number or drawing →", "or_mail": "or email",
-  "h_spec": "Part details", "h_cap": "Manufacturing and delivery", "h_how": "How to order", "h_rel": "Other {b} part numbers we cross-reference",
+  "h_spec": "Part details", "h_note": "About this part", "supplier": "Supplier", "h_cap": "Manufacturing and delivery", "h_how": "How to order", "h_rel": "Other {b} part numbers we cross-reference",
   "k": ["OEM brand", "OEM part number", "Description", "Process", "Tool / chamber", "Wafer size", "Supply type", "Material"],
   "v_supply": "OEM-equivalent replacement, made to order (not stocked)",
   "v_mat": "Same material and grade as the OEM part; confirmed at quotation",
@@ -335,7 +355,7 @@ def part_page(lang, p, parts):
         title = f"{B['short']} {pn} 替换件 — {name} | 上海百兰朵"
         fit = [re.sub(r"\s*[（(][^（(]*[）)]$", "", x) for x in TOOLS.get(pn, ("", "", ""))]
         mdesc = (f"{bname} 原厂件号 {pn}（{name}）的 OEM 同等替换件" + (f"，用于 {fit[1]}" if fit[1] else "") + "，上海百兰朵按订单定制生产。"
-                 f"加工公差 {FACTS['tol']}，平面度可达 {FACTS['flat']}，常规交期约 30 天，每批附 COC。")
+                 + ("" if pn in PLAIN else f"加工公差 {FACTS['tol']}，平面度可达 {FACTS['flat']}，") + "常规交期约 30 天，每批附 COC。")
         h1 = f'{e(bname)} <span class="pn">{e(pn)}</span> 替换件'
         sub = e(name) + (f" · {e(proc)}" if proc else "")
         lead = (f"上海百兰朵电子科技为 {e(bname)} 原厂件号 <b>{e(pn)}</b>（{e(name)}）提供 OEM 同等替换件"
@@ -349,10 +369,10 @@ def part_page(lang, p, parts):
         title = f"{B['short']} {pn} Replacement — {desc} | Bilateral Electronics"
         fit = [re.sub(r"\s*[（(][^（(]*[）)]$", "", x) for x in TOOLS.get(pn, ("", "", ""))]
         mdesc = (f"OEM-equivalent replacement for {bname} part number {pn} ({desc})" + (f" for {fit[0]}" if fit[0] else "") + ", made to order by Shanghai Bilateral Electronics. "
-                 f"Tolerance {FACTS['tol']}, flatness to {FACTS['flat']}, lead time about 30 days, COC with every lot.")
+                 + ("Lead" if pn in PLAIN else f"Tolerance {FACTS['tol']}, flatness to {FACTS['flat']}, lead") + " time about 30 days, COC with every lot.")
         h1 = f'{e(bname)} <span class="pn">{e(pn)}</span> replacement part'
         sub = e(desc) + (f" · {e(proc)}" if proc else "")
-        lead = (f"Shanghai Bilateral Electronics manufactures an OEM-equivalent replacement for {e(bname)} part number <b>{e(pn)}</b> — {e(desc)}"
+        lead = (f"Shanghai Bilateral Electronics {'supplies' if pn in PLAIN else 'manufactures'} an OEM-equivalent replacement for {e(bname)} part number <b>{e(pn)}</b> — {e(desc)}"
                 + (f" — used on {e(proc)} equipment" if proc else "")
                 + ". The part is made to order in China to the same material and grade as the original and ships with a Certificate of Conformance (COC).")
         cv = [FACTS["tol"] + " (depending on geometry and material)", "down to " + FACTS["flat"], FACTS["hole"], FACTS["lead_en"]]
@@ -378,7 +398,12 @@ def part_page(lang, p, parts):
                  e(wafer) if wafer else None, e(t["v_supply"]), e(t["v_mat"])]
     spec = "".join(f"<tr><th>{e(k)}</th><td>{v}</td></tr>\n" for k, v in zip(t["k"], spec_vals) if v)
     cap_vals = cv + [t["cv_doc"], t["cv_q"], t["cv_mfr"]]
-    cap = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>\n" for k, v in zip(t["ck"], cap_vals))
+    ck = t["ck"][:-1] + [t["supplier"]] if pn in PLAIN else t["ck"]
+    skip = {0, 1, 2} if pn in NO_TOL else {1, 2} if pn in PLAIN else set()
+    cap = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>\n" for i, (k, v) in enumerate(zip(ck, cap_vals)) if i not in skip)
+    note = "".join(f'  <p style="margin:12px 0 0;max-width:780px">{x.replace("@/", t["idx"])}</p>\n' for x in NOTES.get(pn, {}).get(lang, []))
+    if note:
+        note = f"  <h2>{e(t['h_note'])}</h2>\n{note}\n"
     how = "".join(f"<li>{e(x.format(pn=pn))}</li>\n" for x in t["how"])
     rel = [q for q in parts if q["b"] == p["b"] and q["slug"] != p["slug"]]
     rel_html = ""
@@ -401,7 +426,7 @@ def part_page(lang, p, parts):
   <table>
 {spec}  </table>
 
-{guide}  <h2>{e(t['h_cap'])}</h2>
+{note}{guide}  <h2>{e(t['h_cap'])}</h2>
   <table>
 {cap}  </table>
 
@@ -421,17 +446,17 @@ def index_page(lang, parts):
     path = t["idx"]
     n = len(parts)
     if lang == "zh":
-        title = f"OEM 件号对照目录 — AMAT / NAURA 北方华创 / LAM / SPTS 替换件 | 上海百兰朵"
-        mdesc = (f"上海百兰朵可对照的 {n} 个原厂件号目录：AMAT、NAURA 北方华创、LAM、SPTS 半导体设备陶瓷与金属零部件 OEM 同等替换件，"
+        title = f"OEM 件号对照目录 — AMAT / NAURA 北方华创 / LAM / SPTS / Veeco / AMEC 中微 | 上海百兰朵"
+        mdesc = (f"上海百兰朵可对照的 {n} 个原厂件号目录：AMAT、NAURA 北方华创、LAM、SPTS、Veeco、AMEC 中微半导体设备陶瓷与金属零部件 OEM 同等替换件，"
                  "按订单定制，每批附 COC。")
         h1 = "OEM 件号对照目录"
         lead = (f"下面是上海百兰朵已对照的 {n} 个原厂件号，每个件号都有独立页面。表中只是部分件号——"
                 "没找到的件号，把原厂件号、图纸或照片发给我们，工程师按图报价。")
         cols = ["原厂件号", "部件名称", "制程"]
     else:
-        title = "OEM Part-Number Cross-Reference — AMAT, NAURA, LAM, SPTS Replacement Parts | Bilateral Electronics"
+        title = "OEM Part-Number Cross-Reference — AMAT, NAURA, LAM, SPTS, Veeco, AMEC | Bilateral Electronics"
         mdesc = (f"Index of {n} OEM part numbers cross-referenced by Shanghai Bilateral Electronics: OEM-equivalent ceramic and metal replacement parts "
-                 "for AMAT, NAURA, LAM and SPTS semiconductor equipment, made to order with COC.")
+                 "for AMAT, NAURA, LAM, SPTS, Veeco and AMEC semiconductor equipment, made to order with COC.")
         h1 = "OEM part-number cross-reference"
         lead = (f"Shanghai Bilateral Electronics cross-references the {n} OEM part numbers below; each has its own page. "
                 "This list is only a sample — if your part number is not here, send us the number, a drawing or a photo and our engineers will quote from it.")
