@@ -932,7 +932,8 @@ gtag('config','G-3X69MHYF3K');
 gtag('config','AW-18467829651');
 /* Google Ads 转化标签：建好"官网询盘提交"转化后，把 label 填进来 */
 window.BLD_ADS={id:'AW-18467829651',label:'o46oCI_Cw40dEJPvkuZE'};
-window.bldConv=function(channel){
+window.bldConv=function(channel,id){
+  try { if(window.bldLead) window.bldLead(id); } catch {}
   try{
     gtag('event','generate_lead',{form:'inquiry',page_lang:document.documentElement.lang,inquiry_channel:channel||''});
     /* 只有询盘确认送达（官网后台、Google 表格或 FormSubmit 返回成功）才调用这里，Google Ads 转化 = 真实收到的询盘 */
@@ -981,6 +982,7 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
 }
 #nav>div:last-child{flex-shrink:0}
 </style>
+<script defer src="/bld-measure.js"></script>
 </head>
 <body>
 <canvas id="ink"></canvas>
@@ -1826,7 +1828,7 @@ async function bldFlushOutbox(){
     const f=Object.assign({},it.fields);
     f['备注 Note']='访客当时提交失败，本条为 '+new Date(it.t).toISOString().slice(0,16).replace('T',' ')+' UTC 的询盘，再次打开网站时自动补发';
     const ch=await bldDeliver(f,null);
-    if(ch)bldConv('retry-'+ch);else left.push(it);
+    if(ch)bldConv('retry-'+ch,f['询盘编号 ID']);else left.push(it);
   }
   bldOutboxSave(left);
 }
@@ -1858,7 +1860,7 @@ form.addEventListener('submit',async e=>{
  const box=bldOutbox().filter(it=>it.fields['询盘编号 ID']!==bldPendingId);
  if(channel){
   bldOutboxSave(box);
-  bldConv(channel);
+  bldConv(channel,bldPendingId);
   const lost=document.getElementById('fLost');if(lost)lost.style.display=bldFileLost?'block':'none';
   const rid=document.getElementById('fRefId');if(rid)rid.textContent=bldPendingId;
   bldPendingId='';
@@ -2001,7 +2003,7 @@ function showOk(){let t=false;['touchstart','wheel'].forEach(ev=>window.addEvent
     var ch='';try{ch=await bldDeliver(fields,null);}catch(err){}
     if(ch){
       try{bldOutboxSave(bldOutbox().filter(function(it){return it.fields['询盘编号 ID']!==pending;}));}catch(err){}
-      try{bldConv(ch+'-quick');}catch(err){}
+      try{bldConv(ch+'-quick',pending);}catch(err){}
       f.querySelector('.hq-row').style.display='none';note.style.display='none';show(L().ok+pending,false);pending='';
     }else{
       try{var box=bldOutbox().filter(function(it){return it.fields['询盘编号 ID']!==pending;});box.push({t:Date.now(),fields:fields});bldOutboxSave(box);}catch(err){}
