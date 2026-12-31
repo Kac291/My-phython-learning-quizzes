@@ -28,9 +28,9 @@ FROM_DESC = {
     "10150-001020A": "20T (per description)", "10150-001710A": "PECVD (PECVD550 per description)",
     "10150-001104A": "370G+ (per description)", "10000-906752A": "G+ (per description)",
     "10140-001007A": "G380C etcher (per description)", "10000-906832A": "ICP380 etcher (per description)", "10110-652590A": "ICP380 etcher (per description)",
-    "625-02587-000": "UniMax MOCVD", "625-03307-000": "UniMax MOCVD", "625-02598-000": "UniMax MOCVD",
+    "625-02587-000": "UniMax MOCVD", "625-02588-000": "UniMax MOCVD", "625-03307-000": "UniMax MOCVD", "625-02598-000": "UniMax MOCVD",
 }
-TO_CONFIRM = {"0021-32043": "DSS tray seal"}
+TO_CONFIRM = {"0021-32043": "DSS tray seal", "716-037794-838": "Flex 45 etch chamber"}
 WAFER = {"10150-000914C": "100 mm", "10150-001103A": "100 mm", "0020-47196": "300 mm", "0042-13115": "300 mm"}
 
 TITLE = "OEM-compatible parts: cross-reference by tool OEM and model"

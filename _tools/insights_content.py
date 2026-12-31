@@ -302,7 +302,7 @@ ARTICLES = [
 </ol>
 
 <h2>Check the cross-reference first</h2>
-<p>We already cross-reference more than 70 OEM part numbers across Applied Materials, Lam Research, NAURA, SPTS, Veeco and AMEC, mapped to tool and chamber where known. You can browse them in the <a href="/en/oem-parts/">part index</a> or download the <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.pdf">cross-reference by tool model (PDF)</a>. Parts not on the list can still be quoted from a part number plus a drawing or sample.</p>
+<p>We already cross-reference more than 90 OEM part numbers across Applied Materials, Lam Research, NAURA, SPTS, Veeco and AMEC, mapped to tool and chamber where known. You can browse them in the <a href="/en/oem-parts/">part index</a> or download the <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.pdf">cross-reference by tool model (PDF)</a>. Parts not on the list can still be quoted from a part number plus a drawing or sample.</p>
 """,
 },
 {

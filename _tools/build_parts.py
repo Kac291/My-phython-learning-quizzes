@@ -63,6 +63,7 @@ NO_TOL = {"1099380"}
 
 # 部件英文名 → 中文名（按顺序匹配，先长后短）；匹配不到就只显示英文原名
 GLOSSARY = [
+    ("Insulator Ring", "绝缘环"),
     ("Cover Plate, 9-Wafer Tray", "9 片托盘盖板"),
     ("Clamp, Inner Shield", "内防着板压件"), ("Clamp, Lower Adapter", "下适配器压件"), ("Clamp, Upper Adapter", "上适配器压件"), ("Lower Clamp", "下压件"),
     ("Inner Shield", "内防着板"), ("Lower Shield", "下防着板"), ("Upper Shield", "上防着板"), ("Shutter Disk", "挡片"), ("Shutter Arm", "挡片臂"),
@@ -119,12 +120,13 @@ TOOLS = {
     "10140-001007A": ("G380C etcher (9-wafer tray kit)", "G380C 刻蚀机（9 片托盘套件）", ""),
     "10000-906832A": ("ICP380 etcher (wafer tray)", "ICP380 刻蚀机（晶圆托盘）", "100 mm"),
     "10110-652590A": ("ICP380 etcher (wafer loading)", "ICP380 刻蚀机（摆片）", ""),
-    # Veeco 四个来自公开的备件清单；中微三个是图纸名里写的机型
+    # Veeco 四个来自公开的备件清单；中微四个是图纸名里写的机型
     "1097649": ("K465 GaN MOCVD (middle filament)", "K465 GaN MOCVD（中圈加热丝）", ""),
     "1097476": ("K465 GaN MOCVD (middle filament)", "K465 GaN MOCVD（中圈加热丝）", ""),
     "1097377": ("K465 GaN MOCVD (middle to outer filament)", "K465 GaN MOCVD（中圈到外圈）", ""),
     "1093042": ("E465 GaN MOCVD (heat shields)", "E465 GaN MOCVD（隔热屏）", ""),
     "625-02587-000": ("UniMax MOCVD", "UniMax MOCVD", ""),
+    "625-02588-000": ("UniMax MOCVD", "UniMax MOCVD", ""),
     "625-03307-000": ("UniMax MOCVD", "UniMax MOCVD", ""),
     "625-02598-000": ("UniMax MOCVD", "UniMax MOCVD", ""),
 }

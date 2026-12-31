@@ -107,15 +107,20 @@ for pn, mm in SZ:
          "Tell us how many of each you need and we quote them together.", FILM_EN],
         ["这个绝缘块" + HOLD_ZH.format(where="加热器中圈"),
          f"中圈我们做 4 种尺寸，这一页是 {mm} mm 的。另外三种是 {'、'.join(rz)}。告诉我们每种要多少，一起报价。", FILM_ZH])
-UNI = [("625-02587-000", "9.6"), ("625-03307-000", "17.5")]
-for i, (pn, mm) in enumerate(UNI):
-    op, om = UNI[1 - i]
+UNI = [("625-02587-000", "9.6"), ("625-02588-000", "10.65"), ("625-03307-000", "17.5")]
+for pn, mm in UNI:
+    re_ = [link(A, p, f"{p} ({m} mm)") for p, m in UNI if p != pn]
+    rz = [link(A, p, f"{p}（{m} mm）") for p, m in UNI if p != pn]
+    near = mm != "17.5"   # 9.6 和 10.65 只差 1 mm
     add(pn,
         ["This insulator " + HOLD_EN.format(where="on UniMax reactors"),
-         f"This page is the {mm} mm size. We also make {link(A, op, f'{op} ({om} mm)')}. "
-         "If your piece measures differently, send the dimensions and we make it to those.", FILM_EN],
+         f"This page is the {mm} mm size. We also make {join(re_, ' and ')}. "
+         + ("The 9.6 and 10.65 mm pieces are hard to tell apart by eye, so measure yours before you order. " if near else "")
+         + "If your piece measures differently, send the dimensions and we make it to those.", FILM_EN],
         ["这个绝缘块" + HOLD_ZH.format(where=" UniMax 机台加热器"),
-         f"这一页是 {mm} mm 的。UniMax 我们还做 {link(A, op, f'{op}（{om} mm）')}。手上的件如果尺寸不一样，把尺寸发来，按您的尺寸做。", FILM_ZH])
+         f"这一页是 {mm} mm 的。UniMax 我们还做 {'、'.join(rz)}。"
+         + ("9.6 和 10.65 mm 的用眼睛不好分，下单前先量一下。" if near else "")
+         + "手上的件如果尺寸不一样，把尺寸发来，按您的尺寸做。", FILM_ZH])
 add("625-02224-000",
     ["This T-shaped insulator " + HOLD_EN.format(where="in the outer-middle zone"),
      "The T shape has two shoulders that can chip when the filament is taken out, so check those first. "
@@ -304,5 +309,14 @@ add("10140-001007A",
     ["这块盖板是 G380C 刻蚀机 9 片托盘套件里的一件。它盖在托盘上，只露出晶圆，让等离子体刻晶圆，不刻托盘。",
      "开孔的边缘最先磨损。孔刻大了，托盘露出来的地方变多，晶圆边缘也盖不匀。旧件能不能接着用，除了量厚度，还要量孔径。",
      f"报价请发数量、厚度和孔径。晶圆托盘组件 {link('naura', '10000-906832A')} 和 9 片载盘 {link('naura', '10150-001103A')} 我们也做。"])
+
+# ---- Lam ----
+add("716-037794-838",
+    ["Public parts lists describe another version of this number, 716-037794-003, as an insulator ring for Flex 45 etch chambers. An insulator ring keeps the RF-powered parts of the chamber electrically separate from the grounded metal around them.",
+     "Check the inside edge and both faces for chips, cracks and fine dark lines. Arcing leaves those lines, and it tends to come back in the same place, so change the ring when you see them.",
+     f"This number comes in several versions, and only the last three digits differ. Send the full number from the label with the outside diameter, the inside diameter and the thickness, so that we make the right one. We also make the 300 mm inner electrode {link('lam', '716-162898-005')} for Lam etch tools."],
+    ["公开的备件清单里，这个件号的另一个版本 716-037794-003 写的是 Flex 45 刻蚀腔体用的绝缘环。绝缘环的作用，是把腔体里通射频的零件和旁边接地的金属隔开。",
+     "换之前看内沿和两个面，有没有崩边、裂纹和细黑线。细黑线是打火留下的，打过火的地方还容易再打，看到了就该换。",
+     f"这个件号有好几个版本，只有最后三位不一样。询价时请把标签上的号码写全，再发外径、内径和厚度，免得做错版本。Lam 刻蚀机的 300 mm 内电极 {link('lam', '716-162898-005')} 我们也做。"])
 
 NOTES = N
