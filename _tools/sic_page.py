@@ -11,7 +11,7 @@ DESC = ("Multi-pocket silicon carbide wafer carriers for ICP etch, PVD, PECVD an
         "We also rework carriers you already have. Quote within 24 hours.")
 FAQ = [
     ("Can you make a carrier from a used one, without a drawing?", "Often, yes. Send photos of both faces with the outside diameter, thickness, pocket diameter, pocket depth and pocket count. If we need the carrier itself to measure, we say so before you ship it. We confirm the dimensions with you before machining."),
-    ("Can you change the pockets on carriers we already have?", "Yes, if there is enough thickness left. We deepen or open pockets, cut relief on the back and rework the lip around the pocket. Send the current dimensions and the ones you want."),
+    ("Can you change the pockets on carriers we already have?", "Yes, if there is enough thickness left. We deepen pockets, rework the lip around them, cut relief on the back and regrind the faces. Send the current dimensions and the ones you want."),
     ("Is there a minimum order?", "No fixed minimum. We quote single trial carriers as well as batches. The price per piece depends on the quantity, and we show that in the quote."),
     ("Which grade of silicon carbide do you use?", "We confirm the type and grade with you at quotation and state it on the Certificate of Conformance. For a replacement, the starting point is the material of the original carrier."),
     ("Do you make SiC-coated graphite carriers?", "Yes. Tell us the wafer size, the pocket layout, the process temperature and the gases, and we quote it to your drawing."),
@@ -44,8 +44,11 @@ def page(I):
 
   <h2>What we make</h2>
   <table class="grp"><thead><tr><th style="width:36%">Part</th><th style="width:auto">What we have made</th></tr></thead><tbody>
-    <tr><td>Multi-pocket carriers for 4-inch wafers</td><td>4 to 11 pockets per carrier, some with extra 2-inch pockets</td></tr>
-    <tr><td>Carriers and bases for 8-inch and 12-inch wafers</td><td>Trays, covers and bases, including RTP trays and a base with a raised-dot face</td></tr>
+    <tr><td>Multi-pocket carriers for 4-inch wafers</td><td>3 to 12 pockets per carrier, some with extra 2-inch pockets</td></tr>
+    <tr><td>Multi-pocket carriers for 2-inch and 6-inch wafers</td><td>9 to 27 pockets for 2-inch, 2 or 3 pockets for 6-inch</td></tr>
+    <tr><td>Adapter carriers</td><td>To run smaller wafers on a larger tool: 6-inch to 4-inch, 6-inch to 1-inch and 8-inch to 6-inch</td></tr>
+    <tr><td>RTP trays and covers</td><td>Trays, covers and flat bases for 8-inch wafers, and trays for 6-inch</td></tr>
+    <tr><td>Rings</td><td>For 8-inch and 12-inch wafers</td></tr>
     <tr><td>Discs and square plates</td><td>Flat, grooved or with through holes</td></tr>
     <tr><td>SiC-coated graphite carriers</td><td>Round and square multi-pocket plates</td></tr>
   </tbody></table>
@@ -54,7 +57,7 @@ def page(I):
   <h2>Rework on carriers you already have</h2>
   <p>A new carrier is not always needed. If the thickness allows it, we can change the one you have:</p>
   <ul>
-    <li>Deepen or open the pockets, for example when the wafer diameter or thickness changes</li>
+    <li>Deepen the pockets, for example when the wafer thickness changes</li>
     <li>Cut relief on the back face</li>
     <li>Rework the lip around each pocket</li>
     <li>Regrind and clean a worn face</li>
@@ -65,7 +68,7 @@ def page(I):
   <table class="grp"><tbody>
     <tr><th style="width:50%">Rework usually makes sense when</th><th style="width:auto">Replace when</th></tr>
     <tr><td>The face is worn but there is thickness left</td><td>The carrier is cracked, or chipped into a pocket</td></tr>
-    <tr><td>Only the pocket or the lip has to change</td><td>It is already at minimum thickness</td></tr>
+    <tr><td>Only the pocket depth or the lip has to change</td><td>It is already at minimum thickness</td></tr>
     <tr><td>You have a set with the same problem</td><td>The pocket layout itself has to change</td></tr>
   </tbody></table>
 

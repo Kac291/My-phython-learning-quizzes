@@ -267,7 +267,7 @@ ARTICLES = [
 <p>Porous ceramic lets air pass through a flat surface, so a vacuum chuck can hold a thin wafer evenly without grooves or large holes. SiC-coated graphite is used for wafer carriers and susceptors that need fast heating with a sealed surface.</p>
 
 <h2>Material is confirmed part by part</h2>
-<p>For an OEM-equivalent replacement the rule is simple: use the same material and grade as the original part. We confirm the material for each part number at quotation and state it on the Certificate of Conformance. Machining and inspection run under one ISO 9001 quality system.</p>
+<p>For an OEM-equivalent replacement the rule is simple: use the same material and grade as the original part. We confirm the material for each part number at quotation and state it on the Certificate of Conformance. The company is ISO 9001 certified.</p>
 """,
 },
 {
@@ -297,7 +297,7 @@ ARTICLES = [
 </ol>
 
 <h2>Check the cross-reference first</h2>
-<p>We already cross-reference nearly 40 OEM part numbers across Applied Materials, Lam Research, NAURA and SPTS, mapped to tool and chamber where known. You can browse them in the <a href="/en/oem-parts/">part index</a> or download the <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.pdf">cross-reference by tool model (PDF)</a>. Parts not on the list can still be quoted from a part number plus a drawing or sample.</p>
+<p>We already cross-reference more than 40 OEM part numbers across Applied Materials, Lam Research, NAURA and SPTS, mapped to tool and chamber where known. You can browse them in the <a href="/en/oem-parts/">part index</a> or download the <a href="/files/Bilateral_OEM_Cross_Reference_by_Model.pdf">cross-reference by tool model (PDF)</a>. Parts not on the list can still be quoted from a part number plus a drawing or sample.</p>
 """,
 },
 {
