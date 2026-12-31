@@ -27,7 +27,7 @@ FROM_DESC = {
     "10150-002788C": "PEAP transfer (per description)", "10150-001426A": "SH-PEA (per description)",
     "10150-001020A": "20T (per description)", "10150-001710A": "PECVD (PECVD550 per description)",
     "10150-001104A": "370G+ (per description)", "10000-906752A": "G+ (per description)",
-    "10000-906832A": "ICP380 etcher (per description)", "10110-652590A": "ICP380 etcher (per description)",
+    "10140-001007A": "G380C etcher (per description)", "10000-906832A": "ICP380 etcher (per description)", "10110-652590A": "ICP380 etcher (per description)",
     "625-02587-000": "UniMax MOCVD", "625-03307-000": "UniMax MOCVD", "625-02598-000": "UniMax MOCVD",
 }
 TO_CONFIRM = {"0021-32043": "DSS tray seal"}

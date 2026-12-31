@@ -63,6 +63,7 @@ NO_TOL = {"1099380"}
 
 # 部件英文名 → 中文名（按顺序匹配，先长后短）；匹配不到就只显示英文原名
 GLOSSARY = [
+    ("Cover Plate, 9-Wafer Tray", "9 片托盘盖板"),
     ("Clamp, Inner Shield", "内防着板压件"), ("Clamp, Lower Adapter", "下适配器压件"), ("Clamp, Upper Adapter", "上适配器压件"), ("Lower Clamp", "下压件"),
     ("Inner Shield", "内防着板"), ("Lower Shield", "下防着板"), ("Upper Shield", "上防着板"), ("Shutter Disk", "挡片"), ("Shutter Arm", "挡片臂"),
     ("Pedestal Cover", "基座盖"), ("Heater Kit", "加热器套件"), ("Wafer Tray Assembly", "晶圆托盘组件"), ("Wafer Placement Fixture", "摆片工装"),
@@ -114,7 +115,8 @@ TOOLS = {
     "0020-08299": ("SIP PVD (inner shield clamp)", "SIP PVD（内防着板压件）", "300 mm"),
     "0020-28937": ("Advanced 101 PVD (pedestal cover)", "Advanced 101 PVD（基座盖）", "200 mm"),
     "0020-29202": ("Durasource TTN PVD (clamp ring)", "Durasource TTN PVD（压环）", "150 mm"),
-    # 北方华创这两个的机型是零件名里写的
+    # 北方华创这三个的机型是零件名里写的
+    "10140-001007A": ("G380C etcher (9-wafer tray kit)", "G380C 刻蚀机（9 片托盘套件）", ""),
     "10000-906832A": ("ICP380 etcher (wafer tray)", "ICP380 刻蚀机（晶圆托盘）", "100 mm"),
     "10110-652590A": ("ICP380 etcher (wafer loading)", "ICP380 刻蚀机（摆片）", ""),
     # Veeco 四个来自公开的备件清单；中微三个是图纸名里写的机型

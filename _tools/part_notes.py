@@ -297,4 +297,12 @@ add("10110-652590A",
      "晶圆放得不顺了，先看工装的导向边有没有磨损。晶圆摆偏了容易崩边，靠边的地方也刻不匀。",
      f"询价请发晶圆尺寸，以及要配的托盘件号。4 寸托盘组件我们做的是 {link('naura', '10000-906832A')}。"])
 
+add("10140-001007A",
+    ["This cover plate belongs to the 9-wafer tray kit for the G380C etcher. It lies on the tray and leaves only the wafers exposed, so the plasma etches the wafers and not the tray.",
+     "The edges of the openings wear first. When an opening has etched wider, more of the tray is exposed and the wafer edge is covered unevenly. Measure the openings as well as the thickness before you decide to keep a used one.",
+     f"For a quote, send the quantity, the thickness and the diameter of the openings. We also make the wafer tray assembly {link('naura', '10000-906832A')} and the 9-wafer carrier {link('naura', '10150-001103A')}."],
+    ["这块盖板是 G380C 刻蚀机 9 片托盘套件里的一件。它盖在托盘上，只露出晶圆，让等离子体刻晶圆，不刻托盘。",
+     "开孔的边缘最先磨损。孔刻大了，托盘露出来的地方变多，晶圆边缘也盖不匀。旧件能不能接着用，除了量厚度，还要量孔径。",
+     f"报价请发数量、厚度和孔径。晶圆托盘组件 {link('naura', '10000-906832A')} 和 9 片载盘 {link('naura', '10150-001103A')} 我们也做。"])
+
 NOTES = N
