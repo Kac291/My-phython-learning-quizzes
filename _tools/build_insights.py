@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_parts as B  # noqa: E402
 import ja_page  # noqa: E402
 import repair_page  # noqa: E402
+import sic_page  # noqa: E402
 from insights_content import ARTICLES, DATE  # noqa: E402
 
 ROOT = B.ROOT
@@ -39,6 +40,7 @@ EXTRA_CSS = """
 
 # 分享到领英、Facebook 等时显示的预览图（img/social/，1200×630）；没写的页面用 og-default
 OG = {"/en/ceramic-repair/": "og-repair",
+      "/en/sic-wafer-carriers/": "og-sic",
       "/en/insights/qualify-second-source-chamber-ceramics/": "og-second-source",
       "/en/insights/ceramic-materials-semiconductor-equipment/": "og-materials"}
 
@@ -237,7 +239,7 @@ def refurb_page(parts):
   <h2>Other parts we make for rebuilds</h2>
   <ul>
     <li>Robot blades, end effectors and lift pins</li>
-    <li>SiC and SiC-coated graphite wafer carriers</li>
+    <li><a href="/en/sic-wafer-carriers/">SiC and SiC-coated graphite wafer carriers</a></li>
     <li>Porous ceramic vacuum chucks</li>
     <li>Ceramic screws, insulators and spacers</li>
     <li>Quartz tubes, tanks, windows and rings</li>
@@ -267,6 +269,9 @@ def main():
     d = ROOT / "en" / "ceramic-repair"
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(repair_page.page(sys.modules[__name__]), encoding="utf-8")
+    d = ROOT / "en" / "sic-wafer-carriers"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(sic_page.page(sys.modules[__name__]), encoding="utf-8")
     ja_page.build(sys.modules[__name__], parts)
     base = ROOT / "en" / "insights"
     base.mkdir(parents=True, exist_ok=True)

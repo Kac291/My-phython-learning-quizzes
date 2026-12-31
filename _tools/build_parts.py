@@ -495,6 +495,8 @@ def sitemap(parts):
         out += url("/en/refurbishers/", [], "0.8")
     if (ROOT / "en" / "ceramic-repair" / "index.html").exists():
         out += url("/en/ceramic-repair/", [], "0.8")
+    if (ROOT / "en" / "sic-wafer-carriers" / "index.html").exists():
+        out += url("/en/sic-wafer-carriers/", [], "0.8")
     # 繁體專題頁（tw/ 底下的子目錄）
     for d in sorted(p for p in (ROOT / "tw").iterdir() if (p / "index.html").exists()):
         out += url(f"/tw/{d.name}/", [], "0.7")

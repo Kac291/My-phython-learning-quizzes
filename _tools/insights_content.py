@@ -249,7 +249,7 @@ ARTICLES = [
 <p>The workhorse of chamber ceramics: good plasma and corrosion resistance, electrically insulating, and machinable to tight tolerances. Typical uses include rings, nozzles, covers, insulators and domes. Purity grade matters: higher-purity alumina generally erodes more slowly and releases fewer contaminants.</p>
 
 <h2>Silicon carbide (SiC)</h2>
-<p>High thermal conductivity, high stiffness and good high-temperature strength. Used for carriers, rings and components that must stay flat and stiff at temperature, including in epitaxy and power-device processes.</p>
+<p>High thermal conductivity, high stiffness and good high-temperature strength. Used for carriers, rings and components that must stay flat and stiff at temperature, including in epitaxy and power-device processes. See <a href="/en/sic-wafer-carriers/">SiC wafer carriers</a>.</p>
 
 <h2>Aluminum nitride (AlN)</h2>
 <p>Combines high thermal conductivity with electrical insulation, which makes it a common choice for heater and electrostatic chuck components where heat must move but current must not.</p>

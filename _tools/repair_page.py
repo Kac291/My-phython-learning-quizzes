@@ -41,7 +41,7 @@ def page(I):
     <tr><td>Alumina plates for wafer mounting, lapping and polishing</td><td>Lost flatness, scratches, worn surface finish</td><td>305 to 485 mm diameter</td></tr>
     <tr><td>Conditioning and working rings</td><td>Uneven wear on the working face</td><td>220 to 525 mm outside diameter</td></tr>
     <tr><td>Ceramic vacuum chucks</td><td>Scratched or worn holding face</td><td>390 mm diameter</td></tr>
-    <tr><td>Silicon carbide wafer carriers for etch</td><td>Worn or damaged surface and pockets</td><td>330 and 380 mm diameter</td></tr>
+    <tr><td><a href="/en/sic-wafer-carriers/">Silicon carbide wafer carriers</a> for etch</td><td>Worn or damaged surface and pockets</td><td>330 and 380 mm diameter</td></tr>
     <tr><td>Quartz chamber covers</td><td>Local surface damage</td><td>580 mm diameter</td></tr>
   </tbody></table>
   <p>Something else? Send a photo. We make new ceramic, SiC and quartz parts in the same plant, so if a repair is not worth it we can quote a replacement straight away.</p>
