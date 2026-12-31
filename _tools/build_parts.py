@@ -2,7 +2,7 @@
 """生成「件号独立页」和 sitemap.xml。
 
 为什么：买家和 AI 助手是按件号来问的（例如「AMAT 0200-01009 有没有替代供应商」）。
-首页那张 39 行的大表对搜索引擎和 AI 来说只是一页；一个件号一个网址、标题里就带件号，
+首页那张几十行的大表对搜索引擎和 AI 来说只是一页；一个件号一个网址、标题里就带件号，
 才容易被直接搜到和引用。
 
 生成内容（全部从简体首页 index.html 的件号表读取，只需要维护那一张表）：
@@ -54,6 +54,7 @@ BRANDS = {
 
 # 部件英文名 → 中文名（按顺序匹配，先长后短）；匹配不到就只显示英文原名
 GLOSSARY = [
+    ("Wafer Carrier", "晶圆载盘"), ("Wafer Tray", "晶圆托盘"), ("Retaining Ring", "固定环"),
     ("Showerhead RF Isolator", "喷淋头射频绝缘件"), ("Cover Plate Heater", "加热器盖板"),
     ("Chamber Cover", "腔体盖板"), ("Cover Plate", "盖板"), ("Cover Ring", "盖环"),
     ("Preheat Ring", "预热环"), ("Deposition Ring", "沉积环"), ("Insulation Ring", "绝缘环"),
@@ -499,6 +500,11 @@ def sitemap(parts):
         out += url("/en/ceramic-repair/", [], "0.8")
     if (ROOT / "en" / "sic-wafer-carriers" / "index.html").exists():
         out += url("/en/sic-wafer-carriers/", [], "0.8")
+    # 英文产品介绍页 en/products/（不是这里生成的，但要留在 sitemap 里）
+    prod = ROOT / "en" / "products"
+    if prod.is_dir():
+        for d in sorted(p for p in prod.iterdir() if (p / "index.html").exists()):
+            out += url(f"/en/products/{d.name}/", [], "0.7")
     # 繁體專題頁（tw/ 底下的子目錄）
     for d in sorted(p for p in (ROOT / "tw").iterdir() if (p / "index.html").exists()):
         out += url(f"/tw/{d.name}/", [], "0.7")
