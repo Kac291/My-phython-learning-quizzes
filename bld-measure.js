@@ -26,8 +26,12 @@
       window.oaiq('consent', value);
     }
   }
-  for (const id of ['quickForm', 'inquiryForm']) {
-    const form = document.getElementById(id);
+  // Home page forms always offer the choice. The inline quote form offers it only to visitors who came from a ChatGPT ad.
+  let source = location.search;
+  try { source += '&' + (sessionStorage.getItem('bld_src') || ''); } catch {}
+  const forms = ['quickForm', 'inquiryForm'].map(id => document.getElementById(id));
+  if (/utm_source=chatgpt|[?&]oppref=/.test(source)) forms.push(...document.querySelectorAll('form.qf'));
+  for (const form of forms) {
     if (!form) continue;
     const label = document.createElement('label');
     label.style.cssText = 'display:flex;align-items:flex-start;gap:7px;grid-column:1/-1;line-height:1.45;font:12px/1.45 system-ui;letter-spacing:normal;text-transform:none;margin:10px 0;cursor:pointer';
@@ -42,8 +46,9 @@
     label.append(box, text);
     boxes.push(box);
     box.addEventListener('change', () => toggle(box.checked));
-    if (id === 'quickForm') form.appendChild(label);
-    else document.getElementById('submitBtn').parentElement.before(label);
+    if (form.id === 'quickForm') form.appendChild(label);
+    else if (form.id === 'inquiryForm') document.getElementById('submitBtn').parentElement.before(label);
+    else form.querySelector('.qf-b').before(label);
   }
   window.bldLead = id => {
     if (!enabled || !id || sent.has(id) || !window.oaiq) return;

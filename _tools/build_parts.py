@@ -525,11 +525,12 @@ def sitemap(parts):
         out += url("/en/ceramic-repair/", [], "0.8")
     if (ROOT / "en" / "sic-wafer-carriers" / "index.html").exists():
         out += url("/en/sic-wafer-carriers/", [], "0.8")
-    # 英文产品介绍页 en/products/（不是这里生成的，但要留在 sitemap 里）
+    # 英文产品页 en/products/（_tools/product_pages.py 生成，也要留在 sitemap 里）；canonical 指向别页的不写进来
     prod = ROOT / "en" / "products"
     if prod.is_dir():
         for d in sorted(p for p in prod.iterdir() if (p / "index.html").exists()):
-            out += url(f"/en/products/{d.name}/", [], "0.7")
+            if f'rel="canonical" href="{SITE}/en/products/{d.name}/"' in (d / "index.html").read_text(encoding="utf-8"):
+                out += url(f"/en/products/{d.name}/", [], "0.7")
     # 繁體專題頁（tw/ 底下的子目錄）
     for d in sorted(p for p in (ROOT / "tw").iterdir() if (p / "index.html").exists()):
         out += url(f"/tw/{d.name}/", [], "0.7")

@@ -1,23 +1,12 @@
+/* 七个英文产品页和英文首页共用：访客点到下一个产品页或首页时，把广告来源参数带过去。
+   询价表在每个产品页上（/bld-quote.js），这里不碰。 */
 (() => {
   const q = new URLSearchParams(location.search);
-  const products = {"sic_carrier": "SiC Wafer Carriers", "alumina": "Custom Ceramic Carriers", "icp_pvd": "ICP & PVD SiC Carriers", "repair": "Wafer Carrier Repair", "rtp": "SiC Trays for RTP", "blade": "Ceramic Robot Blades", "fork": "Wafer End Effectors"};
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'oppref', 'olref', 'gclid', 'wbraid', 'gbraid'].filter(k => q.get(k));
+  if (!keys.length) return;
   for (const a of document.querySelectorAll('a[data-route]')) {
     const u = new URL(a.href);
-    for (const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','oppref','olref','gclid','wbraid','gbraid']) {
-      if (q.get(key)) u.searchParams.set(key,q.get(key));
-    }
+    for (const k of keys) u.searchParams.set(k, q.get(k));
     a.href = u.href;
-  }
-  const product = q.get('product');
-  const page = document.getElementById('fPage');
-  if (!page || !Object.hasOwn(products,product)) return;
-  page.value = '/en/?product=' + product;
-  for (const id of ['inquiryForm','quickForm']) {
-    const form = document.getElementById(id);
-    if (!form) continue;
-    const line = document.createElement('p');
-    line.style.cssText = 'grid-column:1/-1;margin:0 0 10px;font-size:15px;font-weight:600';
-    line.textContent = 'Product inquiry · ' + products[product];
-    form.prepend(line);
   }
 })();
