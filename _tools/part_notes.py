@@ -165,4 +165,136 @@ add("10130-001085",
      f"询价时请一起发机台型号和晶圆尺寸，我们好对上版本。压环 {link('naura', '10150-001105C')} 我们也做。",
      "换之前看同一组的几个支撑件是不是还一样高。高度不一样，压环就压不匀。"])
 
+# ---- AMAT PVD 套件：防着板、压件、环、挡片、基座 ----
+a = lambda pn: link("amat", pn)
+
+add("0020-02345",
+    ["The inner shield lines the inside of a PVD chamber. It catches the metal that misses the wafer, so the film builds up on the shield and not on the chamber wall.",
+     "Change it when the film starts to flake, when the rim is dented, or when the surface has gone smooth after many cleanings. Film does not grip a smooth surface well, and the flakes land on wafers.",
+     f"We also make the lower shield {a('0020-02344')}, the upper shield {a('0020-23549')} and an inner shield clamp, {a('0020-08299')}. Send the list and we quote them together."],
+    ["内防着板衬在 PVD 腔体里面，接住没落到晶圆上的金属，让膜长在防着板上，不长在腔壁上。",
+     "膜开始起皮、边缘磕碰，或者洗的次数多了表面发滑，就该换了。表面太滑，膜挂不住，碎屑会掉到晶圆上。",
+     f"下防着板 {a('0020-02344')}、上防着板 {a('0020-23549')} 和内防着板压件 {a('0020-08299')} 我们也做。把清单发来，一起报价。"])
+add("0020-02344",
+    ["The lower shield surrounds the pedestal in the lower part of the chamber. In most PVD chambers the cover ring rests on its inner lip while the pedestal is down.",
+     "Check the inner lip first. If it is bent or thickly coated, the cover ring sits at an angle and the gap between the two is uneven. Then check that the row of holes near the rim is open, because gas has to pass through them.",
+     "Public listings describe this number as a lower shield for 300 mm SIP chambers. SIP kits differ by process, so tell us which metal the chamber runs, such as Ti or Cu, and the revision on the label if you still have it."],
+    ["下防着板围在腔体下部、基座周围。多数 PVD 腔体里，基座降下去的时候，盖环就搁在它的内沿上。",
+     "换之前先看内沿。内沿变形或者膜太厚，盖环放不平，两者之间的间隙就不均匀。再看靠近上边缘的那一圈孔有没有被堵住，气体要从这里过。",
+     "公开资料里，这个件号是 300 mm SIP 腔体的下防着板。SIP 套件按工艺分好几种，询价时请告诉我们腔体做什么金属（比如 Ti 或 Cu）。标签上的版本号还在的话，也一起发来。"])
+add("0020-23549",
+    ["The upper shield is the one closest to the target. It keeps metal off the upper part of the chamber.",
+     "Look along the top edge for dents and arc marks. The gap between this edge and the target should be the same all the way round, and a dent makes it smaller in one place.",
+     f"Order it alone, or send us the list if you are also changing the inner shield {a('0020-02345')} and the lower shield {a('0020-02344')}."],
+    ["上防着板是离靶材最近的一块，用来挡住腔体上部，不让金属落上去。",
+     "换之前沿着上边缘看一圈，有没有磕碰和打火的痕迹。这条边和靶材之间的间隙要一圈都一样，磕了一处，那里的间隙就变小了。",
+     f"可以单独买。内防着板 {a('0020-02345')} 和下防着板 {a('0020-02344')} 也要换的话，把清单一起发来。"])
+add("0020-08299",
+    ["This clamp holds the inner shield in place in 300 mm SIP chambers. Some part lists call it the upper clamp.",
+     "Put the old clamp on a flat surface and see if it rocks, then check the screw holes. A shield that is not held tightly moves each time the chamber heats up and cools down, and the film on it cracks loose.",
+     f"For a quote, send the quantity and a photo of both faces. We also make the inner shield {a('0020-02345')}."],
+    ["这个压件用来固定 300 mm SIP 腔体里的内防着板。有的清单把它叫作 Upper Clamp（上压件）。",
+     "把旧件放在平面上，看它晃不晃，再看螺丝孔有没有磨大。防着板没压紧，腔体每次升温降温它都会动，上面的膜就容易裂开脱落。",
+     f"报价请发数量，再拍一下正反两面。内防着板 {a('0020-02345')} 我们也做。"])
+add("0020-02348",
+    ["This clamp is a one-piece ring for the lower part of a PVD chamber, where it holds parts of the shield kit in place.",
+     "Check that the ring is still round and flat, and look at the mounting ears on the outside. If one ear is bent, the others carry the load.",
+     f"Kits differ from chamber to chamber, so send the tool model with your request, and a photo of the ring in place if you can take one. For the upper part we make clamp {a('0020-08299')}."],
+    ["这个压件是一整圈的环，用在 PVD 腔体下部，固定防着板这组零件。",
+     "换之前看环还圆不圆、平不平，再看外圈的几个安装耳有没有弯。有一个弯了，力就都压到其他几个上。",
+     f"不同腔体的套件不一样，询价时请发机台型号，方便的话再拍一张装在腔体里的照片。上部的压件 {a('0020-08299')} 我们也做。"])
+add("0020-02343",
+    ["The adapter is the ring-shaped section between the chamber body and the target. This clamp is fixed to the lower adapter.",
+     "It comes as curved segments that make up a ring. Tell us whether you need the full ring or only some of the segments.",
+     f"Check the screw holes and the clamping face on each segment. One that has bent no longer presses evenly. For the upper adapter we make {a('0021-19688')}."],
+    ["适配器是腔体和靶材之间那一段环形的结构，这个压件装在下适配器上。",
+     "它由几段弧形件拼成一圈。询价时请说明要整圈，还是只要其中几段。",
+     f"换之前逐段看螺丝孔和压紧面，弯了的那一段压不匀。上适配器用的是 {a('0021-19688')}。"])
+add("0021-19688",
+    ["This clamp is fixed to the upper adapter, the ring-shaped section just below the target. It is made up of curved segments.",
+     "Clean off the film before you judge a used one. Film on the clamping face keeps a segment from lying flat even when the part itself is fine.",
+     f"Count the segments that are missing or damaged and tell us how many you need. The clamp for the lower adapter is {a('0020-02343')}."],
+    ["这个压件装在上适配器上，也就是紧挨着靶材下面的那一段环形结构。它由几段弧形件拼成一圈。",
+     "旧件要先把膜清掉再判断。压紧面上有膜，就算零件没坏也放不平。",
+     f"下单前先数一下缺几段、坏几段，告诉我们数量。下适配器用的是 {a('0020-02343')}。"])
+add("0200-02916",
+    ["The deposition ring sits around the wafer on the pedestal and keeps metal off the pedestal edge.",
+     "Check the inner edge for chips, and see how thick the film is next to the wafer. Once the film is high enough to touch the wafer, the wafer can stick to it or pick up particles.",
+     f"Deposition rings differ by chuck, so tell us the wafer size and whether the pedestal is an electrostatic chuck or a heater. We also make the cover ring {a('0200-01326')} and deposition ring {a('0200-06870')}."],
+    ["沉积环套在基座上、晶圆的外圈，不让金属落到基座边缘。",
+     "换之前看内沿有没有崩边，再看靠近晶圆的地方膜有多厚。膜高到碰着晶圆，晶圆就会粘住，或者沾上颗粒。",
+     f"沉积环跟着基座走，询价时请告诉我们晶圆尺寸，以及基座是静电卡盘还是加热器。盖环 {a('0200-01326')} 和另一款沉积环 {a('0200-06870')} 我们也做。"])
+add("0200-01326",
+    ["The cover ring closes the gap between the deposition ring and the lower shield, so that metal does not get underneath the pedestal.",
+     "Lay the old ring on a flat surface. If it rocks, the gap is wider on one side and film builds up below. Check the inner edge for chips as well.",
+     f"We make two cover rings for PVD, this one and {a('0021-95245')}. If you are not sure which one you have, send a photo of both faces with a ruler next to the ring."],
+    ["盖环盖住沉积环和下防着板之间的缝隙，不让金属跑到基座下面去。",
+     "把旧环放在平面上，如果会晃，说明一边的缝隙变大了，膜会长到下面。内沿有没有崩边也看一下。",
+     f"PVD 用的盖环我们做两款，这一款和 {a('0021-95245')}。分不清手上是哪款，就把环和直尺放在一起，正反两面各拍一张发来。"])
+add("0021-25014",
+    ["The shutter disk covers the pedestal while the target is being cleaned and there is no wafer in the chamber. It takes the metal that would otherwise land on the pedestal.",
+     "Public listings describe this number as a center-pin disk for RPG chambers on Endura tools. The pin locates the disk, so check it for wear along with the film on the face.",
+     f"Other shutter disks we make: {a('0020-47196')} (300 mm), {a('0020-22586')} and {a('0020-45231')} (Encore). We also make a shutter arm, {a('0040-70836')}."],
+    ["清洗靶材的时候腔体里没有晶圆，挡片就盖在基座上，替它挡住金属。",
+     "公开资料里，这个件号是 Endura 机台 RPG 腔体用的中心销挡片。挡片靠中心销定位，所以除了看表面的膜，也要看销子有没有磨损。",
+     f"其他挡片我们还做 {a('0020-47196')}（300 mm）、{a('0020-22586')} 和 {a('0020-45231')}（Encore）。挡片臂 {a('0040-70836')} 也做。"])
+add("0020-47196",
+    ["This is a shutter disk for 300 mm PVD chambers. It protects the pedestal whenever the target runs without a wafer.",
+     "A thick film pulls on the disk and can bend it. Put the used disk on a flat surface. If it rocks, it will not sit level on the pedestal either, and it is time to change it.",
+     f"If you are not sure whether you need this one or {a('0021-25014')}, send the diameter and a photo of each face that shows the center."],
+    ["这是 300 mm PVD 腔体用的挡片。只要靶材在工作、腔体里又没有晶圆，就靠它保护基座。",
+     "膜厚了会把挡片拉弯。把旧件放在平面上，如果会晃，放到基座上也不会平，就该换了。",
+     f"分不清要这款还是 {a('0021-25014')}，就把直径发来，再把正反两面各拍一张，中心位置要拍到。"])
+add("0020-22586",
+    ["This shutter disk is used in PVD chambers. It is parked to one side while wafers run and moves over the pedestal when the target is cleaned.",
+     "Look at the underside as well as the top. Scratches there show where the arm and the pedestal touch the disk. If they are all off to one side, check the arm too.",
+     f"Send the tool model and the wafer size with your request, so that we can match the right version. We also make a shutter arm, {a('0040-70836')}."],
+    ["这款挡片用在 PVD 腔体里。跑晶圆时它停在旁边，清洗靶材时移到基座上方。",
+     "正面要看，背面也要看。背面的划痕就是挡片臂和基座碰到它的地方，如果都偏在一边，挡片臂也要查一下。",
+     f"询价时请一起发机台型号和晶圆尺寸，我们好对上版本。挡片臂 {a('0040-70836')} 我们也做。"])
+add("0040-70836",
+    ["The shutter arm swings the shutter disk over the pedestal and back to its parking position.",
+     "If the disk lands off center, check the arm before you replace the disk. Look for play at the pivot end, and lay the arm on a flat surface to see if it is still straight.",
+     f"For a quote, send a photo of the pivot end and one of the end that carries the disk. The shutter disks we make are {a('0021-25014')}, {a('0020-47196')}, {a('0020-22586')} and {a('0020-45231')}."],
+    ["挡片臂带着挡片转到基座上方，用完再转回停放的位置。",
+     "挡片总是放偏，先别急着换挡片，先查臂。看转轴那一端有没有松动，再把臂放在平面上，看它还直不直。",
+     f"报价请拍两张照片，一张拍转轴端，一张拍托挡片的那一端。挡片我们做 {a('0021-25014')}、{a('0020-47196')}、{a('0020-22586')} 和 {a('0020-45231')}。"])
+add("0042-13115",
+    ["This kit goes with the wafer heater in 300 mm PVD chambers. It is made up of several different pieces.",
+     "You may not need all of them. Lay the pieces out, take one photo and mark the ones you want. We quote the full kit or single pieces.",
+     "If you still have the parts list that came with the kit, send it too. It shows the revision, and the pieces can change from one revision to the next."],
+    ["这套件配 300 mm PVD 腔体的晶圆加热器，由好几种零件组成。",
+     "不一定每件都要换。把零件摊开拍一张照片，标出要哪几件，我们可以报整套，也可以单件报。",
+     "原来随套件来的零件清单还在的话，也请发来。清单上有版本号，版本不同，里面的零件可能也不一样。"])
+add("0020-28937",
+    ["This cover sits on top of the pedestal in 200 mm PVD chambers that run the Advanced 101 process kit. It takes the metal that lands around the wafer, so the pedestal underneath stays clean.",
+     "Check the stepped edge for thick film, and see that the cover still lies flat on the pedestal.",
+     "Some lists simply call this number a pedestal. If you need the pedestal itself and not its cover, tell us and send a photo."],
+    ["基座盖装在 200 mm PVD 腔体的基座上面，配 Advanced 101 工艺套件。晶圆周围的金属落在盖子上，下面的基座就不会脏。",
+     "换之前看边缘台阶上的膜厚不厚，再看盖子放在基座上还平不平。",
+     "有的清单把这个件号直接写成 Pedestal（基座）。如果您要的是基座本体，不是这个盖子，请说明一下，再拍张照片。"])
+add("0020-29202",
+    ["The clamp ring presses the edge of the wafer onto the pedestal. Chambers without an electrostatic chuck use one.",
+     "Look closely at the edge that touches the wafer. When film bridges the two, the wafer can stick to the ring and lift with it.",
+     "Public listings describe this number as a 6-inch ring for Durasource TTN. Clamp rings follow the shape of the wafer, so tell us whether yours have a SEMI flat, a JEIDA flat or a notch."],
+    ["压环把晶圆边缘压在基座上，没有静电卡盘的腔体要用它。",
+     "重点看和晶圆接触的那条边。膜把两者连在一起时，晶圆会粘在压环上，跟着一起被带起来。",
+     "公开资料里，这个件号是 Durasource TTN 用的 6 寸压环。压环的形状跟着晶圆走，询价时请告诉我们晶圆是 SEMI 平边、JEIDA 平边，还是缺口（notch）。"])
+
+# ---- 北方华创 ICP380 托盘 ----
+add("10000-906832A",
+    ["This tray carries several 4-inch wafers through the ICP380 etcher in one batch.",
+     "The number stands for an assembly, not a single plate. Tell us whether you need the whole assembly or only one piece of it, and mark the piece on a photo.",
+     f"On the old tray, check the pocket edges for wear and the sealing faces for scratches. For loading the wafers we also make fixture {link('naura', '10110-652590A')}."],
+    ["这个托盘一次装多片 4 寸晶圆，整盘送进 ICP380 刻蚀机。",
+     "这个件号是一套组件，不是单独一块板。请说明要整套，还是只要其中一件，在照片上标出来就行。",
+     f"旧托盘重点看片槽边缘有没有磨损，密封面有没有划伤。往托盘里摆片用的工装 {link('naura', '10110-652590A')} 我们也做。"])
+add("10110-652590A",
+    ["This fixture is used to place wafers in the tray before the tray goes into the ICP380 etcher. It keeps each wafer in the middle of its pocket.",
+     "If wafers no longer drop in cleanly, check the guide edges for wear first. A wafer that sits off center can chip, or etch unevenly near the edge.",
+     f"Send the wafer size and the part number of the tray it has to fit. The 4-inch tray assembly we make is {link('naura', '10000-906832A')}."],
+    ["这个工装用来往托盘里摆片，摆好再把托盘送进 ICP380 刻蚀机。有了它，每片晶圆都能落在片槽中间。",
+     "晶圆放得不顺了，先看工装的导向边有没有磨损。晶圆摆偏了容易崩边，靠边的地方也刻不匀。",
+     f"询价请发晶圆尺寸，以及要配的托盘件号。4 寸托盘组件我们做的是 {link('naura', '10000-906832A')}。"])
+
 NOTES = N

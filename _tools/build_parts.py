@@ -55,12 +55,17 @@ BRANDS = {
     "AMEC": {"zh": "AMEC 中微", "en": "AMEC", "short": "AMEC"},
 }
 
-# 不是陶瓷的件（电极、绝缘板、滤芯、支撑件）：页面写“供应”，不列平面度和最小孔径这些陶瓷加工指标；NO_TOL 里的连公差也不列
-PLAIN = {"1093054", "1093055", "1093056", "1093089", "1093090", "1099380", "10130-001085"}
+# 不是陶瓷的件（电极、绝缘板、滤芯、支撑件、PVD 防着板和挡片、托盘和工装）：页面写“供应”，不列平面度和最小孔径这些陶瓷加工指标；NO_TOL 里的连公差也不列
+PLAIN = {"1093054", "1093055", "1093056", "1093089", "1093090", "1099380", "10130-001085",
+         "0020-02345", "0020-02344", "0020-23549", "0021-25014", "0020-08299", "0040-70836", "0020-02348", "0200-01326",
+         "0020-02343", "0021-19688", "0020-47196", "0042-13115", "0020-28937", "0020-29202", "0020-22586", "10000-906832A", "10110-652590A"}
 NO_TOL = {"1099380"}
 
 # 部件英文名 → 中文名（按顺序匹配，先长后短）；匹配不到就只显示英文原名
 GLOSSARY = [
+    ("Clamp, Inner Shield", "内防着板压件"), ("Clamp, Lower Adapter", "下适配器压件"), ("Clamp, Upper Adapter", "上适配器压件"), ("Lower Clamp", "下压件"),
+    ("Inner Shield", "内防着板"), ("Lower Shield", "下防着板"), ("Upper Shield", "上防着板"), ("Shutter Disk", "挡片"), ("Shutter Arm", "挡片臂"),
+    ("Pedestal Cover", "基座盖"), ("Heater Kit", "加热器套件"), ("Wafer Tray Assembly", "晶圆托盘组件"), ("Wafer Placement Fixture", "摆片工装"),
     ("Filament Insulator", "加热丝绝缘块"), ("Filament Post", "加热丝支撑柱"), ("Pin Standoff", "支撑柱"),
     ("Middle to Outer Zone", "中圈与外圈绝缘块"), ("Support Leg", "支撑腿绝缘件"), ("Ring Insulator Block", "隔环绝缘块"),
     ("Electrode Screw Insulator", "电极螺丝绝缘件"), ("Electrode Isolator", "电极隔离件"), ("Electrode Insulator", "电极绝缘件"),
@@ -103,6 +108,15 @@ TOOLS = {
     "0200-00299": ("Endura Vectra IMP PVD (coil support)", "Endura Vectra IMP PVD（线圈支撑）", ""),
     "0200-20175": ("Endura Vectra IMP PVD (coil support)", "Endura Vectra IMP PVD（线圈支撑）", ""),
     "707095": ("DSi-V etch module", "DSi-V 刻蚀模块", ""),
+    "0020-02344": ("Endura SIP PVD (lower shield)", "Endura SIP PVD（下防着板）", "300 mm"),
+    "0020-23549": ("SIP TTN PVD (upper shield)", "SIP TTN PVD（上防着板）", "300 mm"),
+    "0021-25014": ("Endura PVD, RPG chamber (center-pin shutter disk)", "Endura PVD，RPG 腔体（中心销挡片）", ""),
+    "0020-08299": ("SIP PVD (inner shield clamp)", "SIP PVD（内防着板压件）", "300 mm"),
+    "0020-28937": ("Advanced 101 PVD (pedestal cover)", "Advanced 101 PVD（基座盖）", "200 mm"),
+    "0020-29202": ("Durasource TTN PVD (clamp ring)", "Durasource TTN PVD（压环）", "150 mm"),
+    # 北方华创这两个的机型是零件名里写的
+    "10000-906832A": ("ICP380 etcher (wafer tray)", "ICP380 刻蚀机（晶圆托盘）", "100 mm"),
+    "10110-652590A": ("ICP380 etcher (wafer loading)", "ICP380 刻蚀机（摆片）", ""),
     # Veeco 四个来自公开的备件清单；中微三个是图纸名里写的机型
     "1097649": ("K465 GaN MOCVD (middle filament)", "K465 GaN MOCVD（中圈加热丝）", ""),
     "1097476": ("K465 GaN MOCVD (middle filament)", "K465 GaN MOCVD（中圈加热丝）", ""),
@@ -116,7 +130,9 @@ TOOLS = {
 GUIDES = {pn: g for g, pns in {
     ("ultima-hdp-cvd-ceramic-parts", "Ultima HDP-CVD ceramic parts"): ["0200-01009", "0200-18093", "0200-18081", "0200-18109", "0200-01006"],
     ("dxz-txz-cvd-heater-cover-plates-lift-pins", "DxZ and TxZ CVD cover plates and lift pins"): ["0200-36630", "0200-36631", "0200-02398"],
-    ("endura-pvd-ceramic-parts", "Endura PVD ceramic parts"): ["0200-00299", "0200-20175", "0200-20217", "0200-06870", "0021-95245", "0020-45231", "0021-64644"],
+    ("endura-pvd-ceramic-parts", "Endura PVD ceramic parts"): ["0200-00299", "0200-20175", "0200-20217", "0200-06870", "0021-95245", "0020-45231", "0021-64644",
+        "0020-02345", "0020-02344", "0200-02916", "0020-23549", "0021-25014", "0020-08299", "0040-70836", "0020-02348",
+        "0200-01326", "0020-02343", "0021-19688", "0020-47196", "0042-13115", "0020-28937", "0020-29202", "0020-22586"],
 }.items() for pn in pns}
 
 GTAG = """<!-- Google 代码：GA4 + Google Ads，与首页一致 -->

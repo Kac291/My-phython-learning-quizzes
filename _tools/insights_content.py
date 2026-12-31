@@ -75,15 +75,19 @@ ARTICLES = [
 },
 {
 "slug": "endura-pvd-ceramic-parts",
+"updated": "2027-01-01",
 "title": "Endura PVD ceramic parts: Vectra IMP coil supports, deposition rings, shutter disks and shields",
 "desc": "OEM-equivalent replacement parts for Applied Materials Endura PVD chambers: Vectra IMP coil supports, feedthroughs and labyrinths, CleanCoat deposition rings and shields, cover rings and Encore shutter disks. Part numbers and ordering.",
 "kicker": "Tool guide · PVD",
-"pns": ["0200-00299", "0200-20175", "0200-20217", "0200-06870", "0021-95245", "0020-45231", "0021-64644"],
+"pns": ["0200-00299", "0200-20175", "0200-20217", "0200-06870", "0021-95245", "0020-45231", "0021-64644",
+        "0020-23549", "0020-02345", "0020-02344", "0020-08299", "0020-02348", "0021-19688", "0020-02343", "0200-02916", "0200-01326",
+        "0021-25014", "0020-47196", "0020-22586", "0040-70836", "0020-28937", "0020-29202", "0042-13115"],
 "body": """
 <p>Physical vapor deposition chambers on the Applied Materials Endura platform use a kit of rings, shields and insulators around the target and the wafer. Some of these parts collect deposited metal and are swapped at every kit change; others, such as the coil-support insulators in ionized-metal-plasma (IMP) sources, isolate RF hardware and must hold their shape and insulation over many cycles.</p>
 
 <h2>Endura PVD part numbers we make</h2>
 {PARTS}
+<p>Where the last column only says PVD, open the part page to see whether the chamber is confirmed. If it is not, send your tool model with the request and we check it.</p>
 
 <h2>Vectra IMP coil hardware</h2>
 <p>In a Vectra IMP chamber an RF coil inside the chamber ionizes the sputtered metal. The coil is held by insulating supports and fed through the chamber wall, with labyrinth parts that block a line-of-sight path for deposition. These ceramic insulators are small but critical: if they crack or become coated, the coil can short or arc. Replacements need the original dimensions, the same insulating material grade and clean, defect-free surfaces.</p>
@@ -91,8 +95,9 @@ ARTICLES = [
 <h2>Process kit: deposition rings, cover rings, shields and shutter disks</h2>
 <ul>
 <li><b>Deposition and cover rings</b> sit around the wafer edge and catch film that would otherwise reach the pedestal.</li>
-<li><b>Shields</b> line the chamber and are usually the largest kit part.</li>
-<li><b>Shutter disks</b> cover the pedestal during target burn-in and pasting.</li>
+<li><b>Shields</b> line the chamber and are usually the largest kit part. 300 mm SIP kits split them into an upper, an inner and a lower shield, with separate clamps to hold them.</li>
+<li><b>Shutter disks</b> cover the pedestal during target burn-in and pasting. A shutter arm moves the disk in and out.</li>
+<li><b>Clamp rings</b> hold the wafer down in chambers without an electrostatic chuck, and <b>pedestal covers</b> keep metal off the pedestal. You mostly find them on 150 mm and 200 mm tools.</li>
 </ul>
 <p>For kit parts the fit to the pedestal and adjacent rings, and the surface prepared for film adhesion, are what decide kit life.</p>
 
