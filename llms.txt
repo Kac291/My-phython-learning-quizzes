@@ -33,6 +33,7 @@
 - [首页（简体中文）](https://bilateral.top/): 公司、材料、制造能力、精度、产品、常见问题、询盘
 - [首頁（繁體中文）](https://bilateral.top/tw/)
 - [日本語](https://bilateral.top/ja/): 半導体製造装置用セラミック部品の製作・再生（部品番号・図面・現物から）
+- [한국어](https://bilateral.top/ko/): 반도체 장비용 세라믹 부품 제작·재생 (부품 번호·도면·현물 기준)
 - [OEM part-number cross-reference (English)](https://bilateral.top/en/oem-parts/): one page per cross-referenced OEM part number
 - [OEM 件号对照目录（中文）](https://bilateral.top/oem-parts/)
 - [Ceramic parts for equipment refurbishers](https://bilateral.top/en/refurbishers/): what to send, how a first order works, part numbers by tool

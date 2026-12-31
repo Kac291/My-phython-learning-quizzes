@@ -153,6 +153,7 @@ def main():
     html = head + body
     html = html.replace('<button type="button" data-l="zh" class="on">', '<button type="button" data-l="zh">', 1)
     html = html.replace('<button type="button" data-l="tw">', '<button type="button" data-l="tw" class="on">', 1)
+    html = must_sub(r'<span id="langNow">[^<]*</span>', '<span id="langNow">繁體中文</span>', html, "語言按鈕")
 
     header = "<!-- 此檔案由 _tools/build_tw.py 從 index.html 自動生成，請勿直接修改 -->\n"
     first, rest = html.split("\n", 1)

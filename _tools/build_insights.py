@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_parts as B
 import quote_form as Q  # noqa: E402
 import ja_page  # noqa: E402
+import ko_page  # noqa: E402
 import repair_page  # noqa: E402
 import sic_page  # noqa: E402
 from insights_content import ARTICLES, DATE  # noqa: E402
@@ -257,7 +258,7 @@ def refurb_page(parts):
 
   <h2>Working together in your region</h2>
   <p>We sell direct and have no distributors outside China. If you refurbish or service tools for fabs in your region and would like to offer ceramic parts alongside, tell us which tools you cover.</p>
-  <p>For customers in Japan: <a href="/ja/" hreflang="ja" lang="ja">日本語のご案内</a>.</p>
+  <p>For customers in Japan: <a href="/ja/" hreflang="ja" lang="ja">日本語のご案内</a>. For customers in Korea: <a href="/ko/" hreflang="ko" lang="ko">한국어 안내</a>.</p>
 
   <h2>Common questions</h2>
 {faq}
@@ -279,6 +280,7 @@ def main():
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(sic_page.page(sys.modules[__name__]), encoding="utf-8")
     ja_page.build(sys.modules[__name__], parts)
+    ko_page.build(sys.modules[__name__], parts)
     base = ROOT / "en" / "insights"
     base.mkdir(parents=True, exist_ok=True)
     (base / "index.html").write_text(index_page(), encoding="utf-8")

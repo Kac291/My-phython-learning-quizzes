@@ -512,7 +512,7 @@ def index_page(lang, parts):
 """ + foot(lang))
 
 
-HOME_ALTS = [("zh-Hans", "/"), ("zh-Hant", "/tw/"), ("en", "/en/"), ("ja", "/ja/"), ("x-default", "/")]
+HOME_ALTS = [("zh-Hans", "/"), ("zh-Hant", "/tw/"), ("en", "/en/"), ("ja", "/ja/"), ("ko", "/ko/"), ("x-default", "/")]
 
 
 def sitemap(parts):
@@ -523,7 +523,7 @@ def sitemap(parts):
     home_alts = HOME_ALTS
     out = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
-    out += url("/", home_alts, "1.0") + url("/en/", home_alts, "0.9") + url("/tw/", home_alts, "0.9") + url("/ja/", home_alts, "0.9")
+    out += url("/", home_alts, "1.0") + url("/en/", home_alts, "0.9") + url("/tw/", home_alts, "0.9") + url("/ja/", home_alts, "0.9") + url("/ko/", home_alts, "0.9")
     idx_alts = [("zh-Hans", "/oem-parts/"), ("en", "/en/oem-parts/"), ("x-default", "/en/oem-parts/")]
     out += url("/oem-parts/", idx_alts, "0.8") + url("/en/oem-parts/", idx_alts, "0.8")
     for p in parts:

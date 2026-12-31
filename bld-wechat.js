@@ -7,11 +7,12 @@
     tw: ['已複製微信號 ', '打開微信，點「新增朋友」，貼上後搜尋。', '請長按複製微信號：'],
     zh: ['已复制微信号 ', '打开微信，点“添加朋友”，粘贴后搜索。', '请长按复制微信号：'],
     ja: ['コピーしました：', 'WeChatの友だち追加画面に貼り付けて検索してください。', '長押しでコピーしてください：'],
+    ko: ['복사했습니다: ', 'WeChat의 친구 추가 화면에 붙여 넣고 검색해 주십시오.', '길게 눌러 복사해 주십시오: '],
     en: ['Copied ', 'Open WeChat, choose Add Contacts, then paste and search.', 'Press and hold to copy: ']
   };
   const words = () => {
     const l = (document.documentElement.lang || '').toLowerCase();
-    return M[/hant|tw|hk/.test(l) ? 'tw' : l.startsWith('zh') ? 'zh' : l.startsWith('ja') ? 'ja' : 'en'];
+    return M[/hant|tw|hk/.test(l) ? 'tw' : l.startsWith('zh') ? 'zh' : l.startsWith('ja') ? 'ja' : l.startsWith('ko') ? 'ko' : 'en'];
   };
 
   async function copy(text) {

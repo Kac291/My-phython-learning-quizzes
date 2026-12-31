@@ -1,4 +1,4 @@
-"""落地页询价表：繁體页、件号页、英文页、日文页共用。HTML 和样式在这里，发送逻辑在 /bld-quote.js。
+"""落地页询价表：繁體页、件号页、英文页、日文页、韩文页共用。HTML 和样式在这里，发送逻辑在 /bld-quote.js。
 
 2026-12-31 加的：广告和搜索来的访客停在这些页面看完就走，因为询价表只在首页。现在不用跳转就能填。
 提交走和首页同一条送达通道，询盘照样进 bilateral.top/admin/ 和 sales@。
@@ -32,7 +32,24 @@ T = {
                file="図面または写真", file_hint="PDF、DWG、STEP、JPG（10MBまで）", mail="メールアドレス", tel="電話番号（任意）",
                co="会社名とお名前（任意）", btn="見積を依頼する", wx="WeChatでもご連絡いただけます", wx_btn="IDをコピー",
                note=f"24時間以内にご回答いたします。図面は見積以外には使用せず、秘密保持契約にも対応いたします。メールでも承ります：{MAIL}", fab="見積依頼"),
+    "ko": dict(title="도면, 사진, 부품 번호로 견적 요청", need="필요한 부품",
+               need_ph="부품 번호, 소재, 수량 등. 도면이 없으면 사용하는 위치를 적어 주십시오", need_pn="부품 번호 {pn}, 수량: ",
+               file="도면 또는 사진", file_hint="PDF, DWG, STEP, JPG (10MB 이하)", mail="이메일", tel="전화번호 (선택)",
+               co="회사명과 성함 (선택)", btn="견적 요청하기", wx="WeChat으로도 문의하실 수 있습니다", wx_btn="ID 복사",
+               note=f"24시간 이내에 회신합니다. 도면은 견적 용도로만 사용하며, 비밀유지계약(NDA)도 체결할 수 있습니다. 이메일로 보내셔도 됩니다: {MAIL}", fab="견적 요청",
+               agree=("[선택] 광고성 정보 수신 동의", "새로 추가되는 부품 번호와 재생 서비스 안내를 이메일로 받겠습니다.",
+                      "보내는 곳: Shanghai Bilateral Electronics (중국). 이용 목적: 위 안내 메일 발송. 이용 항목: 이메일, 회사명, 성함. 보유 기간: 동의를 철회하실 때까지. "
+                      "동의하지 않으셔도 견적을 받으실 수 있으며, 수신 거부는 언제든지 가능합니다.")),
 }
+
+# 韩国：先得到对方明确同意，才能发营销邮件（정보통신망법 제50조）。这个框默认不勾，勾了会写进询盘的“备注 Note”
+AGREE_CSS = """
+.qf label.qf-ad{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.qf input.qf-agree{flex:none;width:18px;height:18px;margin:3px 0 0;padding:0;accent-color:var(--red);cursor:pointer}
+.qf .qf-ad>span{margin:0;font-size:14px;line-height:1.65}
+.qf-ad b{font-weight:600;color:var(--ink)}
+.qf-ad small{display:block;margin-top:3px;font-size:12.5px;line-height:1.6;color:var(--ink-50)}
+"""
 
 CSS = """
 .qf-box{max-width:780px;margin:30px 0 0;padding:22px clamp(16px,3vw,28px) 20px;background:var(--bg2);border-top:3px solid var(--red);scroll-margin-top:14px}
@@ -70,13 +87,17 @@ CSS = """
 
 
 def form(lang, pn="", title="", subject=""):
-    """lang: tw / zh / en / ja。pn 有值时预填件号，subject 是邮件链接的主题。一个页面放一次（id=quote）。"""
+    """lang: tw / zh / en / ja / ko。pn 有值时预填件号，subject 是邮件链接的主题。一个页面放一次（id=quote）。"""
     t = T[lang]
     need = t["need_pn"].format(pn=pn) if pn else ""
     note = t["note"].replace("mailto:sales@bilateral.top", "mailto:sales@bilateral.top?subject=" + quote(subject)) if subject else t["note"]
     first = lang in ("tw", "zh")   # 台湾和大陆客户常用微信，放在表的最上面，右下角也多一个按钮；其他语言放在表下面
     wx = f'<p class="qf-wx" id="wechat"><span>{e(t["wx"])}</span><b>{WX_SHOW}</b><button type="button" data-wx="{WX}">{e(t["wx_btn"])}</button></p>'
     fab = f'\n<button type="button" class="qf-fab qf-fabx" data-wx="{WX}">{e(t["wx_fab"])}</button>' if first else ""
+    agree = ""
+    if t.get("agree"):
+        a, b, c = map(e, t["agree"])
+        agree = f'\n    <label class="w qf-ad"><input class="qf-agree" type="checkbox"><span><b>{a}</b> {b}<small>{c}</small></span></label>'
     return f'''<div class="qf-box" id="quote">
   <form class="qf" data-lang="{lang}" data-pn="{e(pn)}" action="https://formsubmit.co/3e1df4376c519106335da6f5a4b9415a" method="POST" enctype="multipart/form-data" novalidate>
     <p class="qf-t w">{e(title or t["title"])}</p>{"\n    " + wx if first else ""}
@@ -84,7 +105,7 @@ def form(lang, pn="", title="", subject=""):
     <label class="w"><span>{e(t["file"])} <i>{e(t["file_hint"])}</i></span><input class="qf-file" type="file" name="attachment" accept="{ACCEPT}"></label>
     <label class="w"><span>{e(t["mail"])}</span><input class="qf-mail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com"></label>
     <label><span>{e(t["tel"])}</span><input class="qf-tel" type="text" name="电话 Phone" autocomplete="tel"></label>
-    <label><span>{e(t["co"])}</span><input class="qf-co" type="text" name="公司 Company" autocomplete="organization"></label>
+    <label><span>{e(t["co"])}</span><input class="qf-co" type="text" name="公司 Company" autocomplete="organization"></label>{agree}
     <input class="qf-h" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="_subject" value="【官网询盘】新客户询盘 New Website Inquiry"><input type="hidden" name="_template" value="table">
     <div class="qf-b"><button class="cta" type="submit">{e(t["btn"])}</button><span class="qf-n">{note}</span></div>{"" if first else "\n    " + wx}

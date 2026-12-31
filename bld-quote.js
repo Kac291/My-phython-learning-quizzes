@@ -25,7 +25,12 @@
       ok: 'Received. An engineer will reply within 24 hours. Ref ', lost: 'The attachment did not upload. Please email the drawing to ' + MAILBOX + '.', fail: 'The connection failed and your request was not sent. Everything you typed is still here. Please try again, or email ' },
     ja: { mail: 'メールアドレスをご確認ください', contact: 'メールアドレスをご確認ください', need: '必要な部品をご記入いただくか、図面または写真を添付してください',
       big: 'ファイルが10MBを超えています。圧縮するか、' + MAILBOX + ' までお送りください', sending: '送信中…', see: '（添付をご覧ください）', tel: '電話番号',
-      ok: '受け付けました。24時間以内にご回答いたします。受付番号 ', lost: '添付ファイルを受信できませんでした。図面を ' + MAILBOX + ' までお送りください。', fail: '通信エラーのため送信できませんでした。入力内容は残っています。もう一度お試しいただくか、次の宛先までお送りください：' }
+      ok: '受け付けました。24時間以内にご回答いたします。受付番号 ', lost: '添付ファイルを受信できませんでした。図面を ' + MAILBOX + ' までお送りください。', fail: '通信エラーのため送信できませんでした。入力内容は残っています。もう一度お試しいただくか、次の宛先までお送りください：' },
+    ko: { mail: '이메일 주소를 확인해 주십시오', contact: '이메일 주소를 입력해 주십시오', need: '필요한 부품을 적거나 도면 또는 사진을 첨부해 주십시오',
+      big: '파일이 10MB를 넘습니다. 압축해서 첨부하거나 ' + MAILBOX + '으로 보내 주십시오', sending: '보내는 중…', see: '(첨부 파일 참조)', tel: '전화번호',
+      ok: '접수되었습니다. 24시간 이내에 회신해 드리겠습니다. 접수 번호 ', lost: '첨부 파일이 전송되지 않았습니다. 도면을 ' + MAILBOX + '으로 보내 주십시오.',
+      fail: '연결 오류로 전송하지 못했습니다. 입력하신 내용은 그대로 있습니다. 다시 시도하시거나 다음 주소로 보내 주십시오: ',
+      agreed: d => ' Shanghai Bilateral Electronics의 광고성 정보 수신 동의가 ' + d + ' 자로 처리되었습니다.' }
   };
 
   const okMail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
@@ -114,7 +119,7 @@
   forms.forEach(f => {
     const t = M[f.dataset.lang] || M.en, wrap = f.closest('.qf-box');
     const $ = c => f.querySelector('.qf-' + c);
-    const need = $('need'), fileEl = $('file'), mail = $('mail'), tel = $('tel'), co = $('co'), honey = $('h'), msg = $('m'), btn = f.querySelector('button');
+    const need = $('need'), fileEl = $('file'), mail = $('mail'), tel = $('tel'), co = $('co'), honey = $('h'), msg = $('m'), agree = $('agree'), btn = f.querySelector('button');
     const either = f.dataset.lang === 'tw' || f.dataset.lang === 'zh';   // 台湾和大陆客户：留信箱或电话都行
     const preset = need.value.trim();
     let pending = '', started = false;
@@ -150,12 +155,15 @@
         '来源 Source': source(), '页面 Page': location.pathname + ' (inline)', '姓名 Name': '(网页内询价表 Inline form)',
         '公司 Company': co.value.trim(), 'email': m, '电话 Phone': p, '意向 Interest': '', '需求 Message': text, '询盘编号 ID': pending
       };
+      /* 韩文页的可选勾选框：把同意的时间记下来，这就是以后能发营销邮件的凭据 */
+      const yes = !!(agree && agree.checked && t.agreed), seoul = o => new Date().toLocaleString(o ? 'ko-KR' : 'sv-SE', Object.assign({ timeZone: 'Asia/Seoul' }, o || {}));
+      if (yes) fields['备注 Note'] = '客户勾选了“同意接收广告邮件”（광고성 정보 수신 동의），首尔时间 ' + seoul();
       let r = { ch: '', lost: false };
       try { r = await deliver(fields, file, honey.value); } catch (e) {}
       const rest = box().filter(it => it.fields['询盘编号 ID'] !== pending);
       if (r.ch) {
         saveBox(rest); converted(r.ch + '-inline', pending);
-        say(t.ok + pending + (r.lost ? ' ' + t.lost : ''));
+        say(t.ok + pending + (r.lost ? ' ' + t.lost : '') + (yes ? (r.lost ? '' : '.') + t.agreed(seoul({ dateStyle: 'long' })) : ''));
         wrap.classList.add('done');
         document.querySelectorAll('.qf-fab').forEach(x => x.remove());
         wrap.scrollIntoView({ block: 'center' });
@@ -186,7 +194,7 @@
     for (const it of list) {
       if (Date.now() - it.t > 30 * 864e5) continue;
       const fl = Object.assign({}, it.fields);
-      fl['备注 Note'] = '访客当时提交失败，本条为 ' + new Date(it.t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC 的询盘，再次打开网站时自动补发';
+      fl['备注 Note'] = (fl['备注 Note'] ? fl['备注 Note'] + '；' : '') + '访客当时提交失败，本条为 ' + new Date(it.t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC 的询盘，再次打开网站时自动补发';
       let r = { ch: '' };
       try { r = await deliver(fl, null, ''); } catch (e) {}
       if (r.ch) converted('retry-' + r.ch, fl['询盘编号 ID']); else left.push(it);

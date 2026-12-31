@@ -8,7 +8,7 @@
 <meta name="description" content="上海百兰朵电子科技（成立2009年）—— 半导体设备陶瓷零部件 OEM 同等替换件制造商。提供 AMAT、NAURA 北方华创、LAM、SPTS 等主流设备的原厂件号对照与同等替换件，覆盖氧化铝、氮化铝、碳化硅、石英等材料体系，每批附 COC。OEM-equivalent semiconductor ceramic replacement parts (alumina / AlN / SiC / quartz) cross-referenced to AMAT, NAURA, LAM &amp; SPTS part numbers.">
 <meta name="keywords" content="半导体陶瓷零部件, 半导体设备零部件, OEM替换件, 原厂件号对照, 同等替换件, 陶瓷零部件厂家, AMAT, Applied Materials, NAURA, 北方华创, LAM, LAM Research, SPTS, 氧化铝陶瓷, Alumina, Al2O3, 氮化铝, AlN, 碳化硅, SiC, Silicon Carbide, 石英, Quartz, 氧化锆, Zirconia, 氮化硅, Si3N4, 石墨, Graphite, 硅电极, Silicon, Focus Ring, Cover Ring, Edge Ring, Ceramic Dome, Showerhead, Gas Nozzle, Electrode, Deposition Ring, Preheat Ring, Insulator Ring, Clamp Ring, Cover Plate, Robot Blade, Chuck Pin, 等离子刻蚀, 薄膜沉积, 离子注入, CVD, PVD, HDP-CVD, PECVD, 0200-01009, 0200-01006, 0021-64644, 10140-000409E, 10150-001710A, 15-282056-00, 716-162898-005, 707095">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://bilateral.top/"><link rel="alternate" hreflang="zh-Hans" href="https://bilateral.top/"><link rel="alternate" hreflang="zh-Hant" href="https://bilateral.top/tw/"><link rel="alternate" hreflang="en" href="https://bilateral.top/en/"><link rel="alternate" hreflang="ja" href="https://bilateral.top/ja/"><link rel="alternate" hreflang="x-default" href="https://bilateral.top/">
+<link rel="canonical" href="https://bilateral.top/"><link rel="alternate" hreflang="zh-Hans" href="https://bilateral.top/"><link rel="alternate" hreflang="zh-Hant" href="https://bilateral.top/tw/"><link rel="alternate" hreflang="en" href="https://bilateral.top/en/"><link rel="alternate" hreflang="ja" href="https://bilateral.top/ja/"><link rel="alternate" hreflang="ko" href="https://bilateral.top/ko/"><link rel="alternate" hreflang="x-default" href="https://bilateral.top/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="上海百兰朵电子科技 / Bilateral Electronics">
 <meta property="og:title" content="上海百兰朵电子科技 — 半导体陶瓷零部件 OEM 件号对照 | AMAT · NAURA · LAM · SPTS">
@@ -717,13 +717,18 @@ nav.scrolled{background:rgba(11,11,12,.85);backdrop-filter:blur(16px);-webkit-ba
 .nav-links a.accent{color:var(--red-bright);border:1px solid rgba(224,74,50,.55);padding:9px 18px}
 .nav-links a.accent::after{display:none}
 .nav-links a.accent:hover{background:var(--red);color:#f6f1ea}
-.lang-seg{display:flex;border:1px solid var(--line)}
-.lang-seg button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:9px 15px;background:transparent;border:none;color:var(--ink-30);cursor:pointer;transition:background .35s,color .35s;text-transform:uppercase}
-.lang-seg button.on{background:var(--ink);color:var(--bg)}
-.lang-seg button:not(.on):hover{color:var(--ink)}
-.lang-seg a{font-size:11px;letter-spacing:.04em;padding:9px 13px;color:var(--ink-30);text-decoration:none;white-space:nowrap;display:flex;align-items:center;transition:color .35s}
-.lang-seg a:hover{color:var(--ink)}
-@media(max-width:640px){.lang-seg button{padding:9px 8px;letter-spacing:.04em}.lang-seg a{padding:9px 7px;letter-spacing:0}}
+/* 语言下拉菜单：langSeg 里还是原来那几个按钮，切换逻辑不变；langBtn 上显示当前语言 */
+.lang-dd{position:relative}
+.lang-btn{display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border:1px solid var(--line);background:transparent;color:var(--ink-70);font-family:var(--sans);font-size:13px;line-height:1;letter-spacing:.03em;white-space:nowrap;cursor:pointer;transition:color .3s,border-color .3s}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{color:var(--red-bright);border-color:var(--red-bright)}
+.lang-btn svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.1}
+.lang-btn i{flex:none;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;transition:transform .25s}
+.lang-btn[aria-expanded="true"] i{transform:rotate(180deg)}
+.lang-seg{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:102;min-width:150px;padding:6px 0;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.26)}
+.lang-seg.open{display:block}
+.lang-seg button,.lang-seg a{display:block;width:100%;padding:12px 18px;border:0;background:transparent;color:var(--ink-70);font-family:var(--sans);font-size:14.5px;line-height:1.3;letter-spacing:.02em;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.lang-seg button:hover,.lang-seg a:hover{background:var(--line-soft);color:var(--ink)}
+.lang-seg button.on{color:var(--red-bright)}
 .burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:6px;padding:8px 0}
 .burger span{display:block;width:26px;height:1px;background:var(--ink)}
 @media(max-width:900px){
@@ -1313,7 +1318,7 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
   </div>
   <div style="display:flex;align-items:center;gap:22px">
     <button class="theme-btn" id="themeBtn" type="button" title="昼夜模式 Day/Night">☀</button>
-    <div class="lang-seg" id="langSeg" title="Language"><button type="button" data-l="zh" class="on">简</button><button type="button" data-l="tw">繁</button><button type="button" data-l="en">EN</button><a href="/ja/" hreflang="ja" lang="ja">日本語</a></div>
+    <div class="lang-dd" id="langDd"><button class="lang-btn" id="langBtn" type="button" title="Language" aria-expanded="false" aria-controls="langSeg"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c-4 4-4 9 0 13M8 1.5c4 4 4 9 0 13"/></svg><span id="langNow">简体中文</span><i></i></button><div class="lang-seg" id="langSeg"><button type="button" data-l="zh" class="on">简体中文</button><button type="button" data-l="tw">繁體中文</button><button type="button" data-l="en">English</button><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></div></div>
     <button class="burger" id="burger" aria-label="menu"><span></span><span></span></button>
   </div>
 </nav>
@@ -1803,6 +1808,7 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
       <a href="#contact" data-zh="询盘" data-en="Inquiry">询盘</a>
       <a href="/oem-parts/" data-zh="件号目录" data-en="Part Index">件号目录</a>
       <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
       <a href="#top" data-zh="顶部 ↑" data-en="Top ↑">顶部 ↑</a>
     </div>
   </div>
@@ -2173,7 +2179,7 @@ async function bldFlushOutbox(){
   for(const it of list){
     if(Date.now()-it.t>30*864e5)continue;            /* 超过 30 天的不再重发 */
     const f=Object.assign({},it.fields);
-    f['备注 Note']='访客当时提交失败，本条为 '+new Date(it.t).toISOString().slice(0,16).replace('T',' ')+' UTC 的询盘，再次打开网站时自动补发';
+    f['备注 Note']=(f['备注 Note']?f['备注 Note']+'；':'')+'访客当时提交失败，本条为 '+new Date(it.t).toISOString().slice(0,16).replace('T',' ')+' UTC 的询盘，再次打开网站时自动补发';
     const ch=await bldDeliver(f,null);
     if(ch)bldConv('retry-'+ch,f['询盘编号 ID']);else left.push(it);
   }
@@ -2358,6 +2364,20 @@ function showOk(){let t=false;['touchstart','wheel'].forEach(ev=>window.addEvent
       show(L().fail,true,true);bt.disabled=false;sp.textContent=old;
     }
   });
+})();
+/* 语言下拉：点按钮展开，点外面、按 Esc 或选完就收起；按钮上的字跟着当前语言走 */
+(function(){
+  var dd=document.getElementById('langDd'),bt=document.getElementById('langBtn'),now=document.getElementById('langNow'),seg=document.getElementById('langSeg');
+  if(!dd||!bt||!now||!seg)return;
+  function label(){var on=seg.querySelector('button.on');if(on&&now.textContent!==on.textContent)now.textContent=on.textContent;}
+  function open(v){seg.classList.toggle('open',v);bt.setAttribute('aria-expanded',v?'true':'false');}
+  bt.addEventListener('click',function(){open(!seg.classList.contains('open'));});
+  seg.addEventListener('click',function(){open(false);});
+  document.addEventListener('pointerdown',function(e){if(!dd.contains(e.target))open(false);});
+  dd.addEventListener('focusout',function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget))open(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&seg.classList.contains('open')){open(false);bt.focus();}});
+  new MutationObserver(label).observe(seg,{subtree:true,attributes:true,attributeFilter:['class']});
+  label();
 })();
 /* 切换语言时保持阅读位置：中英文字数不同会改变版面高度，切换后把原来正在看的那一段对回原处 */
 (function(){
