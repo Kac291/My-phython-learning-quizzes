@@ -12,6 +12,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_insights as I  # noqa: E402
 import build_parts as B  # noqa: E402
+import quote_form as Q  # noqa: E402
 from tw_content import PAGES  # noqa: E402
 
 SITE, e = B.SITE, B.e
@@ -50,10 +51,10 @@ def page(p):
     a, b = h.index('<header class="top">'), h.index("</header>")
     h = h[:a] + '''<header class="top"><div class="wrap">
   <a class="brand" href="/tw/">百蘭朵<small>Bilateral Electronics</small></a>
-  <nav><a href="/tw/">首頁</a><a href="/tw/ceramic-machining/">陶瓷加工</a><a href="/tw/#contact">詢價</a></nav>
+  <nav><a href="/tw/">首頁</a><a href="/tw/ceramic-machining/">陶瓷加工</a><a href="#quote">詢價</a></nav>
 </div>''' + h[b:]
     mail = "mailto:sales@bilateral.top?subject=" + quote(p["nav"] + "詢價")
-    cta = (f'<div class="cta-row"><a class="cta" href="/tw/#contact">上傳圖面詢價 →</a>'
+    cta = (f'<div class="cta-row"><a class="cta" href="#quote">上傳圖面詢價 →</a>'
            f'<span class="cta-line">或來信 <a href="{mail}">sales@bilateral.top</a></span></div>')
     faq = "".join(f"  <h3>{e(q)}</h3>\n  <p>{e(x)}</p>\n" for q, x in p["faq"])
     rel = "".join(f'<li><a href="/tw/{o["slug"]}/">{e(o["nav"])}</a></li>\n' for o in PAGES if o["slug"] != p["slug"])
@@ -61,13 +62,14 @@ def page(p):
   <p class="crumb"><a href="/tw/">首頁</a> / {e(p["nav"])}</p>
   <h1>{e(p["h1"])}</h1>
   <p class="lead">{e(p["lead"])}</p>
-  {cta}
+  {Q.form("tw") if p["service"] else cta}
 {p["body"]}
+{"" if p["service"] else "  " + Q.form("tw")}
   <h2>常見問題</h2>
 {faq}
   <h2>半導體設備零件</h2>
   <p>如果您要找的是 AMAT、Lam 等設備的陶瓷替換件，可以直接用原廠料號查詢：<a href="/tw/#oem-xref">料號查詢</a>。</p>
-  <div class="cta-row"><a class="cta" href="/tw/#contact">上傳圖面詢價 →</a><span class="cta-line">或來電 <a href="tel:+8615316555536">+86 153 1655 5536</a></span></div>
+  <div class="cta-row"><a class="cta" href="#quote">上傳圖面詢價 →</a><span class="cta-line">或來電 <a href="tel:+8615316555536">+86 153 1655 5536</a></span></div>
   <h2>相關說明</h2>
   <ul class="rel">
 {rel}  </ul>

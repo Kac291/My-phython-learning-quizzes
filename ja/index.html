@@ -72,6 +72,32 @@ footer b{font-family:var(--serif);font-size:16px}
 footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 @media(max-width:640px){th{width:42%}.brand small{display:none}.top nav{gap:14px}}
 
+.qf-box{max-width:780px;margin:30px 0 0;padding:22px clamp(16px,3vw,28px) 20px;background:var(--bg2);border-top:3px solid var(--red);scroll-margin-top:14px}
+.qf-box .qf-t{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.45;color:var(--ink);margin:0 0 14px}
+.qf{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}
+.qf label{display:block;min-width:0}
+.qf label>span{display:block;font-size:13.5px;line-height:1.5;color:var(--ink-70);margin:0 0 5px}
+.qf label>span i{font-style:normal;color:var(--ink-50)}
+.qf .w,.qf-b,.qf-box .qf-m{grid-column:1/-1}
+.qf input,.qf textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:10px 12px}
+.qf textarea{min-height:78px;resize:vertical}
+.qf input[type=file]{font-size:14px;padding:9px 10px;background:transparent;border-style:dashed;cursor:pointer}
+.qf input:focus,.qf textarea:focus{outline:2px solid var(--red);outline-offset:-1px}
+.qf .bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.qf .qf-h{position:absolute;left:-9999px;width:1px;height:1px;padding:0;border:0}
+.qf-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.qf-b .cta{border:0;font:inherit;font-weight:500;letter-spacing:.04em;cursor:pointer}
+.qf-b .cta:disabled{opacity:.6;cursor:default}
+.qf-n{flex:1 1 250px;font-size:13px;line-height:1.65;color:var(--ink-50)}
+.qf-box .qf-m{display:none;margin:0;font-size:15px;line-height:1.7;color:var(--red)}
+.qf-box .qf-m.on{display:block}
+.qf-box.done .qf{display:block}.qf-box.done .qf>:not(.qf-m){display:none}
+.qf-box.done .qf-m{color:var(--ink);font-size:16px}
+.qf-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;padding:15px 22px;border-radius:999px;box-shadow:0 4px 16px rgba(25,22,19,.28);opacity:0;pointer-events:none;transition:opacity .2s}
+.qf-fab.on{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.qf-fab{transition:none}}
+@media print{.qf-box,.qf-fab{display:none}}
+
 .art p{max-width:780px;color:var(--ink-70);margin:14px 0 0}
 .art h2{max-width:780px}
 .art ul,.art ol{max-width:780px;margin-top:10px}
@@ -220,7 +246,7 @@ document.addEventListener('click',function(e){
 <main class="wrap art">
   <h1>半導体製造装置用セラミック部品を、部品番号・図面・現物から製作します</h1>
   <p class="lead">純正部品の納期が長い、価格が高い、供給が終了している。そのような部品を、OEM同等の互換品として1点からお見積りいたします。部品番号または図面をいただいてから24時間以内にご回答します。</p>
-  <div class="cta-row"><a class="cta" href="mailto:sales@bilateral.top?subject=%E3%82%BB%E3%83%A9%E3%83%9F%E3%83%83%E3%82%AF%E9%83%A8%E5%93%81%E3%81%AE%E8%A6%8B%E7%A9%8D%E4%BE%9D%E9%A0%BC&amp;body=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%86%85%E5%AE%B9%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89%0D%0A%0D%0A%E3%83%BB%E4%BC%9A%E7%A4%BE%E5%90%8D%E3%80%81%E3%81%94%E6%8B%85%E5%BD%93%E8%80%85%E5%90%8D%EF%BC%9A%0D%0A%E3%83%BBOEM%E9%83%A8%E5%93%81%E7%95%AA%E5%8F%B7%E3%81%BE%E3%81%9F%E3%81%AF%E9%83%A8%E5%93%81%E5%90%8D%EF%BC%9A%0D%0A%E3%83%BB%E8%A3%85%E7%BD%AE%E3%80%81%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%BC%EF%BC%9A%0D%0A%E3%83%BB%E6%95%B0%E9%87%8F%EF%BC%9A%0D%0A%E3%83%BB%E6%9D%90%E6%96%99%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E6%96%B0%E8%A6%8F%E8%A3%BD%E4%BD%9C%EF%BC%8F%E5%86%8D%E7%94%9F%EF%BC%88%E5%86%8D%E7%A0%94%E7%A3%A8%EF%BC%89%EF%BC%9A%0D%0A%0D%0A%E5%9B%B3%E9%9D%A2%E3%81%BE%E3%81%9F%E3%81%AF%E5%86%99%E7%9C%9F%E3%82%92%E6%B7%BB%E4%BB%98%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">メールで見積を依頼する →</a><span class="cta-line"><a href="/en/#contact">問い合わせフォーム（英語）</a></span></div>
+  <div class="cta-row"><a class="cta" href="#quote">見積を依頼する →</a><span class="cta-line"><a href="mailto:sales@bilateral.top?subject=%E3%82%BB%E3%83%A9%E3%83%9F%E3%83%83%E3%82%AF%E9%83%A8%E5%93%81%E3%81%AE%E8%A6%8B%E7%A9%8D%E4%BE%9D%E9%A0%BC&amp;body=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%86%85%E5%AE%B9%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89%0D%0A%0D%0A%E3%83%BB%E4%BC%9A%E7%A4%BE%E5%90%8D%E3%80%81%E3%81%94%E6%8B%85%E5%BD%93%E8%80%85%E5%90%8D%EF%BC%9A%0D%0A%E3%83%BBOEM%E9%83%A8%E5%93%81%E7%95%AA%E5%8F%B7%E3%81%BE%E3%81%9F%E3%81%AF%E9%83%A8%E5%93%81%E5%90%8D%EF%BC%9A%0D%0A%E3%83%BB%E8%A3%85%E7%BD%AE%E3%80%81%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%BC%EF%BC%9A%0D%0A%E3%83%BB%E6%95%B0%E9%87%8F%EF%BC%9A%0D%0A%E3%83%BB%E6%9D%90%E6%96%99%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E6%96%B0%E8%A6%8F%E8%A3%BD%E4%BD%9C%EF%BC%8F%E5%86%8D%E7%94%9F%EF%BC%88%E5%86%8D%E7%A0%94%E7%A3%A8%EF%BC%89%EF%BC%9A%0D%0A%0D%0A%E5%9B%B3%E9%9D%A2%E3%81%BE%E3%81%9F%E3%81%AF%E5%86%99%E7%9C%9F%E3%82%92%E6%B7%BB%E4%BB%98%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">メールで依頼する</a></span></div>
 
   <h2>このようなときにご相談ください</h2>
   <ul>
@@ -328,7 +354,22 @@ document.addEventListener('click',function(e){
 
   <h2 id="contact">お問い合わせ</h2>
   <p>部品番号だけでもかまいません。日本語でお送りください。</p>
-  <div class="cta-row"><a class="cta" href="mailto:sales@bilateral.top?subject=%E3%82%BB%E3%83%A9%E3%83%9F%E3%83%83%E3%82%AF%E9%83%A8%E5%93%81%E3%81%AE%E8%A6%8B%E7%A9%8D%E4%BE%9D%E9%A0%BC&amp;body=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%86%85%E5%AE%B9%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E7%AF%84%E5%9B%B2%E3%81%A7%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89%0D%0A%0D%0A%E3%83%BB%E4%BC%9A%E7%A4%BE%E5%90%8D%E3%80%81%E3%81%94%E6%8B%85%E5%BD%93%E8%80%85%E5%90%8D%EF%BC%9A%0D%0A%E3%83%BBOEM%E9%83%A8%E5%93%81%E7%95%AA%E5%8F%B7%E3%81%BE%E3%81%9F%E3%81%AF%E9%83%A8%E5%93%81%E5%90%8D%EF%BC%9A%0D%0A%E3%83%BB%E8%A3%85%E7%BD%AE%E3%80%81%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%BC%EF%BC%9A%0D%0A%E3%83%BB%E6%95%B0%E9%87%8F%EF%BC%9A%0D%0A%E3%83%BB%E6%9D%90%E6%96%99%EF%BC%88%E5%88%86%E3%81%8B%E3%82%8B%E5%A0%B4%E5%90%88%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E6%96%B0%E8%A6%8F%E8%A3%BD%E4%BD%9C%EF%BC%8F%E5%86%8D%E7%94%9F%EF%BC%88%E5%86%8D%E7%A0%94%E7%A3%A8%EF%BC%89%EF%BC%9A%0D%0A%0D%0A%E5%9B%B3%E9%9D%A2%E3%81%BE%E3%81%9F%E3%81%AF%E5%86%99%E7%9C%9F%E3%82%92%E6%B7%BB%E4%BB%98%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">メールで見積を依頼する →</a><span class="cta-line"><a href="/en/#contact">問い合わせフォーム（英語）</a></span></div>
+  <div class="qf-box" id="quote">
+  <form class="qf" data-lang="ja" data-pn="" action="https://formsubmit.co/3e1df4376c519106335da6f5a4b9415a" method="POST" enctype="multipart/form-data" novalidate>
+    <p class="qf-t w">図面・写真・部品番号で見積依頼</p>
+    <label class="w"><span>必要な部品</span><textarea class="qf-need" name="需求 Message" rows="2" placeholder="部品番号、材質、数量など。図面がない場合は使用箇所をご記入ください"></textarea></label>
+    <label class="w"><span>図面または写真 <i>PDF、DWG、STEP、JPG（10MBまで）</i></span><input class="qf-file" type="file" name="attachment" accept="image/*,.pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.zip"></label>
+    <label class="w"><span>メールアドレス</span><input class="qf-mail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com"></label>
+    <label><span>電話番号（任意）</span><input class="qf-tel" type="text" name="电话 Phone" autocomplete="tel"></label>
+    <label><span>会社名とお名前（任意）</span><input class="qf-co" type="text" name="公司 Company" autocomplete="organization"></label>
+    <input class="qf-h" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="【官网询盘】新客户询盘 New Website Inquiry"><input type="hidden" name="_template" value="table">
+    <div class="qf-b"><button class="cta" type="submit">見積を依頼する</button><span class="qf-n">24時間以内にご回答いたします。図面は見積以外には使用せず、秘密保持契約にも対応いたします。メールでも承ります：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a></span></div>
+    <p class="qf-m" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<a class="qf-fab" href="#quote">見積依頼</a>
+<script defer src="/bld-quote.js"></script>
   <p>メール：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>電話（英語・中国語）：<a href="tel:+8615316555536">+86 153 1655 5536</a></p>
   <p class="legal">本ページに記載のブランド名および部品番号は各権利者の商標であり、部品を識別する目的でのみ使用しています。Shanghai Bilateral Electronics はOEM同等の互換部品を製造する独立した会社であり、装置メーカー各社との提携、認定、推奨の関係はありません。</p>
 </main>

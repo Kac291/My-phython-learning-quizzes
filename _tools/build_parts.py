@@ -28,6 +28,9 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quote_form as Q  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "index.html"
 SITE = "https://bilateral.top"
@@ -173,7 +176,7 @@ footer .wrap{padding-top:28px;padding-bottom:34px;font-size:13.5px;color:var(--i
 footer b{font-family:var(--serif);font-size:16px}
 footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 @media(max-width:640px){th{width:42%}.brand small{display:none}.top nav{gap:14px}}
-"""
+""" + Q.CSS
 
 T = {
  "zh": {
@@ -355,8 +358,7 @@ def part_page(lang, p, parts):
         cv = [FACTS["tol"] + " (depending on geometry and material)", "down to " + FACTS["flat"], FACTS["hole"], FACTS["lead_en"]]
         mail_sub = f"Inquiry {B['short']} {pn}"
 
-    inq = f"{t['home']}?pn={quote(pn)}#contact"
-    mailto = "mailto:sales@bilateral.top?subject=" + quote(mail_sub)
+    inq = "#quote"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": title, "description": mdesc,
          "inLanguage": t["lang"], "dateModified": TODAY,
@@ -393,7 +395,7 @@ def part_page(lang, p, parts):
   <h1>{h1}</h1>
   <p class="sub">{sub}</p>
   <p class="lead">{lead}</p>
-  <div class="cta-row"><a class="cta" href="{inq}" data-pn="{e(pn)}">{e(t['cta'])}</a><span class="cta-line">{e(t['or_mail'])} <a href="{mailto}">sales@bilateral.top</a></span></div>
+  {Q.form(lang, pn, subject=mail_sub)}
 
   <h2>{e(t['h_spec'])}</h2>
   <table>
@@ -457,12 +459,12 @@ def index_page(lang, parts):
         groups += (f'<h2 id="{b.lower()}">{e(BRANDS[b][lang])} <span class="mono" style="font-size:14px;color:var(--ink-50)">· {len(ps)}</span></h2>\n'
                    f'<table class="grp"><thead><tr><th style="width:28%">{cols[0]}</th><th style="width:auto">{cols[1]}</th><th style="width:22%">{cols[2]}</th></tr></thead>\n<tbody>\n{rows}</tbody></table>\n')
     other = "/en/oem-parts/" if lang == "zh" else "/oem-parts/"
-    inq = f"{t['home']}#contact"
+    inq = "#quote"
     return (head(lang, title, mdesc, path, "/oem-parts/", "/en/oem-parts/", ld) + top(lang, other, inq) + f"""<main class="wrap">
   <p class="crumb"><a href="{t['home']}">{e(t['crumb_home'])}</a> / {e(t['crumb_idx'])}</p>
   <h1>{e(h1)}</h1>
   <p class="lead">{e(lead)}</p>
-  <div class="cta-row"><a class="cta" href="{inq}">{e(t['cta_idx'])}</a><span class="cta-line">{e(t['or_mail'])} <a href="mailto:sales@bilateral.top">sales@bilateral.top</a></span></div>
+  {Q.form(lang)}
 {groups}
   <p class="legal">{e(t['legal'])}</p>
 </main>
@@ -498,6 +500,11 @@ def sitemap(parts):
         out += url("/en/ceramic-repair/", [], "0.8")
     if (ROOT / "en" / "sic-wafer-carriers" / "index.html").exists():
         out += url("/en/sic-wafer-carriers/", [], "0.8")
+    # 英文产品介绍页 en/products/（不是这里生成的，但要留在 sitemap 里）
+    prod = ROOT / "en" / "products"
+    if prod.is_dir():
+        for d in sorted(p for p in prod.iterdir() if (p / "index.html").exists()):
+            out += url(f"/en/products/{d.name}/", [], "0.7")
     # 繁體專題頁（tw/ 底下的子目錄）
     for d in sorted(p for p in (ROOT / "tw").iterdir() if (p / "index.html").exists()):
         out += url(f"/tw/{d.name}/", [], "0.7")

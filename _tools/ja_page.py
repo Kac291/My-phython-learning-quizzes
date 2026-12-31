@@ -74,8 +74,8 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.4}
   <nav><a href="#parts">部品番号</a><a href="#repair">再生</a><a href="#contact">お問い合わせ</a><a href="/en/">English</a></nav>
 </div>''' + h[b:]
     mail = "mailto:sales@bilateral.top?subject=" + quote("セラミック部品の見積依頼") + "&amp;body=" + quote(BODY_MAIL.replace("\n", "\r\n"))
-    cta = (f'<div class="cta-row"><a class="cta" href="{mail}">メールで見積を依頼する →</a>'
-           '<span class="cta-line"><a href="/en/#contact">問い合わせフォーム（英語）</a></span></div>')
+    cta = (f'<div class="cta-row"><a class="cta" href="#quote">見積を依頼する →</a>'
+           f'<span class="cta-line"><a href="{mail}">メールで依頼する</a></span></div>')
     by = {p["pn"]: p for p in parts}
     rows = ""
     for tool, items in PARTS:
@@ -161,7 +161,7 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.4}
 {faq}
   <h2 id="contact">お問い合わせ</h2>
   <p>部品番号だけでもかまいません。日本語でお送りください。</p>
-  {cta}
+  {I.Q.form("ja")}
   <p>メール：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>電話（英語・中国語）：<a href="tel:+8615316555536">+86 153 1655 5536</a></p>
   <p class="legal">{e(LEGAL)}</p>
 </main>

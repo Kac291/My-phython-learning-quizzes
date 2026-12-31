@@ -28,7 +28,7 @@ def page(I):
     h = I.head(TITLE, DESC, PATH, ld).replace('content="article"', 'content="website"')
     h = h.replace("</style>", ".art h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:26px 0 0;max-width:780px}.art h3+p{margin-top:6px}</style>", 1)
     mail = "mailto:sales@bilateral.top?subject=Ceramic%20part%20repair"
-    cta = f'<div class="cta-row"><a class="cta" href="/en/#contact">Send photos for a repair quote →</a><span class="cta-line">or email <a href="{mail}">sales@bilateral.top</a></span></div>'
+    cta = f'<div class="cta-row"><a class="cta" href="#quote">Send photos for a repair quote →</a><span class="cta-line">or email <a href="{mail}">sales@bilateral.top</a></span></div>'
     faq = "".join(f"  <h3>{e(q)}</h3>\n  <p>{e(a)}</p>\n" for q, a in FAQ)
     return h + f"""<main class="wrap art">
   <p class="crumb"><a href="/en/">Home</a> / Ceramic repair</p>
@@ -72,7 +72,7 @@ def page(I):
     <li>How many pieces, and how often they wear out</li>
   </ul>
   <p>Please don't ship the part until we have confirmed it can be repaired.</p>
-  {cta}
+  {I.Q.form("en", title="Send photos for a repair quote")}
 
   <h2>Common questions</h2>
 {faq}

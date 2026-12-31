@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build_parts as B  # noqa: E402
+import build_parts as B
+import quote_form as Q  # noqa: E402
 import ja_page  # noqa: E402
 import repair_page  # noqa: E402
 import sic_page  # noqa: E402
@@ -77,7 +78,7 @@ def head(title, desc, path, ld):
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/en/">Bilateral Electronics<small>上海百兰朵</small></a>
-  <nav><a href="/en/oem-parts/">Part Index</a><a href="/en/refurbishers/">Refurbishers</a><a href="/en/insights/">Insights</a><a href="/en/#contact">Inquiry</a></nav>
+  <nav><a href="/en/oem-parts/">Part Index</a><a href="/en/refurbishers/">Refurbishers</a><a href="/en/insights/">Insights</a><a href="#quote">Inquiry</a></nav>
 </div></header>
 """
 
@@ -134,7 +135,8 @@ def article_page(a, parts):
   <h1>{e(a['title'])}</h1>
   <p class="sub">Shanghai Bilateral Electronics · {date}{f" · Updated {upd}" if upd != date else ""}</p>
 {body}
-  <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a><span class="cta-line">or email <a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="/files/Bilateral_Company_Profile_EN.pdf">Company profile (PDF)</a></span></div>
+  {Q.form("en")}
+  <p style="font-size:14px"><a href="/files/Bilateral_Company_Profile_EN.pdf">Company profile (PDF)</a></p>
   <h2>More from Bilateral</h2>
   <ul class="alist">
 {others}  </ul>
@@ -158,7 +160,7 @@ def index_page():
   <p class="lead">Practical notes on ceramic chamber parts for semiconductor equipment: which parts we make for which tools, what to check when qualifying a second source, and how to order.</p>
   <ul class="alist">
 {items}  </ul>
-  <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a></div>
+  {Q.form("en")}
 </main>
 """ + FOOT
 
@@ -207,7 +209,7 @@ def refurb_page(parts):
   <p class="crumb"><a href="/en/">Home</a> / For refurbishers</p>
   <h1>Ceramic parts for equipment refurbishers</h1>
   <p class="lead">When a rebuild is waiting on one ceramic part, we can make it: from the OEM part number, a drawing, or the used part that came off the tool.</p>
-  <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a><span class="cta-line">or email <a href="{mail}">sales@bilateral.top</a></span></div>
+  <div class="cta-row"><a class="cta" href="#quote">Send a part number or drawing →</a><span class="cta-line">or email <a href="{mail}">sales@bilateral.top</a></span></div>
 
   <h2>What you can send us</h2>
   <table class="grp"><tbody>
@@ -217,6 +219,7 @@ def refurb_page(parts):
     <tr><th>A worn part to repair</th><td>Plates, rings, vacuum chucks and SiC carriers, reground and repolished. <a href="/en/ceramic-repair/">See ceramic part repair</a>.</td></tr>
     <tr><th>A parts list</th><td>Send the ceramic items from your rebuild list. We mark the ones we already make and quote the rest from drawings.</td></tr>
   </tbody></table>
+  {Q.form("en")}
 
   <h2>How a first order works</h2>
   <ol>
@@ -255,7 +258,7 @@ def refurb_page(parts):
 
   <h2>Common questions</h2>
 {faq}
-  <div class="cta-row"><a class="cta" href="/en/#contact">Send a part number or drawing →</a><span class="cta-line"><a href="/files/Bilateral_Company_Profile_EN.pdf">Company profile (PDF)</a></span></div>
+  <div class="cta-row"><a class="cta" href="#quote">Send a part number or drawing →</a><span class="cta-line"><a href="/files/Bilateral_Company_Profile_EN.pdf">Company profile (PDF)</a></span></div>
   <p class="legal">{e(LEGAL)}</p>
 </main>
 """ + FOOT

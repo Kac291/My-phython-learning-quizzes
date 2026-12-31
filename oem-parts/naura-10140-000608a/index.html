@@ -64,6 +64,32 @@ footer .wrap{padding-top:28px;padding-bottom:34px;font-size:13.5px;color:var(--i
 footer b{font-family:var(--serif);font-size:16px}
 footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 @media(max-width:640px){th{width:42%}.brand small{display:none}.top nav{gap:14px}}
+
+.qf-box{max-width:780px;margin:30px 0 0;padding:22px clamp(16px,3vw,28px) 20px;background:var(--bg2);border-top:3px solid var(--red);scroll-margin-top:14px}
+.qf-box .qf-t{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.45;color:var(--ink);margin:0 0 14px}
+.qf{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}
+.qf label{display:block;min-width:0}
+.qf label>span{display:block;font-size:13.5px;line-height:1.5;color:var(--ink-70);margin:0 0 5px}
+.qf label>span i{font-style:normal;color:var(--ink-50)}
+.qf .w,.qf-b,.qf-box .qf-m{grid-column:1/-1}
+.qf input,.qf textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:10px 12px}
+.qf textarea{min-height:78px;resize:vertical}
+.qf input[type=file]{font-size:14px;padding:9px 10px;background:transparent;border-style:dashed;cursor:pointer}
+.qf input:focus,.qf textarea:focus{outline:2px solid var(--red);outline-offset:-1px}
+.qf .bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.qf .qf-h{position:absolute;left:-9999px;width:1px;height:1px;padding:0;border:0}
+.qf-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.qf-b .cta{border:0;font:inherit;font-weight:500;letter-spacing:.04em;cursor:pointer}
+.qf-b .cta:disabled{opacity:.6;cursor:default}
+.qf-n{flex:1 1 250px;font-size:13px;line-height:1.65;color:var(--ink-50)}
+.qf-box .qf-m{display:none;margin:0;font-size:15px;line-height:1.7;color:var(--red)}
+.qf-box .qf-m.on{display:block}
+.qf-box.done .qf{display:block}.qf-box.done .qf>:not(.qf-m){display:none}
+.qf-box.done .qf-m{color:var(--ink);font-size:16px}
+.qf-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;padding:15px 22px;border-radius:999px;box-shadow:0 4px 16px rgba(25,22,19,.28);opacity:0;pointer-events:none;transition:opacity .2s}
+.qf-fab.on{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.qf-fab{transition:none}}
+@media print{.qf-box,.qf-fab{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -154,14 +180,29 @@ document.addEventListener('click',function(e){
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">百兰朵<small>Bilateral Electronics</small></a>
-  <nav><a href="/oem-parts/">件号目录</a><a href="/en/oem-parts/naura-10140-000608a/">English</a><a href="/?pn=10140-000608A#contact" data-pn="10140-000608A">询价</a></nav>
+  <nav><a href="/oem-parts/">件号目录</a><a href="/en/oem-parts/naura-10140-000608a/">English</a><a href="#quote" data-pn="10140-000608A">询价</a></nav>
 </div></header>
 <main class="wrap">
   <p class="crumb"><a href="/">首页</a> / <a href="/oem-parts/">OEM 件号对照</a> / NAURA 10140-000608A</p>
   <h1>NAURA 北方华创 <span class="pn">10140-000608A</span> 替换件</h1>
   <p class="sub">Cover Ring（盖环）</p>
   <p class="lead">上海百兰朵电子科技为 NAURA 北方华创 原厂件号 <b>10140-000608A</b>（Cover Ring（盖环））提供 OEM 同等替换件。按与原厂件相同的材料与等级、按订单定制生产，每批随附材料合格证（COC）。</p>
-  <div class="cta-row"><a class="cta" href="/?pn=10140-000608A#contact" data-pn="10140-000608A">询价这个件号 →</a><span class="cta-line">或发邮件至 <a href="mailto:sales@bilateral.top?subject=%E8%AF%A2%E4%BB%B7%20NAURA%2010140-000608A">sales@bilateral.top</a></span></div>
+  <div class="qf-box" id="quote">
+  <form class="qf" data-lang="zh" data-pn="10140-000608A" action="https://formsubmit.co/3e1df4376c519106335da6f5a4b9415a" method="POST" enctype="multipart/form-data" novalidate>
+    <p class="qf-t w">上传图纸或照片，24 小时内回复</p>
+    <label class="w"><span>需要什么零件</span><textarea class="qf-need" name="需求 Message" rows="2" placeholder="件号、数量、交期要求。没有图纸也可以，先发旧件照片">件号 10140-000608A，数量：</textarea></label>
+    <label class="w"><span>图纸或照片 <i>PDF、DWG、STEP、JPG，10 MB 以内</i></span><input class="qf-file" type="file" name="attachment" accept="image/*,.pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.zip"></label>
+    <label class="w"><span>邮箱</span><input class="qf-mail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com"></label>
+    <label><span>手机或微信</span><input class="qf-tel" type="text" name="电话 Phone" autocomplete="tel"></label>
+    <label><span>公司与姓名</span><input class="qf-co" type="text" name="公司 Company" autocomplete="organization"></label>
+    <input class="qf-h" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="【官网询盘】新客户询盘 New Website Inquiry"><input type="hidden" name="_template" value="table">
+    <div class="qf-b"><button class="cta" type="submit">发送询价</button><span class="qf-n">图纸只用于报价，可以先签 NDA。也可以直接发到 <a href="mailto:sales@bilateral.top?subject=%E8%AF%A2%E4%BB%B7%20NAURA%2010140-000608A">sales@bilateral.top</a></span></div>
+    <p class="qf-m" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<a class="qf-fab" href="#quote">询价</a>
+<script defer src="/bld-quote.js"></script>
 
   <h2>基本信息</h2>
   <table>
@@ -189,7 +230,7 @@ document.addEventListener('click',function(e){
 <li>工程师评审后 24 小时内回复报价与交期。</li>
 <li>按订单生产，出货随批附材料合格证（COC）。</li>
   </ol>
-  <div class="cta-row"><a class="cta" href="/?pn=10140-000608A#contact" data-pn="10140-000608A">询价这个件号 →</a></div>
+  <div class="cta-row"><a class="cta" href="#quote" data-pn="10140-000608A">询价这个件号 →</a></div>
 
   <h2>NAURA 其他可对照件号</h2>
 <ul class="rel">
