@@ -3,7 +3,8 @@ import html, json, re, sys
 from pathlib import Path
 BAN = [(r"\bauthori[sz]ed (?:dealer|distributor|supplier)|\bofficial (?:partner|supplier|distributor)\b|\bgenuine\b", "不能暗示原厂授权"),
        (r"(?<!not )(?<!no )(?<!don't keep )(?<!nothing is held )\bin[- ]stock\b|\bready stock\b|現貨供應|现货供应|有現貨|有现货", "不能说有现货"),
-       (r"\b2[-–]4 ?(?:wk|weeks)|\b[1-9]\d? ?(?:business )?days? (?:shipping|delivery)", "交期只能写 30–60 天"),
+       (r"\b2[-–]4 ?(?:wk|weeks)|\b[1-9]\d? ?(?:business )?days? (?:shipping|delivery)", "交期只能写约 30 天"),
+       (r"30 ?[–\-~～] ?60 ?(?:days?|天|日)|\b2[-–]4 ?週", "旧交期，要写约 30 天"),
        (r"pay only if|驗收合格再付款|验收合格再付款|合格才(?:需要)?付款", "“合格才付款”只写在邮件里，不放网站"),
        (r"\bguarantee[sd]?\b|保證(?:良率|壽命)|保证(?:良率|寿命)", "不要做保证承诺"),
        (r"[$€£¥]\s?\d", "不要写价格"), (r"Oxford Instruments|Epistar|晶元光電|San'an|BYD", "新页面不点客户名"),

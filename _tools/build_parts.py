@@ -38,8 +38,8 @@ FACTS = {
     "tol": "±0.02–0.1 mm",
     "flat": "1 μm",
     "hole": "0.1 mm",
-    "lead_zh": "30–60 天（已做过的件号可适当提前）",
-    "lead_en": "30–60 days (repeat parts can ship sooner)",
+    "lead_zh": "约 30 天（已做过的件号可适当提前）",
+    "lead_en": "About 30 days (repeat parts can ship sooner)",
 }
 
 BRANDS = {
@@ -331,7 +331,7 @@ def part_page(lang, p, parts):
         title = f"{B['short']} {pn} 替换件 — {name} | 上海百兰朵"
         fit = [re.sub(r"\s*[（(][^（(]*[）)]$", "", x) for x in TOOLS.get(pn, ("", "", ""))]
         mdesc = (f"{bname} 原厂件号 {pn}（{name}）的 OEM 同等替换件" + (f"，用于 {fit[1]}" if fit[1] else "") + "，上海百兰朵按订单定制生产。"
-                 f"加工公差 {FACTS['tol']}，平面度可达 {FACTS['flat']}，常规交期 30–60 天，每批附 COC。")
+                 f"加工公差 {FACTS['tol']}，平面度可达 {FACTS['flat']}，常规交期约 30 天，每批附 COC。")
         h1 = f'{e(bname)} <span class="pn">{e(pn)}</span> 替换件'
         sub = e(name) + (f" · {e(proc)}" if proc else "")
         lead = (f"上海百兰朵电子科技为 {e(bname)} 原厂件号 <b>{e(pn)}</b>（{e(name)}）提供 OEM 同等替换件"
@@ -345,7 +345,7 @@ def part_page(lang, p, parts):
         title = f"{B['short']} {pn} Replacement — {desc} | Bilateral Electronics"
         fit = [re.sub(r"\s*[（(][^（(]*[）)]$", "", x) for x in TOOLS.get(pn, ("", "", ""))]
         mdesc = (f"OEM-equivalent replacement for {bname} part number {pn} ({desc})" + (f" for {fit[0]}" if fit[0] else "") + ", made to order by Shanghai Bilateral Electronics. "
-                 f"Tolerance {FACTS['tol']}, flatness to {FACTS['flat']}, lead time 30–60 days, COC with every lot.")
+                 f"Tolerance {FACTS['tol']}, flatness to {FACTS['flat']}, lead time about 30 days, COC with every lot.")
         h1 = f'{e(bname)} <span class="pn">{e(pn)}</span> replacement part'
         sub = e(desc) + (f" · {e(proc)}" if proc else "")
         lead = (f"Shanghai Bilateral Electronics manufactures an OEM-equivalent replacement for {e(bname)} part number <b>{e(pn)}</b> — {e(desc)}"

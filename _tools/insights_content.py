@@ -1,7 +1,7 @@
 """英文技术文章内容（给 _tools/build_insights.py 用）。
 
 口径要求（和外联邮件一致）：
-- 交期 30–60 天；全部按单生产，不备库存；COC 随每批；通常比原厂便宜 20–40%；收到件号或图纸 24 小时内报价；图纸默认签 NDA
+- 交期约 30 天（用户 2026-12-31 定）；全部按单生产，不备库存；COC 随每批；通常比原厂便宜 20–40%；收到件号或图纸 24 小时内报价；图纸默认签 NDA
 - 不写具体件号对应的材料（材料按件确认，保密）
 - 不说 authorized / official / genuine OEM；品牌名和件号只用于识别兼容性
 - 不点客户名
@@ -39,7 +39,7 @@ ARTICLES = [
 </ol>
 
 <h2>Lead time, price and documentation</h2>
-<p>All parts are made to order. Lead time is 30–60 days depending on complexity, and pricing is typically 20–40% below what OEM-sourced ceramics cost. Machining tolerances run ±0.02–0.1 mm depending on geometry and material, with flatness down to 1 μm and holes down to 0.1 mm diameter.</p>
+<p>All parts are made to order. Lead time is about 30 days depending on complexity, and pricing is typically 20–40% below what OEM-sourced ceramics cost. Machining tolerances run ±0.02–0.1 mm depending on geometry and material, with flatness down to 1 μm and holes down to 0.1 mm diameter.</p>
 <p>Not on the list? Send us the OEM part number together with a drawing or a used sample. We measure and map the part, then quote it the same way.</p>
 """,
 },
@@ -70,7 +70,7 @@ ARTICLES = [
 </ul>
 
 <h2>How we supply them</h2>
-<p>Same material and grade as the original part, confirmed at quotation and stated on the COC. Made to order, 30–60 day lead time, typically 20–40% below OEM pricing, with a quote within 24 hours of receiving a part number or drawing. If your heater uses a different cover plate or pin, send the part number plus a drawing or a used sample and we will quote it.</p>
+<p>Same material and grade as the original part, confirmed at quotation and stated on the COC. Made to order, lead time about 30 days, typically 20–40% below OEM pricing, with a quote within 24 hours of receiving a part number or drawing. If your heater uses a different cover plate or pin, send the part number plus a drawing or a used sample and we will quote it.</p>
 """,
 },
 {
@@ -97,7 +97,7 @@ ARTICLES = [
 <p>For kit parts the fit to the pedestal and adjacent rings, and the surface prepared for film adhesion, are what decide kit life.</p>
 
 <h2>How we supply them</h2>
-<p>We make ceramic and metal PVD parts to the OEM part number, a drawing or a used sample. Same material and grade as the original, COC with every lot, dimensional report, NDA on customer drawings as standard. Lead time is 30–60 days depending on complexity, typically 20–40% below OEM pricing.</p>
+<p>We make ceramic and metal PVD parts to the OEM part number, a drawing or a used sample. Same material and grade as the original, COC with every lot, dimensional report, NDA on customer drawings as standard. Lead time is about 30 days depending on complexity, typically 20–40% below OEM pricing.</p>
 """,
 },
 {
@@ -171,7 +171,7 @@ ARTICLES = [
 </ul>
 
 <h2>How we can help</h2>
-<p>We make replacement parts in alumina, quartz, silicon carbide and other technical ceramics, from a drawing or a used part. Tell us the chamber, the wafer size and the wafer clamping type, and send photos with a few dimensions. We reply within 24 hours and confirm the material and grade with the quote. Single pieces can be quoted, which suits labs with one tool. Parts are made to order in 30–60 days and ship with a Certificate of Conformance and a dimensional report. Please have used parts cleaned and decontaminated before you ship them.</p>
+<p>We make replacement parts in alumina, quartz, silicon carbide and other technical ceramics, from a drawing or a used part. Tell us the chamber, the wafer size and the wafer clamping type, and send photos with a few dimensions. We reply within 24 hours and confirm the material and grade with the quote. Single pieces can be quoted, which suits labs with one tool. Parts are made to order in about 30 days and ship with a Certificate of Conformance and a dimensional report. Please have used parts cleaned and decontaminated before you ship them.</p>
 """,
 },
 {
@@ -233,7 +233,7 @@ ARTICLES = [
 </ul>
 
 <h2>How Bilateral works</h2>
-<p>We make OEM-equivalent ceramic parts from a part number, a drawing or a used sample. We reply with a quote within 24 hours, confirm material and grade at quotation, and ship every lot with a COC and a dimensional report. NDA is standard. Parts are made to order in 30–60 days, single trial pieces included, and pricing is typically 20–40% below OEM. You can check the <a href="/en/oem-parts/">part numbers we already cross-reference</a>; if yours is not there, send the number and photos.</p>
+<p>We make OEM-equivalent ceramic parts from a part number, a drawing or a used sample. We reply with a quote within 24 hours, confirm material and grade at quotation, and ship every lot with a COC and a dimensional report. NDA is standard. Parts are made to order in about 30 days, single trial pieces included, and pricing is typically 20–40% below OEM. You can check the <a href="/en/oem-parts/">part numbers we already cross-reference</a>; if yours is not there, send the number and photos.</p>
 """,
 },
 {
@@ -292,7 +292,7 @@ ARTICLES = [
 <ol>
 <li><b>Quote within 24 hours.</b> Price, lead time and any questions about critical features.</li>
 <li><b>Technical review.</b> We confirm material and grade, critical dimensions and the inspection plan; if needed we ask for a sample.</li>
-<li><b>Production and inspection.</b> Made to order in 30–60 days depending on complexity, with a full dimensional report.</li>
+<li><b>Production and inspection.</b> Made to order in about 30 days depending on complexity, with a full dimensional report.</li>
 <li><b>Delivery.</b> Cleaned and packed in a Class 100 cleanroom, shipped with a Certificate of Conformance.</li>
 </ol>
 
@@ -347,7 +347,7 @@ ARTICLES = [
 </ol>
 
 <h2>How we quote</h2>
-<p>Bilateral makes OEM-equivalent ceramic parts to an OEM part number, a drawing or a used sample. Material and grade match the original, every lot ships with a Certificate of Conformance (COC) and dimensional report, and pricing is typically 20–40% below what OEM-sourced ceramics cost. Lead time is 30–60 days. See also our <a href="/en/insights/qualify-second-source-chamber-ceramics/">checklist for qualifying a second source</a>.</p>
+<p>Bilateral makes OEM-equivalent ceramic parts to an OEM part number, a drawing or a used sample. Material and grade match the original, every lot ships with a Certificate of Conformance (COC) and dimensional report, and pricing is typically 20–40% below what OEM-sourced ceramics cost. Lead time is about 30 days. See also our <a href="/en/insights/qualify-second-source-chamber-ceramics/">checklist for qualifying a second source</a>.</p>
 """,
 },
 {
@@ -493,7 +493,7 @@ ARTICLES = [
 <li>Drawing, photos with dimensions, or a small used part</li>
 <li>Yearly usage, so we can suggest an order size</li>
 </ul>
-<p>We quote within 24 hours. Parts are made to order in 30–60 days and ship with a COC and dimensional report.</p>
+<p>We quote within 24 hours. Parts are made to order in about 30 days and ship with a COC and dimensional report.</p>
 """,
 },
 {

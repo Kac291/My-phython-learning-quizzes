@@ -14,7 +14,7 @@
 - Processes served: CVD, HDP-CVD, PECVD, PVD, etch, ion implant, RTP, CMP, wafer transfer.
 - Machining tolerance: ±0.02–0.1 mm depending on geometry and material. Flatness: down to 1 μm. Minimum hole diameter: 0.1 mm.
 - Supply model: every part is made to order (no stock), from an OEM part number, a customer drawing or a sample. Prototypes and volume are both supported.
-- Standard lead time: 30–60 days; parts made before can ship sooner.
+- Standard lead time: about 30 days; parts made before can ship sooner.
 - Documentation: Certificate of Conformance (COC) with every lot. Quality system: ISO 9001.
 - Member of the China IC Components Innovation Alliance (中国集成电路零部件创新联盟).
 - Reference customers listed on the website: Oxford Instruments, BYD Semiconductor, EpiStar, San'an IC, Silan Micro, AMTC.

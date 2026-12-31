@@ -177,7 +177,7 @@ REFURB_FAQ = [
     ("Can we order a single part?", "Yes, single pieces can be quoted. The minimum quantity and price depend on the part, and we tell you with the quote."),
     ("We only have a used part, no drawing. Is that enough?", "For smaller parts, usually yes. We measure it and confirm the dimensions with you before machining. For large parts such as domes, please start with photos, dimensions or a drawing, because shipping them is slow and costly."),
     ("Can you repair a worn part instead of making a new one?", "Yes. We repaired more than 600 ceramic plates, rings, vacuum chucks and SiC wafer carriers in the past 12 months. Send photos, dimensions and the remaining thickness, and we tell you within 24 hours whether a repair or a new part makes more sense."),
-    ("Do you keep stock?", "No. Everything is made to order. Standard lead time is 30–60 days depending on complexity, and parts we have made before can ship sooner."),
+    ("Do you keep stock?", "No. Everything is made to order. Standard lead time is about 30 days depending on complexity, and parts we have made before can ship sooner."),
     ("What comes with the parts?", "A Certificate of Conformance (COC) with every lot and a dimensional report. NDA on your drawings is standard."),
     ("Are you connected to the equipment makers?", "No. We are an independent manufacturer of OEM-compatible replacement parts. Brand names and part numbers are used for identification only."),
 ]
@@ -247,7 +247,7 @@ def refurb_page(parts):
   </ul>
 
   <h2>Price and lead time</h2>
-  <p>Typically 20–40% below what OEM-sourced ceramics cost, at the same material and grade. Lead time is 30–60 days depending on complexity.</p>
+  <p>Typically 20–40% below what OEM-sourced ceramics cost, at the same material and grade. Lead time is about 30 days depending on complexity.</p>
 
   <h2>Working together in your region</h2>
   <p>We sell direct and have no distributors outside China. If you refurbish or service tools for fabs in your region and would like to offer ceramic parts alongside, tell us which tools you cover.</p>
