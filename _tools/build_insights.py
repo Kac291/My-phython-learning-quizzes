@@ -86,7 +86,7 @@ def head(title, desc, path, ld):
 
 FOOT = """<footer><div class="wrap">
   <p><b>Shanghai Bilateral Electronics</b> — Ceramic and metal parts for semiconductor equipment · OEM-equivalent replacements · custom parts to drawing</p>
-  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a> (also WeChat) · Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, Zhejiang, China</p>
+  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · Phone / WeChat ID: <a href="tel:+8615316555536">+86 153 1655 5536</a> · Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, Zhejiang, China</p>
   <p>© 2009–2026 Shanghai Bilateral Electronics Technology Co., Ltd. 上海百兰朵电子科技有限公司</p>
 </div></footer>
 </body>

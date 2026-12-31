@@ -98,7 +98,10 @@ footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 .qf-fab.on,.qf-fab.on+.qf-fabx{opacity:1;pointer-events:auto}
 .qf-fabx{right:104px;border:0;font-family:inherit;background:var(--ink);cursor:pointer}
 .qf-box .qf-wx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-70);scroll-margin-top:96px}
-.qf-wx b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+.qf-wx span{white-space:nowrap;font-size:16px;font-weight:500;color:var(--ink)}
+.qf-wx b{font-family:var(--mono);font-weight:500;font-size:16.5px;color:var(--ink)}
+.qf-wx small{flex:1 1 100%;font-size:13.5px;line-height:1.6;color:var(--ink-70)}
+.qf-box .qf-wx1{padding:12px 14px;background:#fffdf8}
 .qf-wx button{font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:8px 14px;cursor:pointer}
 .qf-wx button:hover{border-color:var(--red);color:var(--red)}
 .qf-box .qf-wx:target{padding:12px 14px;background:#fffdf8;box-shadow:inset 3px 0 0 var(--red)}
@@ -393,14 +396,14 @@ document.addEventListener('click',function(e){
     <input class="qf-h" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="_subject" value="【官网询盘】新客户询盘 New Website Inquiry"><input type="hidden" name="_template" value="table">
     <div class="qf-b"><button class="cta" type="submit">견적 요청하기</button><span class="qf-n">24시간 이내에 회신합니다. 도면은 견적 용도로만 사용하며, 비밀유지계약(NDA)도 체결할 수 있습니다. 이메일로 보내셔도 됩니다: <a href="mailto:sales@bilateral.top">sales@bilateral.top</a></span></div>
-    <p class="qf-wx" id="wechat"><span>WeChat으로도 문의하실 수 있습니다</span><b>+86 153 1655 5536</b><button type="button" data-wx="+8615316555536">ID 복사</button></p>
+    <p class="qf-wx" id="wechat"><span>WeChat ID: <b>+86 153 1655 5536</b></span><button type="button" data-wx="+8615316555536">ID 복사</button><small>WeChat의 친구 추가 화면에서 이 번호를 검색해 주십시오.</small></p>
     <p class="qf-m" role="status" aria-live="polite"></p>
   </form>
 </div>
 <a class="qf-fab" href="#quote">견적 요청</a>
 <script defer src="/bld-quote.js"></script>
 <script defer src="/bld-wechat.js"></script>
-  <p>이메일: <a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>전화·WeChat(영어·중국어): <a href="tel:+8615316555536">+86 153 1655 5536</a></p>
+  <p>이메일: <a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>전화·WeChat ID(영어·중국어): <a href="tel:+8615316555536">+86 153 1655 5536</a></p>
   <p class="legal">이 페이지에 표시된 브랜드명과 부품 번호는 각 권리자의 상표이며, 부품을 식별하기 위한 목적으로만 사용합니다. Shanghai Bilateral Electronics는 OEM 동등 호환 부품을 제조하는 독립된 회사로, 각 장비 제조사와 제휴, 인증, 추천 관계가 없습니다.</p>
 </main>
 <footer><div class="wrap">

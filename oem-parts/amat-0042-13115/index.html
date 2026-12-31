@@ -90,7 +90,10 @@ footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 .qf-fab.on,.qf-fab.on+.qf-fabx{opacity:1;pointer-events:auto}
 .qf-fabx{right:104px;border:0;font-family:inherit;background:var(--ink);cursor:pointer}
 .qf-box .qf-wx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-70);scroll-margin-top:96px}
-.qf-wx b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+.qf-wx span{white-space:nowrap;font-size:16px;font-weight:500;color:var(--ink)}
+.qf-wx b{font-family:var(--mono);font-weight:500;font-size:16.5px;color:var(--ink)}
+.qf-wx small{flex:1 1 100%;font-size:13.5px;line-height:1.6;color:var(--ink-70)}
+.qf-box .qf-wx1{padding:12px 14px;background:#fffdf8}
 .qf-wx button{font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:8px 14px;cursor:pointer}
 .qf-wx button:hover{border-color:var(--red);color:var(--red)}
 .qf-box .qf-wx:target{padding:12px 14px;background:#fffdf8;box-shadow:inset 3px 0 0 var(--red)}
@@ -196,7 +199,7 @@ document.addEventListener('click',function(e){
   <div class="qf-box" id="quote">
   <form class="qf" data-lang="zh" data-pn="0042-13115" action="https://formsubmit.co/3e1df4376c519106335da6f5a4b9415a" method="POST" enctype="multipart/form-data" novalidate>
     <p class="qf-t w">上传图纸或照片，24 小时内回复</p>
-    <p class="qf-wx" id="wechat"><span>也可以加微信，直接发图纸或照片</span><b>+86 153 1655 5536</b><button type="button" data-wx="+8615316555536">复制微信号</button></p>
+    <p class="qf-wx qf-wx1" id="wechat"><span>微信号：<b>+86 153 1655 5536</b></span><button type="button" data-wx="+8615316555536">复制微信号</button><small>在微信“添加朋友”里搜这个号码，就能直接发图纸或照片</small></p>
     <label class="w"><span>需要什么零件</span><textarea class="qf-need" name="需求 Message" rows="2" placeholder="件号、数量、交期要求。没有图纸也可以，先发旧件照片">件号 0042-13115，数量：</textarea></label>
     <label class="w"><span>图纸或照片 <i>PDF、DWG、STEP、JPG，10 MB 以内</i></span><input class="qf-file" type="file" name="attachment" accept="image/*,.pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.zip"></label>
     <label class="w"><span>邮箱</span><input class="qf-mail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com"></label>
@@ -287,7 +290,7 @@ document.addEventListener('click',function(e){
 </main>
 <footer><div class="wrap">
   <p><b>上海百兰朵电子科技</b> — 半导体设备陶瓷与金属零部件 · OEM 同等替换件 · 按图定制</p>
-  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a>（微信同号） · 浙江宁波前湾玉海东路 136 号 20 栋</p>
+  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · 电话 / 微信号：<a href="tel:+8615316555536">+86 153 1655 5536</a> · 浙江宁波前湾玉海东路 136 号 20 栋</p>
   <p>© 2009–2027 Shanghai Bilateral Electronics Technology Co., Ltd. 上海百兰朵电子科技有限公司</p>
 </div></footer>
 </body>

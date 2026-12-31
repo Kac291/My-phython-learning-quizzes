@@ -98,7 +98,10 @@ footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 .qf-fab.on,.qf-fab.on+.qf-fabx{opacity:1;pointer-events:auto}
 .qf-fabx{right:104px;border:0;font-family:inherit;background:var(--ink);cursor:pointer}
 .qf-box .qf-wx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-70);scroll-margin-top:96px}
-.qf-wx b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+.qf-wx span{white-space:nowrap;font-size:16px;font-weight:500;color:var(--ink)}
+.qf-wx b{font-family:var(--mono);font-weight:500;font-size:16.5px;color:var(--ink)}
+.qf-wx small{flex:1 1 100%;font-size:13.5px;line-height:1.6;color:var(--ink-70)}
+.qf-box .qf-wx1{padding:12px 14px;background:#fffdf8}
 .qf-wx button{font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:8px 14px;cursor:pointer}
 .qf-wx button:hover{border-color:var(--red);color:var(--red)}
 .qf-box .qf-wx:target{padding:12px 14px;background:#fffdf8;box-shadow:inset 3px 0 0 var(--red)}
@@ -372,14 +375,14 @@ document.addEventListener('click',function(e){
     <input class="qf-h" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="_subject" value="【官网询盘】新客户询盘 New Website Inquiry"><input type="hidden" name="_template" value="table">
     <div class="qf-b"><button class="cta" type="submit">見積を依頼する</button><span class="qf-n">24時間以内にご回答いたします。図面は見積以外には使用せず、秘密保持契約にも対応いたします。メールでも承ります：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a></span></div>
-    <p class="qf-wx" id="wechat"><span>WeChatでもご連絡いただけます</span><b>+86 153 1655 5536</b><button type="button" data-wx="+8615316555536">IDをコピー</button></p>
+    <p class="qf-wx" id="wechat"><span>WeChat ID：<b>+86 153 1655 5536</b></span><button type="button" data-wx="+8615316555536">IDをコピー</button><small>WeChatの友だち追加画面で、この番号を検索してください。</small></p>
     <p class="qf-m" role="status" aria-live="polite"></p>
   </form>
 </div>
 <a class="qf-fab" href="#quote">見積依頼</a>
 <script defer src="/bld-quote.js"></script>
 <script defer src="/bld-wechat.js"></script>
-  <p>メール：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>電話・WeChat（英語・中国語）：<a href="tel:+8615316555536">+86 153 1655 5536</a></p>
+  <p>メール：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>電話・WeChat ID（英語・中国語）：<a href="tel:+8615316555536">+86 153 1655 5536</a></p>
   <p class="legal">本ページに記載のブランド名および部品番号は各権利者の商標であり、部品を識別する目的でのみ使用しています。Shanghai Bilateral Electronics はOEM同等の互換部品を製造する独立した会社であり、装置メーカー各社との提携、認定、推奨の関係はありません。</p>
 </main>
 <footer><div class="wrap">

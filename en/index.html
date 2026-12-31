@@ -917,6 +917,8 @@ h2.display .red{color:var(--red-bright)}
 .cmeta-row .v .big{font-family:var(--serif);font-size:clamp(17px,1.6vw,22px);letter-spacing:.05em}
 .wx-copy{margin-left:10px;padding:7px 13px;background:transparent;border:1px solid var(--ink-30);color:var(--ink-70);font:inherit;font-size:13px;line-height:1.4;cursor:pointer;vertical-align:3px;transition:border-color .2s,color .2s}
 .wx-copy:hover{border-color:var(--red-bright);color:var(--ink)}
+.wx-tip{display:block;margin-top:7px;font-size:13px;line-height:1.6;color:var(--ink-50)}
+@media(max-width:640px){.cmeta-row .wx-copy{margin:9px 0 0}}
 .online{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ink-50);text-transform:uppercase}
 .online .dot{width:6px;height:6px;border-radius:50%;background:var(--red-bright);animation:blink 2.2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
@@ -1709,7 +1711,8 @@ html[lang^="en"] .nav-links a{letter-spacing:.12em}
 <p class="pitch" data-en="From standard-part quotations to fully custom development from your drawings — tell us the material, dimensions and tolerances, and our engineers will take it from there." data-zh="无论是标准件询价，还是从图纸开始的全定制开发——告诉我们材料、尺寸与精度要求，工程团队将直接与您对接。">From standard-part quotations to fully custom development from your drawings — tell us the material, dimensions and tolerances, and our engineers will take it from there.</p>
 <div class="cmeta">
 <div class="cmeta-row"><span class="k">Email</span><span class="v"><a class="big mono" href="mailto:sales@bilateral.top">sales@bilateral.top</a></span></div>
-<div class="cmeta-row"><span class="k" data-en="Phone / WeChat" data-zh="电话 / 微信">Phone / WeChat</span><span class="v"><a class="big mono" href="tel:+8615316555536">+86 153 1655 5536</a> <button type="button" class="wx-copy" data-wx="+8615316555536" data-zh="复制微信号" data-en="Copy WeChat ID">Copy WeChat ID</button></span></div>
+<div class="cmeta-row"><span class="k" data-en="Phone" data-zh="电话">Phone</span><span class="v"><a class="big mono" href="tel:+8615316555536">+86 153 1655 5536</a></span></div>
+<div class="cmeta-row"><span class="k" data-en="WeChat ID" data-zh="微信号">WeChat ID</span><span class="v"><span class="big mono">+86 153 1655 5536</span> <button type="button" class="wx-copy" data-wx="+8615316555536" data-zh="复制微信号" data-en="Copy WeChat ID">Copy WeChat ID</button><small class="wx-tip" data-zh="在微信“添加朋友”里搜这个号码" data-en="In WeChat, choose Add Contacts and search this number">In WeChat, choose Add Contacts and search this number</small></span></div>
 <div class="cmeta-row"><span class="k" data-en="Tel" data-zh="总机">Tel</span><span class="v"><a class="mono" href="tel:+8618930698655">+86 189 3069 8655</a></span></div>
 <div class="cmeta-row"><span class="k" data-en="Address" data-zh="地址">Address</span><span class="v" data-en="Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, China" data-zh="浙江宁波前湾玉海东路 136 号 20 栋">Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, China</span></div>
 <div class="cmeta-row"><span class="k" data-en="Company profile" data-zh="公司介绍">Company profile</span><span class="v"><a class="mono" href="/files/Bilateral_Company_Profile_EN.pdf" target="_blank" rel="noopener" data-en="Download PDF (15 pages)" data-zh="下载 PDF（英文，15 页）">Download PDF (15 pages)</a></span></div>

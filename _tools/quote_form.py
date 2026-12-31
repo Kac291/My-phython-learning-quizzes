@@ -16,26 +16,26 @@ T = {
     "tw": dict(title="上傳圖面或照片，24 小時內回覆", need="需要什麼零件",
                need_ph="材質、尺寸、數量。沒有圖面也可以，寫一下零件用在哪裡", need_pn="料號 {pn}，數量：",
                file="圖面或照片", file_hint="PDF、DWG、STEP、JPG，10 MB 以內", mail="電子信箱", tel="電話", co="公司與姓名",
-               btn="送出詢價", wx="也可以加微信，直接傳圖面或照片", wx_btn="複製微信號", wx_fab="微信", note=f"圖面只用於報價，可以先簽 NDA。也可以直接寄到 {MAIL}", fab="詢價"),
+               btn="送出詢價", wx="微信號：", wx_tip="在微信「新增朋友」搜尋這個號碼，就能直接傳圖面或照片", wx_btn="複製微信號", wx_fab="微信", note=f"圖面只用於報價，可以先簽 NDA。也可以直接寄到 {MAIL}", fab="詢價"),
     "zh": dict(title="上传图纸或照片，24 小时内回复", need="需要什么零件",
                need_ph="件号、数量、交期要求。没有图纸也可以，先发旧件照片", need_pn="件号 {pn}，数量：",
                file="图纸或照片", file_hint="PDF、DWG、STEP、JPG，10 MB 以内", mail="邮箱", tel="手机或微信", co="公司与姓名",
-               btn="发送询价", wx="也可以加微信，直接发图纸或照片", wx_btn="复制微信号", wx_fab="微信", note=f"图纸只用于报价，可以先签 NDA。也可以直接发到 {MAIL}", fab="询价"),
+               btn="发送询价", wx="微信号：", wx_tip="在微信“添加朋友”里搜这个号码，就能直接发图纸或照片", wx_btn="复制微信号", wx_fab="微信", note=f"图纸只用于报价，可以先签 NDA。也可以直接发到 {MAIL}", fab="询价"),
     "en": dict(title="Send a drawing, photo or part number", need="What do you need?",
                need_ph="Part, material, quantity. No drawing? Tell us where it is used.",
                need_pn="Part number {pn}, quantity: ",
                file="Drawing or photo", file_hint="PDF, DWG, STEP or JPG, up to 10 MB", mail="Work email", tel="Phone (optional)",
-               co="Company and name (optional)", btn="Get a quote", wx="Or add us on WeChat", wx_btn="Copy WeChat ID",
+               co="Company and name (optional)", btn="Get a quote", wx="WeChat ID: ", wx_tip="In WeChat, choose Add Contacts and search this number.", wx_btn="Copy WeChat ID",
                note=f"We reply within 24 hours. Drawings are used for quoting only, and we can sign an NDA first. Or email {MAIL}", fab="Get a quote"),
     "ja": dict(title="図面・写真・部品番号で見積依頼", need="必要な部品",
                need_ph="部品番号、材質、数量など。図面がない場合は使用箇所をご記入ください", need_pn="部品番号 {pn}、数量：",
                file="図面または写真", file_hint="PDF、DWG、STEP、JPG（10MBまで）", mail="メールアドレス", tel="電話番号（任意）",
-               co="会社名とお名前（任意）", btn="見積を依頼する", wx="WeChatでもご連絡いただけます", wx_btn="IDをコピー",
+               co="会社名とお名前（任意）", btn="見積を依頼する", wx="WeChat ID：", wx_tip="WeChatの友だち追加画面で、この番号を検索してください。", wx_btn="IDをコピー",
                note=f"24時間以内にご回答いたします。図面は見積以外には使用せず、秘密保持契約にも対応いたします。メールでも承ります：{MAIL}", fab="見積依頼"),
     "ko": dict(title="도면, 사진, 부품 번호로 견적 요청", need="필요한 부품",
                need_ph="부품 번호, 소재, 수량 등. 도면이 없으면 사용하는 위치를 적어 주십시오", need_pn="부품 번호 {pn}, 수량: ",
                file="도면 또는 사진", file_hint="PDF, DWG, STEP, JPG (10MB 이하)", mail="이메일", tel="전화번호 (선택)",
-               co="회사명과 성함 (선택)", btn="견적 요청하기", wx="WeChat으로도 문의하실 수 있습니다", wx_btn="ID 복사",
+               co="회사명과 성함 (선택)", btn="견적 요청하기", wx="WeChat ID: ", wx_tip="WeChat의 친구 추가 화면에서 이 번호를 검색해 주십시오.", wx_btn="ID 복사",
                note=f"24시간 이내에 회신합니다. 도면은 견적 용도로만 사용하며, 비밀유지계약(NDA)도 체결할 수 있습니다. 이메일로 보내셔도 됩니다: {MAIL}", fab="견적 요청",
                agree=("[선택] 광고성 정보 수신 동의", "새로 추가되는 부품 번호와 재생 서비스 안내를 이메일로 받겠습니다.",
                       "보내는 곳: Shanghai Bilateral Electronics (중국). 이용 목적: 위 안내 메일 발송. 이용 항목: 이메일, 회사명, 성함. 보유 기간: 동의를 철회하실 때까지. "
@@ -77,7 +77,10 @@ CSS = """
 .qf-fab.on,.qf-fab.on+.qf-fabx{opacity:1;pointer-events:auto}
 .qf-fabx{right:104px;border:0;font-family:inherit;background:var(--ink);cursor:pointer}
 .qf-box .qf-wx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-70);scroll-margin-top:96px}
-.qf-wx b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+.qf-wx span{white-space:nowrap;font-size:16px;font-weight:500;color:var(--ink)}
+.qf-wx b{font-family:var(--mono);font-weight:500;font-size:16.5px;color:var(--ink)}
+.qf-wx small{flex:1 1 100%;font-size:13.5px;line-height:1.6;color:var(--ink-70)}
+.qf-box .qf-wx1{padding:12px 14px;background:#fffdf8}
 .qf-wx button{font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:8px 14px;cursor:pointer}
 .qf-wx button:hover{border-color:var(--red);color:var(--red)}
 .qf-box .qf-wx:target{padding:12px 14px;background:#fffdf8;box-shadow:inset 3px 0 0 var(--red)}
@@ -92,7 +95,7 @@ def form(lang, pn="", title="", subject=""):
     need = t["need_pn"].format(pn=pn) if pn else ""
     note = t["note"].replace("mailto:sales@bilateral.top", "mailto:sales@bilateral.top?subject=" + quote(subject)) if subject else t["note"]
     first = lang in ("tw", "zh")   # 台湾和大陆客户常用微信，放在表的最上面，右下角也多一个按钮；其他语言放在表下面
-    wx = f'<p class="qf-wx" id="wechat"><span>{e(t["wx"])}</span><b>{WX_SHOW}</b><button type="button" data-wx="{WX}">{e(t["wx_btn"])}</button></p>'
+    wx = f'<p class="qf-wx{" qf-wx1" if first else ""}" id="wechat"><span>{e(t["wx"])}<b>{WX_SHOW}</b></span><button type="button" data-wx="{WX}">{e(t["wx_btn"])}</button><small>{e(t["wx_tip"])}</small></p>'
     fab = f'\n<button type="button" class="qf-fab qf-fabx" data-wx="{WX}">{e(t["wx_fab"])}</button>' if first else ""
     agree = ""
     if t.get("agree"):

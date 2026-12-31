@@ -344,7 +344,7 @@ def foot(lang):
     t = T[lang]
     return f"""<footer><div class="wrap">
   <p><b>{e(t['site'])}</b> — {e(t['foot'])}</p>
-  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a>{"（微信同号）" if lang == "zh" else " (also WeChat)"} · {e(t['addr'])}</p>
+  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · {"电话 / 微信号：" if lang == "zh" else "Phone / WeChat ID: "}<a href="tel:+8615316555536">+86 153 1655 5536</a> · {e(t['addr'])}</p>
   <p>© 2009–{TODAY[:4]} Shanghai Bilateral Electronics Technology Co., Ltd. 上海百兰朵电子科技有限公司</p>
 </div></footer>
 </body>

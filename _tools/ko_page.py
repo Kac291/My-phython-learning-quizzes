@@ -176,7 +176,7 @@ h2{font-weight:700}
   <h2 id="contact">문의</h2>
   <p>부품 번호만 보내셔도 됩니다. 한국어로 편하게 적어 주십시오.</p>
   {I.Q.form("ko")}
-  <p>이메일: <a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>전화·WeChat(영어·중국어): <a href="tel:+8615316555536">+86 153 1655 5536</a></p>
+  <p>이메일: <a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>전화·WeChat ID(영어·중국어): <a href="tel:+8615316555536">+86 153 1655 5536</a></p>
   <p class="legal">{e(LEGAL)}</p>
 </main>
 <footer><div class="wrap">
