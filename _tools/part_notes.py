@@ -154,11 +154,18 @@ SP = [("625-00887-000", "5"), ("625-00889-000", "32")]
 for i, (pn, mm) in enumerate(SP):
     op, om = SP[1 - i]
     add(pn,
-        [f"This spacer sets a fixed {mm} mm gap. The {om} mm version is {link(A, op)}.",
+        [f"This spacer sets a fixed {mm} mm gap. The {om} mm version is {link(A, op)}, and {link(A, '625-01491-000')} comes in 17 and 47 mm.",
          "Spacers in one position should all have the same length, so measure the used ones before you mix old and new. "
          "If yours measure differently, send the outside diameter, the hole and the length. We make them to your dimensions."],
-        [f"这个垫圈用来保持 {mm} mm 的固定间距。{om} mm 的是 {link(A, op)}。",
+        [f"这个垫圈用来保持 {mm} mm 的固定间距。{om} mm 的是 {link(A, op)}，17 mm 和 47 mm 的是 {link(A, '625-01491-000')}。",
          "同一个位置的垫圈长度要一致，新旧混用之前先把旧的量一下。手上的尺寸如果不一样，把外径、孔径和长度发来，按您的尺寸做。"])
+add("625-01491-000",
+    ["This spacer keeps two parts a fixed distance apart. We make this part number in two lengths, 17 mm and 47 mm. Measure your used piece and tell us which one you need.",
+     "Measure the whole set when you change one. If a single spacer is longer or shorter than the rest, the parts they hold apart are no longer level.",
+     f"We also make a 5 mm spacer, {link(A, '625-00887-000')}, and a 32 mm one, {link(A, '625-00889-000')}. For any other length, send the outside diameter, the hole and the length."],
+    ["这个垫圈让两个零件之间保持固定的距离。这个件号我们做两种长度，17 mm 和 47 mm。下单前请量一下旧件，告诉我们要哪种。",
+     "换一个时把整组都量一遍。只要有一个长短不一样，被它们隔开的两个零件就不平行了。",
+     f"5 mm 的 {link(A, '625-00887-000')} 和 32 mm 的 {link(A, '625-00889-000')} 我们也做。要别的长度，把外径、孔径和长度发来就行。"])
 
 # ---- 北方华创 ----
 add("10130-001085",
