@@ -32,7 +32,7 @@ def page(I):
                   ".pics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 0}.pics img{width:100%;height:auto;display:block}"
                   "@media(max-width:640px){.pics{gap:8px}}</style>", 1)
     mail = "mailto:sales@bilateral.top?subject=SiC%20wafer%20carrier"
-    cta = f'<div class="cta-row"><a class="cta" href="/en/#contact">Send a drawing or photos →</a><span class="cta-line">or email <a href="{mail}">sales@bilateral.top</a></span></div>'
+    cta = f'<div class="cta-row"><a class="cta" href="#quote">Send a drawing or photos →</a><span class="cta-line">or email <a href="{mail}">sales@bilateral.top</a></span></div>'
     faq = "".join(f"  <h3>{e(q)}</h3>\n  <p>{e(a)}</p>\n" for q, a in FAQ)
     pic = lambda n, a: f'<img src="/img/social/{n}.jpg" alt="{a}" width="640" height="640" loading="lazy">'
     return h + f"""<main class="wrap art">
@@ -78,7 +78,7 @@ def page(I):
     <li><b>Quantity:</b> a trial piece or a batch, and how often you replace them.</li>
   </ol>
   <p>A drawing covers most of this. Without one, photos of both faces and the main dimensions are enough to start. An NDA on drawings is standard.</p>
-  {cta}
+  {I.Q.form("en", title="Send a drawing or photos of your carrier")}
 
   <h2>Why silicon carbide</h2>
   <p>SiC is stiff and conducts heat well, so a thin carrier stays flat and the wafers sit at an even temperature. It is also hard, which helps in etch. It is a semiconductor, not an insulator, so where the part has to insulate, alumina or aluminum nitride is the usual choice. See the <a href="/en/insights/ceramic-materials-semiconductor-equipment/">comparison of semiconductor ceramics</a>.</p>
