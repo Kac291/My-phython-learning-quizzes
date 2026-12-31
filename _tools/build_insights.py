@@ -44,7 +44,12 @@ EXTRA_CSS = """
 OG = {"/en/ceramic-repair/": "og-repair",
       "/en/sic-wafer-carriers/": "og-sic",
       "/en/insights/qualify-second-source-chamber-ceramics/": "og-second-source",
-      "/en/insights/ceramic-materials-semiconductor-equipment/": "og-materials"}
+      "/en/insights/ceramic-materials-semiconductor-equipment/": "og-materials",
+      # 繁體頁：Facebook 的中文帖子用的就是这几张
+      "/tw/ceramic-machining/": "og-tw-machining",
+      "/tw/ceramic-material-selection/": "og-tw-materials",
+      "/tw/silicon-carbide-machining/": "og-tw-sic",
+      "/tw/alumina-ceramic-machining/": "og-tw-alumina"}
 
 
 def og_img(path):
