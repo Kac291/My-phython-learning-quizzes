@@ -277,7 +277,7 @@ def page(i):
 <section class="band"><div class="wrap"><p>{p.get("band", "Have a drawing waiting for a quote?")}</p><a class="cta" {ask}>{p["cta"]} {ARROW}</a></div></section>
 <footer><div class="wrap">
 <p><b>Shanghai Bilateral Electronics</b> Ceramic and metal parts for semiconductor equipment, made to drawing, sample or part number.</p>
-<p><a href="{mail}">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a> · Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, Zhejiang, China</p>
+<p><a href="{mail}">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a> (also WeChat) · Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, Zhejiang, China</p>
 <p class="legal">All OEM brand names and part numbers are trademarks of their respective owners and are used for identification only. Shanghai Bilateral Electronics is an independent supplier and is not affiliated with, authorized by, or endorsed by the original equipment manufacturers.</p>
 <p class="legal">© 2009–2027 Shanghai Bilateral Electronics Technology Co., Ltd.</p>
 </div></footer>

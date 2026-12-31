@@ -162,7 +162,7 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.4}
   <h2 id="contact">お問い合わせ</h2>
   <p>部品番号だけでもかまいません。日本語でお送りください。</p>
   {I.Q.form("ja")}
-  <p>メール：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>電話（英語・中国語）：<a href="tel:+8615316555536">+86 153 1655 5536</a></p>
+  <p>メール：<a href="mailto:sales@bilateral.top">sales@bilateral.top</a><br>電話・WeChat（英語・中国語）：<a href="tel:+8615316555536">+86 153 1655 5536</a></p>
   <p class="legal">{e(LEGAL)}</p>
 </main>
 <footer><div class="wrap">

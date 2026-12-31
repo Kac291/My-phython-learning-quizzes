@@ -88,7 +88,13 @@ footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 .qf-box.done .qf{display:block}.qf-box.done .qf>:not(.qf-m){display:none}
 .qf-box.done .qf-m{color:var(--ink);font-size:16px}
 .qf-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;padding:15px 22px;border-radius:999px;box-shadow:0 4px 16px rgba(25,22,19,.28);opacity:0;pointer-events:none;transition:opacity .2s}
-.qf-fab.on{opacity:1;pointer-events:auto}
+.qf-fab.on,.qf-fab.on+.qf-fabx{opacity:1;pointer-events:auto}
+.qf-fabx{right:104px;border:0;font-family:inherit;background:var(--ink);cursor:pointer}
+.qf-box .qf-wx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-70);scroll-margin-top:96px}
+.qf-wx b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+.qf-wx button{font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:8px 14px;cursor:pointer}
+.qf-wx button:hover{border-color:var(--red);color:var(--red)}
+.qf-box .qf-wx:target{padding:12px 14px;background:#fffdf8;box-shadow:inset 3px 0 0 var(--red)}
 @media(prefers-reduced-motion:reduce){.qf-fab{transition:none}}
 @media print{.qf-box,.qf-fab{display:none}}
 
@@ -247,6 +253,7 @@ document.addEventListener('click',function(e){
   <div class="qf-box" id="quote">
   <form class="qf" data-lang="tw" data-pn="" action="https://formsubmit.co/3e1df4376c519106335da6f5a4b9415a" method="POST" enctype="multipart/form-data" novalidate>
     <p class="qf-t w">上傳圖面或照片，24 小時內回覆</p>
+    <p class="qf-wx" id="wechat"><span>也可以加微信，直接傳圖面或照片</span><b>+86 153 1655 5536</b><button type="button" data-wx="+8615316555536">複製微信號</button></p>
     <label class="w"><span>需要什麼零件</span><textarea class="qf-need" name="需求 Message" rows="2" placeholder="材質、尺寸、數量。沒有圖面也可以，寫一下零件用在哪裡"></textarea></label>
     <label class="w"><span>圖面或照片 <i>PDF、DWG、STEP、JPG，10 MB 以內</i></span><input class="qf-file" type="file" name="attachment" accept="image/*,.pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.zip"></label>
     <label class="w"><span>電子信箱</span><input class="qf-mail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com"></label>
@@ -259,7 +266,9 @@ document.addEventListener('click',function(e){
   </form>
 </div>
 <a class="qf-fab" href="#quote">詢價</a>
+<button type="button" class="qf-fab qf-fabx" data-wx="+8615316555536">微信</button>
 <script defer src="/bld-quote.js"></script>
+<script defer src="/bld-wechat.js"></script>
 
   <h2>什麼時候用碳化矽</h2>
   <ul>
@@ -326,7 +335,7 @@ document.addEventListener('click',function(e){
 
   <h2>半導體設備零件</h2>
   <p>如果您要找的是 AMAT、Lam 等設備的陶瓷替換件，可以直接用原廠料號查詢：<a href="/tw/#oem-xref">料號查詢</a>。</p>
-  <div class="cta-row"><a class="cta" href="#quote">上傳圖面詢價 →</a><span class="cta-line">或來電 <a href="tel:+8615316555536">+86 153 1655 5536</a></span></div>
+  <div class="cta-row"><a class="cta" href="#quote">上傳圖面詢價 →</a><span class="cta-line">或來電、加微信 <a href="tel:+8615316555536">+86 153 1655 5536</a></span></div>
   <h2>相關說明</h2>
   <ul class="rel">
 <li><a href="/tw/ceramic-machining/">精密陶瓷加工</a></li>
@@ -339,7 +348,7 @@ document.addEventListener('click',function(e){
 </main>
 <footer><div class="wrap">
   <p><b>上海百蘭朵電子科技有限公司</b> — 半導體設備陶瓷零組件 · 依圖加工</p>
-  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a> · 浙江寧波前灣玉海東路 136 號 20 棟</p>
+  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a>（微信同號） · 浙江寧波前灣玉海東路 136 號 20 棟</p>
   <p>© 2009–2027 Shanghai Bilateral Electronics Technology Co., Ltd.</p>
 </div></footer>
 </body>

@@ -69,7 +69,7 @@ def page(p):
 {faq}
   <h2>半導體設備零件</h2>
   <p>如果您要找的是 AMAT、Lam 等設備的陶瓷替換件，可以直接用原廠料號查詢：<a href="/tw/#oem-xref">料號查詢</a>。</p>
-  <div class="cta-row"><a class="cta" href="#quote">上傳圖面詢價 →</a><span class="cta-line">或來電 <a href="tel:+8615316555536">+86 153 1655 5536</a></span></div>
+  <div class="cta-row"><a class="cta" href="#quote">上傳圖面詢價 →</a><span class="cta-line">或來電、加微信 <a href="tel:+8615316555536">+86 153 1655 5536</a></span></div>
   <h2>相關說明</h2>
   <ul class="rel">
 {rel}  </ul>
@@ -77,7 +77,7 @@ def page(p):
 </main>
 <footer><div class="wrap">
   <p><b>上海百蘭朵電子科技有限公司</b> — 半導體設備陶瓷零組件 · 依圖加工</p>
-  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a> · 浙江寧波前灣玉海東路 136 號 20 棟</p>
+  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a>（微信同號） · 浙江寧波前灣玉海東路 136 號 20 棟</p>
   <p>© 2009–{B.TODAY[:4]} Shanghai Bilateral Electronics Technology Co., Ltd.</p>
 </div></footer>
 </body>

@@ -9,26 +9,28 @@ from urllib.parse import quote
 e = html.escape
 MAIL = '<a href="mailto:sales@bilateral.top">sales@bilateral.top</a>'
 ACCEPT = "image/*,.pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.zip"
+# 微信号就是首页“电话 / 微信”那个手机号。带 +86，海外的微信才搜得到。按钮的动作在 /bld-wechat.js
+WX, WX_SHOW = "+8615316555536", "+86 153 1655 5536"
 
 T = {
     "tw": dict(title="上傳圖面或照片，24 小時內回覆", need="需要什麼零件",
                need_ph="材質、尺寸、數量。沒有圖面也可以，寫一下零件用在哪裡", need_pn="料號 {pn}，數量：",
                file="圖面或照片", file_hint="PDF、DWG、STEP、JPG，10 MB 以內", mail="電子信箱", tel="電話", co="公司與姓名",
-               btn="送出詢價", note=f"圖面只用於報價，可以先簽 NDA。也可以直接寄到 {MAIL}", fab="詢價"),
+               btn="送出詢價", wx="也可以加微信，直接傳圖面或照片", wx_btn="複製微信號", wx_fab="微信", note=f"圖面只用於報價，可以先簽 NDA。也可以直接寄到 {MAIL}", fab="詢價"),
     "zh": dict(title="上传图纸或照片，24 小时内回复", need="需要什么零件",
                need_ph="件号、数量、交期要求。没有图纸也可以，先发旧件照片", need_pn="件号 {pn}，数量：",
                file="图纸或照片", file_hint="PDF、DWG、STEP、JPG，10 MB 以内", mail="邮箱", tel="手机或微信", co="公司与姓名",
-               btn="发送询价", note=f"图纸只用于报价，可以先签 NDA。也可以直接发到 {MAIL}", fab="询价"),
+               btn="发送询价", wx="也可以加微信，直接发图纸或照片", wx_btn="复制微信号", wx_fab="微信", note=f"图纸只用于报价，可以先签 NDA。也可以直接发到 {MAIL}", fab="询价"),
     "en": dict(title="Send a drawing, photo or part number", need="What do you need?",
                need_ph="Part, material, quantity. No drawing? Tell us where it is used.",
                need_pn="Part number {pn}, quantity: ",
                file="Drawing or photo", file_hint="PDF, DWG, STEP or JPG, up to 10 MB", mail="Work email", tel="Phone (optional)",
-               co="Company and name (optional)", btn="Get a quote",
+               co="Company and name (optional)", btn="Get a quote", wx="Or add us on WeChat", wx_btn="Copy WeChat ID",
                note=f"We reply within 24 hours. Drawings are used for quoting only, and we can sign an NDA first. Or email {MAIL}", fab="Get a quote"),
     "ja": dict(title="図面・写真・部品番号で見積依頼", need="必要な部品",
                need_ph="部品番号、材質、数量など。図面がない場合は使用箇所をご記入ください", need_pn="部品番号 {pn}、数量：",
                file="図面または写真", file_hint="PDF、DWG、STEP、JPG（10MBまで）", mail="メールアドレス", tel="電話番号（任意）",
-               co="会社名とお名前（任意）", btn="見積を依頼する",
+               co="会社名とお名前（任意）", btn="見積を依頼する", wx="WeChatでもご連絡いただけます", wx_btn="IDをコピー",
                note=f"24時間以内にご回答いたします。図面は見積以外には使用せず、秘密保持契約にも対応いたします。メールでも承ります：{MAIL}", fab="見積依頼"),
 }
 
@@ -55,7 +57,13 @@ CSS = """
 .qf-box.done .qf{display:block}.qf-box.done .qf>:not(.qf-m){display:none}
 .qf-box.done .qf-m{color:var(--ink);font-size:16px}
 .qf-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;padding:15px 22px;border-radius:999px;box-shadow:0 4px 16px rgba(25,22,19,.28);opacity:0;pointer-events:none;transition:opacity .2s}
-.qf-fab.on{opacity:1;pointer-events:auto}
+.qf-fab.on,.qf-fab.on+.qf-fabx{opacity:1;pointer-events:auto}
+.qf-fabx{right:104px;border:0;font-family:inherit;background:var(--ink);cursor:pointer}
+.qf-box .qf-wx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-70);scroll-margin-top:96px}
+.qf-wx b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+.qf-wx button{font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:8px 14px;cursor:pointer}
+.qf-wx button:hover{border-color:var(--red);color:var(--red)}
+.qf-box .qf-wx:target{padding:12px 14px;background:#fffdf8;box-shadow:inset 3px 0 0 var(--red)}
 @media(prefers-reduced-motion:reduce){.qf-fab{transition:none}}
 @media print{.qf-box,.qf-fab{display:none}}
 """
@@ -66,9 +74,12 @@ def form(lang, pn="", title="", subject=""):
     t = T[lang]
     need = t["need_pn"].format(pn=pn) if pn else ""
     note = t["note"].replace("mailto:sales@bilateral.top", "mailto:sales@bilateral.top?subject=" + quote(subject)) if subject else t["note"]
+    first = lang in ("tw", "zh")   # 台湾和大陆客户常用微信，放在表的最上面，右下角也多一个按钮；其他语言放在表下面
+    wx = f'<p class="qf-wx" id="wechat"><span>{e(t["wx"])}</span><b>{WX_SHOW}</b><button type="button" data-wx="{WX}">{e(t["wx_btn"])}</button></p>'
+    fab = f'\n<button type="button" class="qf-fab qf-fabx" data-wx="{WX}">{e(t["wx_fab"])}</button>' if first else ""
     return f'''<div class="qf-box" id="quote">
   <form class="qf" data-lang="{lang}" data-pn="{e(pn)}" action="https://formsubmit.co/3e1df4376c519106335da6f5a4b9415a" method="POST" enctype="multipart/form-data" novalidate>
-    <p class="qf-t w">{e(title or t["title"])}</p>
+    <p class="qf-t w">{e(title or t["title"])}</p>{"\n    " + wx if first else ""}
     <label class="w"><span>{e(t["need"])}</span><textarea class="qf-need" name="需求 Message" rows="2" placeholder="{e(t["need_ph"])}">{e(need)}</textarea></label>
     <label class="w"><span>{e(t["file"])} <i>{e(t["file_hint"])}</i></span><input class="qf-file" type="file" name="attachment" accept="{ACCEPT}"></label>
     <label class="w"><span>{e(t["mail"])}</span><input class="qf-mail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@company.com"></label>
@@ -76,9 +87,10 @@ def form(lang, pn="", title="", subject=""):
     <label><span>{e(t["co"])}</span><input class="qf-co" type="text" name="公司 Company" autocomplete="organization"></label>
     <input class="qf-h" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="_subject" value="【官网询盘】新客户询盘 New Website Inquiry"><input type="hidden" name="_template" value="table">
-    <div class="qf-b"><button class="cta" type="submit">{e(t["btn"])}</button><span class="qf-n">{note}</span></div>
+    <div class="qf-b"><button class="cta" type="submit">{e(t["btn"])}</button><span class="qf-n">{note}</span></div>{"" if first else "\n    " + wx}
     <p class="qf-m" role="status" aria-live="polite"></p>
   </form>
 </div>
-<a class="qf-fab" href="#quote">{e(t["fab"])}</a>
-<script defer src="/bld-quote.js"></script>'''
+<a class="qf-fab" href="#quote">{e(t["fab"])}</a>{fab}
+<script defer src="/bld-quote.js"></script>
+<script defer src="/bld-wechat.js"></script>'''

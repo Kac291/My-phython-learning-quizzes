@@ -87,7 +87,13 @@ footer a{text-decoration:none;border-bottom:1px dotted currentColor}
 .qf-box.done .qf{display:block}.qf-box.done .qf>:not(.qf-m){display:none}
 .qf-box.done .qf-m{color:var(--ink);font-size:16px}
 .qf-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:15px;line-height:1;padding:15px 22px;border-radius:999px;box-shadow:0 4px 16px rgba(25,22,19,.28);opacity:0;pointer-events:none;transition:opacity .2s}
-.qf-fab.on{opacity:1;pointer-events:auto}
+.qf-fab.on,.qf-fab.on+.qf-fabx{opacity:1;pointer-events:auto}
+.qf-fabx{right:104px;border:0;font-family:inherit;background:var(--ink);cursor:pointer}
+.qf-box .qf-wx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:15px;line-height:1.6;color:var(--ink-70);scroll-margin-top:96px}
+.qf-wx b{font-family:var(--mono);font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
+.qf-wx button{font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:#fffdf8;border:1px solid rgba(25,22,19,.34);border-radius:2px;padding:8px 14px;cursor:pointer}
+.qf-wx button:hover{border-color:var(--red);color:var(--red)}
+.qf-box .qf-wx:target{padding:12px 14px;background:#fffdf8;box-shadow:inset 3px 0 0 var(--red)}
 @media(prefers-reduced-motion:reduce){.qf-fab{transition:none}}
 @media print{.qf-box,.qf-fab{display:none}}
 </style>
@@ -198,11 +204,13 @@ document.addEventListener('click',function(e){
     <input class="qf-h" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="_subject" value="【官网询盘】新客户询盘 New Website Inquiry"><input type="hidden" name="_template" value="table">
     <div class="qf-b"><button class="cta" type="submit">Get a quote</button><span class="qf-n">We reply within 24 hours. Drawings are used for quoting only, and we can sign an NDA first. Or email <a href="mailto:sales@bilateral.top?subject=Inquiry%20AMAT%200200-01326">sales@bilateral.top</a></span></div>
+    <p class="qf-wx" id="wechat"><span>Or add us on WeChat</span><b>+86 153 1655 5536</b><button type="button" data-wx="+8615316555536">Copy WeChat ID</button></p>
     <p class="qf-m" role="status" aria-live="polite"></p>
   </form>
 </div>
 <a class="qf-fab" href="#quote">Get a quote</a>
 <script defer src="/bld-quote.js"></script>
+<script defer src="/bld-wechat.js"></script>
 
   <h2>Part details</h2>
   <table>
@@ -280,7 +288,7 @@ document.addEventListener('click',function(e){
 </main>
 <footer><div class="wrap">
   <p><b>Shanghai Bilateral Electronics</b> — Ceramic and metal parts for semiconductor equipment · OEM-equivalent replacements · custom parts to drawing</p>
-  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a> · Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, Zhejiang, China</p>
+  <p><a href="mailto:sales@bilateral.top">sales@bilateral.top</a> · <a href="tel:+8615316555536">+86 153 1655 5536</a> (also WeChat) · Bldg 20, No.136 Yuhai East Rd, Qianwan, Ningbo, Zhejiang, China</p>
   <p>© 2009–2027 Shanghai Bilateral Electronics Technology Co., Ltd. 上海百兰朵电子科技有限公司</p>
 </div></footer>
 </body>
