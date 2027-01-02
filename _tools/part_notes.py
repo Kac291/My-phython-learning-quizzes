@@ -326,4 +326,60 @@ add("716-037794-838",
      "换之前看内沿和两个面，有没有崩边、裂纹和细黑线。细黑线是打火留下的，打过火的地方还容易再打，看到了就该换。",
      f"这个件号有好几个版本，只有最后三位不一样。询价时请把标签上的号码写全，再发外径、内径和厚度，免得做错版本。Lam 刻蚀机的 300 mm 内电极 {link('lam', '716-162898-005')} 我们也做。"])
 
+# ---- AMAT HDP-CVD：喷嘴、盖、套环、穹顶（2027-01-02；套环和盖的位置见专利 US6189483，写法来自公开清单；中文页字数没过检查，中文说明先空着）----
+add("0200-01009",
+    ["This nozzle feeds process gas into the top of the chamber. It has four holes set at 60 degrees, and public listings describe it as the baffle nozzle for 200 mm Ultima chambers.",
+     "The holes matter most. Every chamber clean wears them a little, and once one hole is wider than the others the gas no longer spreads evenly over the wafer. Measure all four with pin gauges, and look for chips where they open.",
+     f"For a quote, send the quantity and a photo of the end with the holes. The chamber also has side nozzles, and we make {a('0200-18093')}. You can change both at the same service."],
+    [])
+add("0200-18093",
+    ["Side nozzles sit around the chamber wall and feed gas in from the edge of the wafer. Public listings describe this number as an all-ceramic nozzle, with the length marked 2.55L.",
+     "Change them as a set where you can. If one nozzle is shorter or its hole is wider, that side of the wafer gets a different gas flow. Check the tip for wear, the hole for deposits and the mounting end for cracks.",
+     f"Side nozzles with other part numbers can look the same, so measure the overall length of a used one and send it with the quantity. The top nozzle we make is {a('0200-01009')}."],
+    [])
+add("0200-18081",
+    ["This ring-shaped cover goes around the electrostatic chuck, outside the collar. It shields the parts under the chuck from the plasma. Public listings call it the low-profile cover for 200 mm Ultima chambers.",
+     "Oxide builds up on the top face. When the layer gets thick it flakes, and the flakes land on wafers. Check the inner edge for chips too, because that is where the cover meets the collar.",
+     f"Ask for the low-profile version by its full number, since a cover of a different height changes the step next to the wafer. If you are changing the collar as well, we make {a('0200-18109')}."],
+    [])
+add("0200-18109",
+    ["The collar is the ring right next to the wafer. It sits on the flange of the electrostatic chuck and keeps the plasma off the metal there. Public listings show it on 200 mm Ultima and 5200 HDP-CVD chambers.",
+     "Clean the underside before you judge a used one. The collar sits very close to the chuck, and a small deposit below is enough to tilt it. Then check the inner edge for chips and the top face for flaking oxide.",
+     f"The inner edge follows the shape of the wafer, so tell us whether your 200 mm wafers have a notch or a flat. The cover that goes around this collar is {a('0200-18081')}."],
+    [])
+add("0200-01006",
+    ["The dome closes the top of the chamber. The RF coil sits outside it and the plasma burns inside, so the wall has to let the RF energy through and hold vacuum at the same time.",
+     "Check the sealing face first. A scratch across it can leak, even when the rest of the dome looks fine. Then look at the inside for rough or eroded areas, and shine a light through the wall to find cracks.",
+     "HDP-CVD tools use more than one dome, and this number is the one with a 14-inch inside diameter. Measure yours before you order. A dome is heavy and breaks easily, so send photos and dimensions first. We will tell you if we need the old one."],
+    [])
+
+# ---- AMAT DxZ / TxZ：加热器盖板、顶针 ----
+add("0200-36630",
+    ["This plate lies on top of the heater in a 200 mm DxZ chamber, and the wafer sits on it. All the heat that reaches the wafer goes through this plate.",
+     "If film thickness has drifted across the wafer, check the plate along with the heater. Lay it on a flat surface to see if it has warped, measure the thickness at several points, and look at the lift pin holes for chips.",
+     f"We make two cover plates for this heater. The other one, {a('0200-36631')}, has small raised dimples on the top face. Look at yours from the side under a lamp before you order, because the two are easy to mix up."],
+    [])
+add("0200-36631",
+    ["This is the dimpled cover plate for the 200 mm DxZ heater. Some listings call it the patterned plate. The wafer rests on the dimples and not on the whole face, so it touches the plate in far fewer places.",
+     "The dimples wear down with use. When some are lower than others, the wafer no longer sits level and heats unevenly. Measure the height of a few dimples near the center and a few near the edge, and compare.",
+     f"For a quote, send the quantity and a close-up photo of the dimples. If your plate is the one without them, you need {a('0200-36630')}."],
+    [])
+add("0200-02398",
+    ["This pin lifts the wafer off the heater so that the robot can pick it up. Public listings describe it as the 300 mm pin for the TxZ chamber with the stainless steel (SST) heater.",
+     "Change the pins as a set. If one is shorter, the wafer tilts when it is lifted and can slide. Roll each pin on a flat surface to see if it is straight, and check the head for chips, because a sharp edge scratches the back of the wafer.",
+     "If a pin sticks in the heater, clean the hole before you fit a new one, or the new pin will stick too. TxZ chambers take different pins for different heaters, so tell us which heater you have and how many pins one set needs."],
+    [])
+
+# ---- AMAT EPI 预热环、机械手叶片 ----
+add("0200-35081",
+    ["The pre-heat ring sits around the susceptor in a 200 mm Centura EPI chamber. The lamps heat it, and it warms the process gas just before the gas reaches the wafer.",
+     "Look at the gap between the ring and the susceptor. It should be the same all the way round. If the ring has warped or moved, gas slips through the wider side, and film can grow on the back of the wafer.",
+     "Check the surface for pinholes, worn patches and chips as well. For a quote, send the quantity, the inside and outside diameters, and a photo of both faces. If your ring is in two pieces or has a cut in it, show that in the photo."],
+    [])
+add("0200-40126",
+    ["This blade carries the wafer on the VHP+ transfer robot. Public listings describe it as the thin blade for 6-inch and 8-inch wafers, without a pocket.",
+     "Without a pocket, no edge holds the wafer in place. It rests on a flat face, so that face has to be clean and even. If wafers start to shift, look for worn or polished spots where they sit, then check that the blade is still straight. A thin blade that sags can touch the wafer below it in the cassette.",
+     "Check the mounting holes for cracks before you tighten the screws on a used blade. For a quote, send the quantity and a photo of the mounting end, and tell us if you need the version with a pocket instead."],
+    [])
+
 NOTES = N

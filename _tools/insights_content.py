@@ -12,6 +12,7 @@ DATE = "2026-12-14"
 ARTICLES = [
 {
 "slug": "ultima-hdp-cvd-ceramic-parts",
+"updated": "2027-01-02",
 "title": "Ultima HDP-CVD ceramic parts: nozzles, covers, collars and domes",
 "desc": "OEM-equivalent ceramic replacement parts for Applied Materials Ultima HDP-CVD chambers: 4-hole baffle nozzles, side gas nozzles, low-profile covers, chamber collars and domes. Part numbers, what to check, and how to order.",
 "kicker": "Tool guide · HDP-CVD",
@@ -26,14 +27,14 @@ ARTICLES = [
 <h2>Where these parts sit in the chamber</h2>
 <ul>
 <li><b>Gas nozzles</b> (top baffle nozzles and side nozzles) inject process gas around the wafer. Hole size, hole angle and the position of each hole relative to the mounting face set the gas distribution, so these are machined to tight positional tolerances and checked hole by hole.</li>
-<li><b>Covers and collars</b> line and close the chamber body. Their sealing faces and the fit to the surrounding hardware matter more than appearance.</li>
+<li><b>Covers and collars</b> are rings that sit around the electrostatic chuck. The collar is next to the wafer and the cover goes around it. Together they keep the plasma off the chuck flange and the parts below, so how they fit each other and the chuck matters more than appearance.</li>
 <li><b>Domes</b> form the top of the chamber, under the RF coil. They are the largest and most valuable ceramic part in an HDP chamber, and are often replaced on a planned schedule.</li>
 </ul>
 
 <h2>What to check before qualifying a replacement</h2>
 <ol>
 <li><b>Material and grade.</b> A replacement should match the original material and purity grade. We confirm the material for each part number at quotation, and state it on the Certificate of Conformance (COC) that ships with every lot.</li>
-<li><b>Critical dimensions.</b> For nozzles: hole diameter, hole angle and positional tolerance. For covers, collars and domes: sealing-face flatness and the mating diameters. Every lot ships with a dimensional report.</li>
+<li><b>Critical dimensions.</b> For nozzles: hole diameter, hole angle and positional tolerance. For covers and collars: the mating diameters and the flatness of the faces they rest on. For domes: the sealing face and the inside diameter. Every lot ships with a dimensional report.</li>
 <li><b>Surface condition.</b> Surface finish on plasma-facing and sealing faces, and cleanliness. Parts are cleaned and packed in a Class 100 cleanroom.</li>
 <li><b>A first-article trial.</b> Most teams start with one part number on one chamber before moving volume. That is the lowest-risk way to compare fit, particle performance and life against the part you use today.</li>
 </ol>
