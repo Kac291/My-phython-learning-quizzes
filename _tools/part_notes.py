@@ -326,60 +326,80 @@ add("716-037794-838",
      "换之前看内沿和两个面，有没有崩边、裂纹和细黑线。细黑线是打火留下的，打过火的地方还容易再打，看到了就该换。",
      f"这个件号有好几个版本，只有最后三位不一样。询价时请把标签上的号码写全，再发外径、内径和厚度，免得做错版本。Lam 刻蚀机的 300 mm 内电极 {link('lam', '716-162898-005')} 我们也做。"])
 
-# ---- AMAT HDP-CVD：喷嘴、盖、套环、穹顶（2027-01-02；套环和盖的位置见专利 US6189483，写法来自公开清单；中文页字数没过检查，中文说明先空着）----
+# ---- AMAT HDP-CVD：喷嘴、盖、套环、穹顶（2027-01-02；套环和盖的位置见专利 US6189483，写法来自公开清单）----
 add("0200-01009",
     ["This nozzle feeds process gas into the top of the chamber. It has four holes set at 60 degrees, and public listings describe it as the baffle nozzle for 200 mm Ultima chambers.",
      "The holes matter most. Every chamber clean wears them a little, and once one hole is wider than the others the gas no longer spreads evenly over the wafer. Measure all four with pin gauges, and look for chips where they open.",
      f"For a quote, send the quantity and a photo of the end with the holes. The chamber also has side nozzles, and we make {a('0200-18093')}. You can change both at the same service."],
-    [])
+    ["这个喷嘴从腔体顶部送工艺气体。它有 4 个孔，角度 60°，公开清单里写的是 200 mm Ultima 腔体用的挡板喷嘴（baffle nozzle）。",
+     "最要紧的是孔。腔体每清洗一次，孔就磨损一点。有一个孔比别的大了，气体在晶圆上就分布不匀。换之前用针规把 4 个孔都量一遍，再看孔口有没有崩边。",
+     f"报价请发数量，再拍一张带孔那一端的照片。腔体侧面还有一圈喷嘴，{a('0200-18093')} 我们也做，可以在同一次保养里一起换。"])
 add("0200-18093",
     ["Side nozzles sit around the chamber wall and feed gas in from the edge of the wafer. Public listings describe this number as an all-ceramic nozzle, with the length marked 2.55L.",
      "Change them as a set where you can. If one nozzle is shorter or its hole is wider, that side of the wafer gets a different gas flow. Check the tip for wear, the hole for deposits and the mounting end for cracks.",
      f"Side nozzles with other part numbers can look the same, so measure the overall length of a used one and send it with the quantity. The top nozzle we make is {a('0200-01009')}."],
-    [])
+    ["侧喷嘴装在腔壁一圈，从晶圆边缘的方向送气。公开清单里，这个件号写的是全陶瓷喷嘴，长度标的是 2.55L。",
+     "最好整组一起换。有一个喷嘴变短了，或者孔变大了，晶圆那一边的气流就和别处不一样。换之前看尖端有没有磨损、孔里有没有沉积物、安装端有没有裂纹。",
+     f"别的件号的侧喷嘴看起来可能差不多。询价时请量一下旧件的总长，和数量一起发来。顶部的喷嘴我们做 {a('0200-01009')}。"])
 add("0200-18081",
     ["This ring-shaped cover goes around the electrostatic chuck, outside the collar. It shields the parts under the chuck from the plasma. Public listings call it the low-profile cover for 200 mm Ultima chambers.",
      "Oxide builds up on the top face. When the layer gets thick it flakes, and the flakes land on wafers. Check the inner edge for chips too, because that is where the cover meets the collar.",
      f"Ask for the low-profile version by its full number, since a cover of a different height changes the step next to the wafer. If you are changing the collar as well, we make {a('0200-18109')}."],
-    [])
+    ["这是一个环形的盖，套在静电卡盘外面、套环的外圈，替卡盘下面的零件挡住等离子体。公开清单里写的是 200 mm Ultima 腔体用的低位盖（low profile）。",
+     "氧化物会长在上表面。长厚了会起皮，碎屑掉到晶圆上。内沿是和套环相接的地方，有没有崩边也要看。",
+     f"盖的高度不同，晶圆旁边的台阶就不一样，所以询价时请写全件号，说明要低位的。套环也要换的话，{a('0200-18109')} 我们也做。"])
 add("0200-18109",
     ["The collar is the ring right next to the wafer. It sits on the flange of the electrostatic chuck and keeps the plasma off the metal there. Public listings show it on 200 mm Ultima and 5200 HDP-CVD chambers.",
      "Clean the underside before you judge a used one. The collar sits very close to the chuck, and a small deposit below is enough to tilt it. Then check the inner edge for chips and the top face for flaking oxide.",
      f"The inner edge follows the shape of the wafer, so tell us whether your 200 mm wafers have a notch or a flat. The cover that goes around this collar is {a('0200-18081')}."],
-    [])
+    ["套环是紧挨着晶圆的那一圈。它搁在静电卡盘的法兰上，不让等离子体碰到那里的金属。公开清单里，它用在 200 mm 的 Ultima 和 5200 HDP-CVD 腔体上。",
+     "旧件先把背面清干净再判断。套环离卡盘很近，下面有一点沉积物就会放歪。然后看内沿有没有崩边，上表面的氧化物有没有起皮。",
+     f"内沿的形状跟着晶圆走，询价时请告诉我们 200 mm 晶圆是缺口（notch）还是平边（flat）。套在它外面的盖是 {a('0200-18081')}。"])
 add("0200-01006",
     ["The dome closes the top of the chamber. The RF coil sits outside it and the plasma burns inside, so the wall has to let the RF energy through and hold vacuum at the same time.",
      "Check the sealing face first. A scratch across it can leak, even when the rest of the dome looks fine. Then look at the inside for rough or eroded areas, and shine a light through the wall to find cracks.",
      "HDP-CVD tools use more than one dome, and this number is the one with a 14-inch inside diameter. Measure yours before you order. A dome is heavy and breaks easily, so send photos and dimensions first. We will tell you if we need the old one."],
-    [])
+    ["穹顶封住腔体的顶部。射频线圈在外面，等离子体在里面，所以这层壁既要让射频能量通过，又要保住真空。",
+     "先看密封面。只要有一道横穿的划痕就可能漏气，哪怕别的地方都好好的。再看内壁有没有变粗糙、被腐蚀的地方，用灯从一侧照过去找裂纹。",
+     "HDP-CVD 机台用的穹顶不止一种，这个件号是内径 14 英寸的，下单前请量一下。穹顶又重又容易碎，先发照片和尺寸就行，需要旧件时我们再告诉您。"])
 
 # ---- AMAT DxZ / TxZ：加热器盖板、顶针 ----
 add("0200-36630",
     ["This plate lies on top of the heater in a 200 mm DxZ chamber, and the wafer sits on it. All the heat that reaches the wafer goes through this plate.",
      "If film thickness has drifted across the wafer, check the plate along with the heater. Lay it on a flat surface to see if it has warped, measure the thickness at several points, and look at the lift pin holes for chips.",
      f"We make two cover plates for this heater. The other one, {a('0200-36631')}, has small raised dimples on the top face. Look at yours from the side under a lamp before you order, because the two are easy to mix up."],
-    [])
+    ["这块板盖在 200 mm DxZ 腔体的加热器上，晶圆就放在它上面，传到晶圆的热都要经过它。",
+     "膜厚在晶圆上开始不均匀时，除了查加热器，也要查这块板。把它放在平面上看有没有翘，多量几个点的厚度，再看顶针孔有没有崩边。",
+     f"这种加热器的盖板我们做两款，另一款 {a('0200-36631')} 上表面有一颗颗小凸点。两款容易弄混，下单前在灯下从侧面看一眼。"])
 add("0200-36631",
     ["This is the dimpled cover plate for the 200 mm DxZ heater. Some listings call it the patterned plate. The wafer rests on the dimples and not on the whole face, so it touches the plate in far fewer places.",
      "The dimples wear down with use. When some are lower than others, the wafer no longer sits level and heats unevenly. Measure the height of a few dimples near the center and a few near the edge, and compare.",
      f"For a quote, send the quantity and a close-up photo of the dimples. If your plate is the one without them, you need {a('0200-36630')}."],
-    [])
+    ["这是 200 mm DxZ 加热器用的带凸点盖板，有的清单写作 patterned（带图案）。晶圆搁在凸点上，不贴着整个面，接触的地方少很多。",
+     "凸点用久了会磨低。高低不一，晶圆就放不平，受热也不均匀。在中间和边缘各挑几颗量一下高度，比一比就知道了。",
+     f"报价请发数量，再拍一张凸点的近照。手上那块如果没有凸点，要的就是 {a('0200-36630')}。"])
 add("0200-02398",
     ["This pin lifts the wafer off the heater so that the robot can pick it up. Public listings describe it as the 300 mm pin for the TxZ chamber with the stainless steel (SST) heater.",
      "Change the pins as a set. If one is shorter, the wafer tilts when it is lifted and can slide. Roll each pin on a flat surface to see if it is straight, and check the head for chips, because a sharp edge scratches the back of the wafer.",
      "If a pin sticks in the heater, clean the hole before you fit a new one, or the new pin will stick too. TxZ chambers take different pins for different heaters, so tell us which heater you have and how many pins one set needs."],
-    [])
+    ["这根顶针把晶圆从加热器上顶起来，好让机械手取走。公开清单里，它是 300 mm TxZ 腔体、配不锈钢（SST）加热器的那一款。",
+     "顶针要整组换。有一根短了，晶圆顶起来是斜的，可能会滑。把每根放在平面上滚一滚，看直不直，再看头部有没有崩口，锋利的边会划伤晶圆背面。",
+     "顶针卡在加热器里的话，先把孔清干净再装新的，不然新的也会卡。TxZ 腔体的加热器不同，顶针也不同，询价时请告诉我们是哪种加热器、一组要几根。"])
 
 # ---- AMAT EPI 预热环、机械手叶片 ----
 add("0200-35081",
     ["The pre-heat ring sits around the susceptor in a 200 mm Centura EPI chamber. The lamps heat it, and it warms the process gas just before the gas reaches the wafer.",
      "Look at the gap between the ring and the susceptor. It should be the same all the way round. If the ring has warped or moved, gas slips through the wider side, and film can grow on the back of the wafer.",
      "Check the surface for pinholes, worn patches and chips as well. For a quote, send the quantity, the inside and outside diameters, and a photo of both faces. If your ring is in two pieces or has a cut in it, show that in the photo."],
-    [])
+    ["预热环围在 200 mm Centura EPI 腔体的基座（susceptor）外面。灯管把它加热，工艺气体流过它，到晶圆之前就先热起来。",
+     "重点看环和基座之间的间隙，一圈都要一样。环翘了或者移位了，气体会从宽的那边漏下去，晶圆背面可能长膜。",
+     "表面有没有针孔、磨损和崩边也要看。报价请发数量、内径和外径，正反两面各拍一张。环如果是两片拼的，或者上面有开口，请拍清楚。"])
 add("0200-40126",
     ["This blade carries the wafer on the VHP+ transfer robot. Public listings describe it as the thin blade for 6-inch and 8-inch wafers, without a pocket.",
      "Without a pocket, no edge holds the wafer in place. It rests on a flat face, so that face has to be clean and even. If wafers start to shift, look for worn or polished spots where they sit, then check that the blade is still straight. A thin blade that sags can touch the wafer below it in the cassette.",
      "Check the mounting holes for cracks before you tighten the screws on a used blade. For a quote, send the quantity and a photo of the mounting end, and tell us if you need the version with a pocket instead."],
-    [])
+    ["这个叶片装在 VHP+ 传输机械手上，用来托晶圆。公开清单里写的是 6 寸和 8 寸通用的薄型叶片，没有凹槽（w/o pocket）。",
+     "没有凹槽，就没有边挡住晶圆，晶圆只是平放在上面，所以这个面要干净、平整。晶圆开始跑偏时，先看放晶圆的地方有没有磨亮、磨损，再看叶片还直不直。薄叶片下垂了，在片盒里会碰到下面那片晶圆。",
+     "旧叶片拧螺丝之前，先看安装孔有没有裂纹。报价请发数量，再拍一张安装端的照片。如果要的是带凹槽的，请说明。"])
 
 NOTES = N

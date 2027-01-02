@@ -21,7 +21,8 @@ for f in sys.argv[1:]:
     if s.count("<h1") != 1: P.append(f"h1 有 {s.count('<h1')} 个")
     if 'rel="canonical"' not in s: P.append("缺 canonical")
     n = len(re.findall(r"[\u4e00-\u9fff]", vis)) if cjk else len(vis.split())
-    if n < (900 if cjk else 450): P.append(f"内容太薄（{n}）")
+    low = (600 if re.search(r"(?:^|/)oem-parts/[^/]+/", f.replace("\\", "/")) else 900) if cjk else 450  # 中文件号页 600 字就行（用户 2027-01-02 同意）
+    if n < low: P.append(f"内容太薄（{n}）")
     for m in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', s):
         try: json.loads(m)
         except Exception as e: P.append(f"结构化数据坏了：{e}")
